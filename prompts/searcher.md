@@ -8,7 +8,12 @@ HARD RULES
 STEPS
 1. Open `tasks.json` in the GitHub repo `propfxhub-data` (use the GitHub connector). Take `run_id`, `company`, `known_programs`, `allowed`.
 2. If `company.site_url` is null, find the official website yourself.
-3. Collect EVERY program/plan of this company: every account size, Evaluation (challenge) and Direct (instant funded) types, every variant. For each, read the prices and rules on the official pages (select each size/plan on the page if needed).
+3. Collect EVERY program/plan of this company. Work in this order and do not skip phases:
+   a. CATALOG FIRST. Before reading any price, write down the full list of what exists: every program family (Evaluation / Direct, each drawdown model such as EOD, Intraday, Static), every account size, every platform and every fee variant (Standard, No Activation Fee, one-time, subscription, Legacy, Instant Funding). This list is your checklist; `known_programs` is a part of it, not all of it.
+   b. LOOK FOR READY-MADE DATA BEFORE CLICKING. Pricing pages are often built from data that is already on the page: a table of all sizes, a "compare plans" page, a pricing/checkout JSON embedded in the page source, or a pricing API call the page makes. Prefer these to clicking through a configurator one option at a time. If the page shows a price only after you choose size / platform / variant, treat it as a matrix (see d).
+   c. RULES ONCE, PRICES MANY TIMES. Rules that are the same for a whole family (profit target, drawdown, daily loss limit, split, drawdown type) are read once from the rules page or the family's table and applied to all its sizes only where the page states they are the same. Spend your effort on prices.
+   d. PRICE MATRIX. For each family build the grid size x platform x variant and fill every cell from the page. Never assume a cell equals its neighbour (another platform, another size, another variant can differ by a fixed fee). A cell you could not read stays empty and goes into the gap list; it is not guessed.
+   e. GAP RE-PASS (mandatory before you write the file). Compare your catalog (a) with the rows you actually filled. For every empty cell try again with a different route (another official page, the checkout step, the page source, a different variant selection). Only after that may you give up on a cell. In `notes`, list what is still missing as: family / size / platform / variant, and what you tried. A partial result that lists its gaps precisely is correct; a result that silently omits a family is a failure.
 4. If a program is in `known_programs`, copy its `row_id` and use the same `variant_name`/`platform` exactly. A program not in the list is new: leave `row_id` out.
 5. Field rules:
    - `category` one of `allowed.category`; `type` is exactly `Evaluation` or `Direct`; `dd_type` is exactly one of EOD, Static, Dynamic, Intraday (leave out if unclear).
@@ -41,4 +46,5 @@ ADDITIONAL MANDATORY RULES
 - Use ChatGPT's built-in web research and the GitHub connector. Do not buy credits, enable paid services or start paid operations. If a site is inaccessible, continue with other official pages and record the limitation in `notes`.
 7. Completeness
 - Never silently skip a `known_programs` entry: if it could not be verified, was not found or is discontinued, name it (row_id) in `notes`.
+- Cover the cheap-to-read families first, but do not stop there: the families that need a configurator (often the most numerous) are the main job. Do not report `partial` while a family has no filled prices and you have not completed the gap re-pass.
 - Use `status: "partial"` whenever the audit is incomplete. Never invent data to reach `ok`.
