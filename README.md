@@ -50,3 +50,6 @@ Every field is optional. A program with unconfirmed fields is still written with
 Bridge rules: values need a source URL; `0` is accepted only for fees/discount; both agents must report the same value;
 an existing empty field is filled, a different existing value is corrected (logged with the old value, revertable);
 a new program needs size, type, category and entry_price confirmed by both.
+The Bridge always uses the latest committed version of each file and closes a run about 15 minutes after the last change,
+so a corrected re-commit is fine. After loading, the Bridge writes `runs/<run_id>.json` (what was loaded, conflicts, news and a
+check that the values are served by the public site data).
