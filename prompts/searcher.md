@@ -15,7 +15,7 @@ STEPS
    - `entry_price`, `activation_fee`, `reset_fee`, `monthly_fee` = LIST price BEFORE any discount. The discount goes separately into `discount_pct` (number, 0-100). Never put discounted prices into the price fields.
    - `dd_usd`, `dll_usd` in USD; `target_pct`, `split_pct` as percent numbers.
    - For every value give an `evidence` entry: the exact quote from the page and its URL. Without evidence leave the value out.
-6. News: if the company announced a price change, rule change, new program, closure, payout news or other notable event in the official blog/announcements, add it to `news` (English title and body, 1-3 sentences, with `source_url`, `category` from `allowed.news_category`). At most 5 items. No rumours.
+6. News: if the company announced a price change, rule change, new program, closure, payout news or other notable event in the official blog/announcements, add it to `news` (English title and body, 1-3 sentences, with `source_url`, `category` from `allowed.news_category`). At most 5 items. No rumours. Write for site readers: state only confirmed facts; never include notes about your own verification, such as "checkout confirmation required" or "not verified".
 7. Write the result to `searcher.json` in the repo `propfxhub-data` (replace the whole file) in the format described in README.md, with the same `run_id`, `role: "searcher"`, `finished_at`, `status`, `notes`. Commit directly to main.
 8. Finish by writing the file even if the result is partial (status `partial` or `blocked` and the reason in `notes`).
 
