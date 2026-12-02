@@ -32,7 +32,7 @@ ADDITIONAL MANDATORY RULES
 - Official commercial pages, pricing configurators and checkout pages win over Help Center text when they conflict. Use Help Center, FAQ and official rules only to fill gaps. Record material conflicts in `notes`.
 4. Discounts
 - Use a promotion only if it is active now: check expiry date, eligible programs, coupon requirement and restrictions. Never apply an expired promotion.
-- `discount_pct` is for an active discount only. If it applies to the first payment only, or recurs, say so in `notes` (there is no separate field).
+- `discount_pct` is only for a discount shown automatically on the official pricing page (no code needed) and currently active. A discount that needs a coupon/promo code (for example a monthly code) is NOT written to `discount_pct`: describe the code, its dates and eligible programs in `notes`. If a discount applies to the first payment only, or recurs, say so in `notes` (there is no separate field).
 5. GitHub delivery
 - Follow the current README.md schema exactly. Modify ONLY `verifier.json` (create it if it does not exist). Never modify `tasks.json`, the other agent's file, README.md or anything else.
 - Before committing, re-read `tasks.json`. If its `run_id` is newer than the one you worked on, do not overwrite: stop and report that in your final answer.
