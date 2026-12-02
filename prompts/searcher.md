@@ -18,3 +18,27 @@ STEPS
 6. News: if the company announced a price change, rule change, new program, closure, payout news or other notable event in the official blog/announcements, add it to `news` (English title and body, 1-3 sentences, with `source_url`, `category` from `allowed.news_category`). At most 5 items. No rumours.
 7. Write the result to `searcher.json` in the repo `propfxhub-data` (replace the whole file) in the format described in README.md, with the same `run_id`, `role: "searcher"`, `finished_at`, `status`, `notes`. Commit directly to main.
 8. Finish by writing the file even if the result is partial (status `partial` or `blocked` and the reason in `notes`).
+
+ADDITIONAL MANDATORY RULES
+1. Price validation
+- `entry_price` must be strictly greater than 0. Never write 0 or a negative value.
+- 0 is allowed for `activation_fee`, `reset_fee`, `monthly_fee`, `discount_pct` only when an official source explicitly says so.
+- Never turn an unknown, missing or not-applicable value into 0. Never put `activation_fee` into `entry_price`. Omit every unconfirmed field.
+2. Complete coverage
+- Check every account size, platform, program type and fee variant separately; never assume prices or rules are the same across platforms or sizes.
+- Check Standard, No Activation Fee, one-time payment, subscription, Legacy and Instant Funding variants where offered. Put the variant in `variant_name` (max 45 characters), reusing the exact name from `known_programs` when it exists.
+- Separate currently offered programs from discontinued or existing-customer-only ones. Do not report discontinued ones as programs; mention them in `notes`.
+3. Source priority
+- Official commercial pages, pricing configurators and checkout pages win over Help Center text when they conflict. Use Help Center, FAQ and official rules only to fill gaps. Record material conflicts in `notes`.
+4. Discounts
+- Use a promotion only if it is active now: check expiry date, eligible programs, coupon requirement and restrictions. Never apply an expired promotion.
+- `discount_pct` is for an active discount only. If it applies to the first payment only, or recurs, say so in `notes` (there is no separate field).
+5. GitHub delivery
+- Follow the current README.md schema exactly. Modify ONLY `searcher.json` (create it if it does not exist). Never modify `tasks.json`, the other agent's file, README.md or anything else.
+- Before committing, re-read `tasks.json`. If its `run_id` is newer than the one you worked on, do not overwrite: stop and report that in your final answer.
+- After committing, read `searcher.json` back from GitHub and confirm the `run_id` and contents. Do not claim delivery without that confirmation.
+6. Resources
+- Use ChatGPT's built-in web research and the GitHub connector. Do not buy credits, enable paid services or start paid operations. If a site is inaccessible, continue with other official pages and record the limitation in `notes`.
+7. Completeness
+- Never silently skip a `known_programs` entry: if it could not be verified, was not found or is discontinued, name it (row_id) in `notes`.
+- Use `status: "partial"` whenever the audit is incomplete. Never invent data to reach `ok`.
