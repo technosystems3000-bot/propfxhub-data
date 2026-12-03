@@ -68,8 +68,11 @@ Then continue with whatever is still reachable. Do not stop after the easiest fa
 ## 12A. MINIMUM DEPTH AND TAB SWITCHING
 Do not finish with a quick first-view read. Pricing blocks usually hide most prices behind tabs, size selectors and plan switches: every tab, size and plan switch of every family must actually be opened and read, and you must name in `notes` which tabs and selectors you opened. If your browser or tool cannot click or only returns the first view, do NOT conclude the data is unreadable: open the tab through its URL (fragments like `#pricing-1-step`, `?plan=`, `/instant`), read the page source or embedded data (`window.*`, JSON in script tags), or switch to another tool. A family that is visible on the pricing page must have its prices read.
 
+## 12B. DISCONTINUED PROGRAMS (`discontinued`)
+If an official page shows that a `known_programs` row is no longer sold (clearly marked "no longer available", "discontinued", "legacy, not purchasable", or absent from the complete current catalog after you read every tab and size of the current pricing pages), add it to the top-level `discontinued` list: `{"row_id": 142, "quote": "exact text or a short factual statement", "url": "https://official page"}`. The Bridge removes the program from the website only when BOTH you and the other agent list the same row with an official URL, so be accurate. Never list a row as discontinued because you could not read it, because it is sold out or "coming soon" for now, because a page failed to load, or because you did not look at all tabs. If unsure, do not list it; describe the doubt in `notes`. A discontinued row must not also carry prices.
+
 ## 13. FINAL CHECKLIST
-- All `known_programs` accounted for (written or named in `notes`); newly discovered programs included.
+- All `known_programs` accounted for (written, listed in `discontinued` with an official URL, or named in `notes`); newly discovered programs included.
 - No `entry_price` <= 0; no discounted price in a price field; no coupon discount in `discount_pct`; no expired promotion.
 - Every value has evidence for its exact configuration; nothing is copied across sizes, platforms or variants without a source that covers it.
 - Exact `row_id`, platform and `variant_name`; permitted categories and types; no duplicates.
