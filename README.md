@@ -32,7 +32,6 @@ Every field is optional. A program with unconfirmed fields is still written with
   "finished_at": "2026-12-01T12:20:00Z",
   "status": "ok | partial | blocked",
   "notes": "short free text",
-  "discontinued": [{"row_id": 142, "quote": "no longer sold", "url": "https://official-page"}],
   "site_url": "https://official-site",
   "programs": [{
     "row_id": 12,
@@ -50,8 +49,7 @@ Every field is optional. A program with unconfirmed fields is still written with
 
 Bridge rules: values need a source URL; `0` is accepted only for fees/discount; both agents must report the same value;
 an existing empty field is filled, a different existing value is corrected (logged with the old value, revertable);
-a new program needs size, type, category and entry_price confirmed by both;
-a known program listed in `discontinued` (official URL) by BOTH agents is removed from the site (archived, restorable).
+a new program needs size, type, category and entry_price confirmed by both.
 The Bridge always uses the latest committed version of each file and closes a run about 15 minutes after the last change,
 so a corrected re-commit is fine. After loading, the Bridge writes `runs/<run_id>.json` (what was loaded, conflicts, news and a
 check that the values are served by the public site data).
