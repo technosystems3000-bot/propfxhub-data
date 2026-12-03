@@ -1,1918 +1,298 @@
 {
   "role": "verifier",
-  "run_id": "20261203T174306-fundingpips",
-  "finished_at": "2026-12-03T18:16:36.458Z",
+  "run_id": "20261203T183313-fxify",
+  "finished_at": "2026-12-03T19:04:43Z",
   "status": "partial",
-  "notes": "Known programs: 26; rows written: 49; rows with verified entry_price: 49. All known row_ids included exactly. Current purchasable catalog observed on https://fundingpips.com/#pricing: 1 Step Flex (5K/10K/25K/50K/100K), 1 Step Labs001 (100K only), Lite experience 1 Step Lite and 2 Step Lite (25K/50K/100K each), 2 Step Standard/Flex (5K/10K/25K/50K/100K), 2 Step Pro (5K/10K/25K/50K/100K/200K), and Zero direct (5K/10K/25K/50K/100K/200K). Current homepage selector shows no 200K for other 1/2 Step models. All listed rows price the MT5 configuration. The official account workspace says the available platforms are MT5, cTrader, and Match-Trader. Public checkout showed MT5 and MatchTrader at the base price and cTrader +$20 on the tested 5K 1 Step Flex and 5K 2 Step Standard configurations; product help pages confirm all three platforms for Lite, with cTrader +$20. Other platform-price configurations were not exhaustively enumerated row-by-row, so status is partial. Known rows retain their assigned platform string MT5. The homepage banner currently advertises coupon XMAS20 for 20% off all accounts. Code is required; no expiration date was displayed. Coupon discount is not in discount_pct or entry_price. The page shows list prices before applying the code. 1 Step Flex has a selectable 2% or 3% daily-loss price: known rows use the 2% price; separate 3% price rows are included. 2 Step Standard has selectable 3% or 5% daily-loss prices: known rows use the 3% variant; separate 5% variant rows are included. Daily-loss USD values are omitted because official rules calculate these percentages from the higher of opening balance or equity, which varies by day. 2 Step Flex 80% rows use the standard reward option; same-price 95% option rows are included. Official rules also offer a 100% On Demand cycle with eligibility rules; 1 Step Flex offers a monthly 100% cycle for eligible newer purchases. 2 Step Standard offers weekly 60%, bi-weekly 80%, and On Demand 100%; 2 Step Pro weekly 80% and On Demand 100%. Alternatives are described at https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex, https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard, https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model, and https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex. Reset options are discounts, not fixed USD reset fees; amounts were omitted. Reset offers shown on official model help pages: Standard Phase 1 12% off, Phase 2 10% off, Master 7% off; Flex same reset percentages; Lite 1/2 Step model-specific discounts; Zero 20% off; 1 Step Flex Evaluation 15% off, Master 7% off except 100K; Labs 7% off. No activation or monthly fee was separately specified on the public configurator; those fields are omitted. Important rules: 1 Step Labs max loss is 3% trailing updated EOD, DLL 1%, 5% evaluation target, 85% daily rewards; requests require 3% profit, daily profit +$200, each request capped at $1,000 (https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs). Zero has 1% open-risk limit, 7 profitable days of 0.25%+ per rolling 30 days, news/weekend restrictions (https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero). 1/2 Step Lite Master accounts auto-close overnight/weekend without Swing add-on; see Lite articles. No known configuration was verified as discontinued; no discontinued rows supplied. Raw embedded pricing object/source was not directly accessible through the available browser surface; exact live homepage selector cards were read across every visible size/plan, and the public checkout was inspected for platform pricing. Tools used: GitHub connector, official FundingPips site configurator/public checkout, official FundingPips help center, web search. Remaining limitation: alternate-platform prices and all optional add-on configurations are not row-expanded; reset USD values and activation/monthly fees omitted where not explicitly stated. Scalar target_pct records the first evaluation phase where there are two; phase-two targets are Standard 5%, Flex 8%, Pro 6%, and Lite 2 Step 3%. Current rules show Standard 3% DLL option has no minimum evaluation days while the 5% DLL option has 3 minimum days per phase; Flex 80% split has 1 minimum day, the 95% split has 3 profitable days per phase; Pro current article states zero minimum trading days. Zero requires 7 qualifying profitable days in each rolling 30-day period. Other unresolved configuration variants are platform-choice rows for MatchTrader/cTrader across all families and optional Swing/Swap-Free add-ons; prices/rules for every such exact size/platform/add-on combination were not enumerated, so no rows are guessed.",
-  "discontinued": [],
-  "site_url": "https://fundingpips.com",
+  "notes": "8 known programs; 8 written; 8 entry prices verified. Exact live Two Phase Standard page (all 8 sizes selected) used. Entry prices are undiscounted list prices; current BLACK35 requires a code, so no discount_pct: homepage advertises 35% off all programs except Instant Lite, but no expiry shown. Live Two Phase page confirms 10% trailing maximum drawdown, 4% previous-day-balance daily limit, 10% Phase 1 target, 5 minimum trading days, 100% fee refund, and platforms including DXTrade. dd_usd and dll_usd are exact 10%/4% calculations from each stated account size. Split omitted: live page says up to 90% and an addon adds 15% to reach 90%; official help article says 80% default, upgradable to 90% (https://intercom.help/fxify/en/articles/14834571-the-2-phase-standard-account), so default split conflicts. target_pct is the page’s Phase 1 10%; help page states Phase 2 5%. Discovered but not fully audited/configured: One Phase Standard and Black Friday account; Two Phase Classic and Pro; Three Phase; Instant Funding Standard and Lite; Lightning; Crypto; homepage announces One Step Static for Black Friday only. For these, pricingTableData and homepage tabs/catalog were inspected, but exact configuration pages and rules were not completed; no unverified rows included. Pages opened: fxify.com homepage catalog/pricing tabs; Two Phase page, Standard tab and all 8 size selectors; official 2-Phase Standard help article from search. No discontinued known rows identified. Tools: GitHub connector, official FXIFY site in cloud browser, official-site search. Remaining limitation: discovered non-assigned families and split/default payout configuration require exact-page follow-up.",
+  "site_url": "https://fxify.com/",
   "programs": [
     {
-      "row_id": 300,
+      "row_id": 391,
       "category": "forex",
       "size": 5000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Zero",
-      "entry_price": 60,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FundingPips No challenge required $60 for $5K Account Target - Daily Loss 3% Trailing loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "dd_usd": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "split_pct": {
-          "quote": "95% profit split: bi-weekly reward cycle",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        }
-      },
+      "type": "Evaluation",
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
       "dd_type": "Dynamic",
-      "dd_usd": 250,
-      "split_pct": 95
-    },
-    {
-      "row_id": 280,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex",
-      "entry_price": 52,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $52 for $5K Account Target 12% Daily Loss; Daily Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "row_id": 290,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex",
-      "entry_price": 35,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $35 for $5K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly, 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "target_pct": 10,
-      "split_pct": 80
-    },
-    {
-      "row_id": 295,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Pro",
-      "entry_price": 29,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Pro Lowest Profit Target $29 for $5K Account Target P1 6% P2 6% Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "target_pct": {
-          "quote": "Achieve a 6% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "split_pct": {
-          "quote": "Weekly reward cycle at 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 300,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 285,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard",
-      "entry_price": 32,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $32 for $5K Account Target P1 8% P2 5% Daily Loss 3%; selected Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 301,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Zero",
-      "entry_price": 88,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FundingPips No challenge required $88 for $10K Account Target - Daily Loss 3% Trailing loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "dd_usd": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "split_pct": {
-          "quote": "95% profit split: bi-weekly reward cycle",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 500,
-      "split_pct": 95
-    },
-    {
-      "row_id": 281,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex",
-      "entry_price": 77,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $77 for $10K Account Target 12% Daily Loss; Daily Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1200,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "row_id": 291,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex",
-      "entry_price": 64,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $64 for $10K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly, 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1200,
-      "target_pct": 10,
-      "split_pct": 80
-    },
-    {
-      "row_id": 296,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Pro",
-      "entry_price": 55,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Pro Lowest Profit Target $55 for $10K Account Target P1 6% P2 6% Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "target_pct": {
-          "quote": "Achieve a 6% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "split_pct": {
-          "quote": "Weekly reward cycle at 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 286,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard",
       "entry_price": 59,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $59 for $10K Account Target P1 8% P2 5% Daily Loss 3%; selected Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 302,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Zero",
-      "entry_price": 188,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FundingPips No challenge required $188 for $25K Account Target - Daily Loss 3% Trailing loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "dd_usd": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "split_pct": {
-          "quote": "95% profit split: bi-weekly reward cycle",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 1250,
-      "split_pct": 95
-    },
-    {
-      "row_id": 282,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex",
-      "entry_price": 192,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $192 for $25K Account Target 12% Daily Loss; Daily Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "row_id": 292,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex",
-      "entry_price": 175,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $175 for $25K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly, 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 3000,
+      "dd_usd": 500,
+      "dll_usd": 200,
       "target_pct": 10,
-      "split_pct": 80
-    },
-    {
-      "row_id": 297,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Pro",
-      "entry_price": 145,
-      "source_url": "https://fundingpips.com/#pricing",
+      "source_url": "https://fxify.com/programs/two-phase/",
       "evidence": {
         "entry_price": {
-          "quote": "Pro Lowest Profit Target $145 for $25K Account Target P1 6% P2 6% Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
+          "quote": "With Code: BLACK35; $38.35; $59 for $5,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_type": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
+          "quote": "$5,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
+          "quote": "$5,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$5,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "target_pct": {
-          "quote": "Achieve a 6% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "split_pct": {
-          "quote": "Weekly reward cycle at 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
+          "quote": "$5,000 account; “Profit Target” $500 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
         }
-      },
-      "dd_type": "Static",
+      }
+    },
+    {
+      "row_id": 392,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
+      "dd_type": "Dynamic",
+      "entry_price": 89,
+      "dd_usd": 1000,
+      "dll_usd": 400,
+      "target_pct": 10,
+      "source_url": "https://fxify.com/programs/two-phase/",
+      "evidence": {
+        "entry_price": {
+          "quote": "With Code: BLACK35; $57.85; $89 for $10,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_type": {
+          "quote": "$10,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_usd": {
+          "quote": "$10,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$10,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "target_pct": {
+          "quote": "$10,000 account; “Profit Target” $1,000 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        }
+      }
+    },
+    {
+      "row_id": 393,
+      "category": "forex",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
+      "dd_type": "Dynamic",
+      "entry_price": 119,
       "dd_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 80
+      "dll_usd": 600,
+      "target_pct": 10,
+      "source_url": "https://fxify.com/programs/two-phase/",
+      "evidence": {
+        "entry_price": {
+          "quote": "With Code: BLACK35; $77.35; $119 for $15,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_type": {
+          "quote": "$15,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_usd": {
+          "quote": "$15,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$15,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "target_pct": {
+          "quote": "$15,000 account; “Profit Target” $1,500 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        }
+      }
     },
     {
-      "row_id": 287,
+      "row_id": 394,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard",
-      "entry_price": 160,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $160 for $25K Account Target P1 8% P2 5% Daily Loss 3%; selected Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 303,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Zero",
-      "entry_price": 244,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FundingPips No challenge required $244 for $50K Account Target - Daily Loss 3% Trailing loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "dd_usd": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "split_pct": {
-          "quote": "95% profit split: bi-weekly reward cycle",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        }
-      },
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
       "dd_type": "Dynamic",
+      "entry_price": 199,
       "dd_usd": 2500,
-      "split_pct": 95
-    },
-    {
-      "row_id": 283,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex",
-      "entry_price": 269,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $269 for $50K Account Target 12% Daily Loss; Daily Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "row_id": 293,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex",
-      "entry_price": 299,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $299 for $50K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly, 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 6000,
+      "dll_usd": 1000,
       "target_pct": 10,
-      "split_pct": 80
+      "source_url": "https://fxify.com/programs/two-phase/",
+      "evidence": {
+        "entry_price": {
+          "quote": "With Code: BLACK35; $129.35; $199 for $25,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_type": {
+          "quote": "$25,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_usd": {
+          "quote": "$25,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$25,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "target_pct": {
+          "quote": "$25,000 account; “Profit Target” $2,500 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        }
+      }
     },
     {
-      "row_id": 298,
+      "row_id": 395,
       "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Pro",
-      "entry_price": 249,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Pro Lowest Profit Target $249 for $50K Account Target P1 6% P2 6% Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "target_pct": {
-          "quote": "Achieve a 6% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "split_pct": {
-          "quote": "Weekly reward cycle at 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 288,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard",
-      "entry_price": 288,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $288 for $50K Account Target P1 8% P2 5% Daily Loss 3%; selected Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 304,
-      "category": "forex",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Zero",
-      "entry_price": 444,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FundingPips No challenge required $444 for $100K Account Target - Daily Loss 3% Trailing loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "dd_usd": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "split_pct": {
-          "quote": "95% profit split: bi-weekly reward cycle",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        }
-      },
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
       "dd_type": "Dynamic",
+      "entry_price": 379,
       "dd_usd": 5000,
-      "split_pct": 95
-    },
-    {
-      "row_id": 284,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex",
-      "entry_price": 529,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $529 for $100K Account Target 12% Daily Loss; Daily Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "row_id": 294,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex",
-      "entry_price": 555,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $555 for $100K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly, 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 12000,
+      "dll_usd": 2000,
       "target_pct": 10,
-      "split_pct": 80
+      "source_url": "https://fxify.com/programs/two-phase/",
+      "evidence": {
+        "entry_price": {
+          "quote": "With Code: BLACK35; $246.35; $379 for $50,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_type": {
+          "quote": "$50,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dd_usd": {
+          "quote": "$50,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$50,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "target_pct": {
+          "quote": "$50,000 account; “Profit Target” $5,000 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        }
+      }
     },
     {
-      "row_id": 299,
+      "row_id": 396,
       "category": "forex",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Pro",
-      "entry_price": 466,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Pro Lowest Profit Target $466 for $100K Account Target P1 6% P2 6% Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "target_pct": {
-          "quote": "Achieve a 6% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "split_pct": {
-          "quote": "Weekly reward cycle at 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 289,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard",
-      "entry_price": 544,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $544 for $100K Account Target P1 8% P2 5% Daily Loss 3%; selected Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 305,
-      "category": "forex",
-      "size": 200000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Zero",
-      "entry_price": 888,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FundingPips No challenge required $888 for $200K Account Target - Daily Loss 3% Trailing loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "dd_usd": {
-          "quote": "Max Trailing Loss Limit: 5%. Trails the highest recorded equity.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        },
-        "split_pct": {
-          "quote": "95% profit split: bi-weekly reward cycle",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
-        }
-      },
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
       "dd_type": "Dynamic",
+      "entry_price": 549,
       "dd_usd": 10000,
-      "split_pct": 95
-    },
-    {
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex (3% Daily Loss)",
-      "entry_price": 74,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $74 for $5K Account Target 12% Daily Loss (selected 3% daily loss option); Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex (3% Daily Loss)",
-      "entry_price": 111,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $111 for $10K Account Target 12% Daily Loss (selected 3% daily loss option); Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1200,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex (3% Daily Loss)",
-      "entry_price": 255,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $255 for $25K Account Target 12% Daily Loss (selected 3% daily loss option); Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex (3% Daily Loss)",
-      "entry_price": 353,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $353 for $50K Account Target 12% Daily Loss (selected 3% daily loss option); Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Flex (3% Daily Loss)",
-      "entry_price": 666,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Single phase evaluation $666 for $100K Account Target 12% Daily Loss (selected 3% daily loss option); Daily Loss 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "12% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "target_pct": 12,
-      "split_pct": 85
-    },
-    {
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard (5% Daily Loss)",
-      "entry_price": 39,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $39 for $5K Account Target P1 8% P2 5% Daily Loss 5%; selected Daily Loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard (5% Daily Loss)",
-      "entry_price": 72,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $72 for $10K Account Target P1 8% P2 5% Daily Loss 5%; selected Daily Loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard (5% Daily Loss)",
-      "entry_price": 195,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $195 for $25K Account Target P1 8% P2 5% Daily Loss 5%; selected Daily Loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard (5% Daily Loss)",
-      "entry_price": 349,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $349 for $50K Account Target P1 8% P2 5% Daily Loss 5%; selected Daily Loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Standard (5% Daily Loss)",
-      "entry_price": 652,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Biggest Daily Loss $652 for $100K Account Target P1 8% P2 5% Daily Loss 5%; selected Daily Loss 5%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 10% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "target_pct": {
-          "quote": "Achieve an 8% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        },
-        "split_pct": {
-          "quote": "Bi-Weekly 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex (95% reward split)",
-      "entry_price": 35,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $35 for $5K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%; 95% split option",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "95% on 3 profitable days (≥ 0.5% each).",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 600,
+      "dll_usd": 4000,
       "target_pct": 10,
-      "split_pct": 95
-    },
-    {
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex (95% reward split)",
-      "entry_price": 64,
-      "source_url": "https://fundingpips.com/#pricing",
+      "source_url": "https://fxify.com/programs/two-phase/",
       "evidence": {
         "entry_price": {
-          "quote": "FLEX Biggest Max Loss $64 for $10K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%; 95% split option",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
+          "quote": "With Code: BLACK35; $356.85; $549 for $100,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
+          "quote": "$100,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
+          "quote": "$100,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$100,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "95% on 3 profitable days (≥ 0.5% each).",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
+          "quote": "$100,000 account; “Profit Target” $10,000 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
         }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1200,
-      "target_pct": 10,
-      "split_pct": 95
+      }
     },
     {
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex (95% reward split)",
-      "entry_price": 175,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $175 for $25K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%; 95% split option",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "95% on 3 profitable days (≥ 0.5% each).",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "target_pct": 10,
-      "split_pct": 95
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex (95% reward split)",
-      "entry_price": 299,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $299 for $50K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%; 95% split option",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "95% on 3 profitable days (≥ 0.5% each).",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "target_pct": 10,
-      "split_pct": 95
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Flex (95% reward split)",
-      "entry_price": 555,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "FLEX Biggest Max Loss $555 for $100K Account Target P1 10% P2 8% Daily Loss 4% Max Loss 12%; 95% split option",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 12% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "target_pct": {
-          "quote": "Achieve a 10% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        },
-        "split_pct": {
-          "quote": "95% on 3 profitable days (≥ 0.5% each).",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "target_pct": 10,
-      "split_pct": 95
-    },
-    {
+      "row_id": 397,
       "category": "forex",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Pro",
-      "entry_price": 919,
-      "source_url": "https://fundingpips.com/#pricing",
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
+      "dd_type": "Dynamic",
+      "entry_price": 1049,
+      "dd_usd": 20000,
+      "dll_usd": 8000,
+      "target_pct": 10,
+      "source_url": "https://fxify.com/programs/two-phase/",
       "evidence": {
         "entry_price": {
-          "quote": "Pro Lowest Profit Target $919 for $200K Account Target P1 6% P2 6% Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
+          "quote": "With Code: BLACK35; $681.85; $1,049 for $200,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_type": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
+          "quote": "$200,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit: 6% of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
+          "quote": "$200,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$200,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "target_pct": {
-          "quote": "Achieve a 6% profit target during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
-        },
-        "split_pct": {
-          "quote": "Weekly reward cycle at 80%",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model"
+          "quote": "$200,000 account; “Profit Target” $20,000 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
         }
-      },
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "target_pct": 6,
-      "split_pct": 80
+      }
     },
     {
+      "row_id": 398,
       "category": "forex",
-      "size": 25000,
+      "size": 400000,
       "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Lite",
-      "entry_price": 116,
-      "source_url": "https://fundingpips.com/#pricing",
+      "platform": "DXtrade",
+      "variant_name": "2-Phase Standard",
+      "dd_type": "Dynamic",
+      "entry_price": 2950,
+      "dd_usd": 40000,
+      "dll_usd": 16000,
+      "target_pct": 10,
+      "source_url": "https://fxify.com/programs/two-phase/",
       "evidence": {
         "entry_price": {
-          "quote": "1 Step Lite Unlimited Daily Rewards $116 for $25K Account Target 6% Daily Loss 1% Max Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
+          "quote": "With Code: BLACK35; $1917.50; $2,950 for $400,000 account.",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_type": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
+          "quote": "$400,000 Two Phase Standard account: “Max Trailing Drawdown” 10%; “Drawdown Type Trailing.”",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
+          "quote": "$400,000 account; “Max Trailing Drawdown” 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
+        },
+        "dll_usd": {
+          "quote": "$400,000 account; “Daily Loss Limit” 4% (previous day balance at 5PM EST).",
+          "url": "https://fxify.com/programs/two-phase/"
         },
         "target_pct": {
-          "quote": "single Evaluation phase with a 6% profit target",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "split_pct": {
-          "quote": "Daily 80% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
+          "quote": "$400,000 account; “Profit Target” $40,000 / 10%.",
+          "url": "https://fxify.com/programs/two-phase/"
         }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Lite",
-      "entry_price": 161,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "1 Step Lite Unlimited Daily Rewards $161 for $50K Account Target 6% Daily Loss 1% Max Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "target_pct": {
-          "quote": "single Evaluation phase with a 6% profit target",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "split_pct": {
-          "quote": "Daily 80% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Lite",
-      "entry_price": 311,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "1 Step Lite Unlimited Daily Rewards $311 for $100K Account Target 6% Daily Loss 1% Max Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "target_pct": {
-          "quote": "single Evaluation phase with a 6% profit target",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        },
-        "split_pct": {
-          "quote": "Daily 80% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459210586769-1-Step-Lite"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Lite",
-      "entry_price": 76,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "2 Step Lite Unlimited Daily Rewards $76 for $25K Account Target P1 6% P2 3% Daily Loss 1% Max Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "target_pct": {
-          "quote": "Phase 1 with a 6% profit target, Phase 2 with a 3% profit target",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "split_pct": {
-          "quote": "Daily 80% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Lite",
-      "entry_price": 134,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "2 Step Lite Unlimited Daily Rewards $134 for $50K Account Target P1 6% P2 3% Daily Loss 1% Max Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "target_pct": {
-          "quote": "Phase 1 with a 6% profit target, Phase 2 with a 3% profit target",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "split_pct": {
-          "quote": "Daily 80% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "2 Step Lite",
-      "entry_price": 249,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "2 Step Lite Unlimited Daily Rewards $249 for $100K Account Target P1 6% P2 3% Daily Loss 1% Max Loss 2%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit: 2% static of the starting account size.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "target_pct": {
-          "quote": "Phase 1 with a 6% profit target, Phase 2 with a 3% profit target",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        },
-        "split_pct": {
-          "quote": "Daily 80% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53459248360721-2-Step-Lite"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5",
-      "variant_name": "1 Step Labs001",
-      "entry_price": 99,
-      "source_url": "https://fundingpips.com/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "LABS001 Daily rewards $99 for $100K Account Target 5% Daily Loss 1% Max Loss (EOD) 3%",
-          "url": "https://fundingpips.com/#pricing"
-        },
-        "platform": {
-          "quote": "FundingPips supports three platforms: MT5, cTrader, and Match-Trader.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/43468639481105-Account-Workspace"
-        },
-        "dd_type": {
-          "quote": "3% trailing max loss ($3,000 on the $100K account), updated at the end of each day.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs"
-        },
-        "dd_usd": {
-          "quote": "3% trailing max loss ($3,000 on the $100K account), updated at the end of each day.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs"
-        },
-        "target_pct": {
-          "quote": "Achieve a 5% profit target ($5,000) during Phase 1.",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs"
-        },
-        "split_pct": {
-          "quote": "Daily 85% Split",
-          "url": "https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 5,
-      "split_pct": 85
+      }
     }
   ]
 }
