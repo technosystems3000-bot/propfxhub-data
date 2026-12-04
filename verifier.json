@@ -1,928 +1,2202 @@
 {
   "role": "verifier",
-  "run_id": "20261203T213407-lmi",
-  "finished_at": "2026-12-04T09:35:59.122Z",
-  "status": "ok",
-  "notes": "Catalog: 18 currently purchasable configurations, all written and all have verified list entry prices: Standard (6 sizes), No Activation Fee (6), and Direct Funded (6), all on VolFix. Known rows 64–81 are all accounted for. Homepage has the three live tabs and six sizes ($10K, $30K, $50K, $100K, $150K, $300K); no other current family/platform/size tab was found. List prices are the struck-through values; current automatic 20% discount applies to new accounts and extensions until 13 December, so entry_price retains list price and discount_pct is 20. Standard evaluation has listed activation fees; No Activation Fee has $0 activation fee. Direct Funded shows restart cost, activation fee and subscription duration as not applicable, so those fields are omitted. Evaluation is one Qualifying Session with 2 minimum trading days; Mini lasts 15 days, other evaluation subscriptions 30 days, no automatic extension. Direct gives a Funded Session without Qualifying and has 20% consistency target. Maximum trailing drawdown is EOD: violation checked in real time and recalculated EOD. Daily Pause is a daily limit, dynamically calculated from the prior account balance at rollover; reported dollar figures are official initial account limits. Split field is 100 because the official profit split is 100% on withdrawals up to cumulative $30,000; thereafter trader share is 90%. Funded payout conditions: earliest after 5 qualifying days, $250 minimum, 50% consistency rule (Direct 20%). Pages read: homepage all three pricing tabs/six sizes; the 10K Standard, No Activation Fee and Direct configuration/order pages; Qualifying rules and Activation Fee rules; Funded rules; Daily Pause; profit split; terms; VolFix access. Browser-control call was unavailable; switched to official site retrieval and opened configuration pages. No material source conflict in current prices/rules. No coupon code was active; promotion is automatic.",
-  "site_url": "https://lmitrade.com/",
+  "run_id": "20261204T095447-lucid-trading",
+  "finished_at": "2026-12-04T10:39:09.260Z",
+  "status": "partial",
+  "notes": "Known programs: 16; written: 44 (16 known, 28 additional selector states); verified list entry_price: 20. Current public catalog: LucidPro, LucidFlex, LucidDaily, LucidDirect, each 25K/50K/100K/150K; default Pro/Flex DLL ON, Flex 40% consistency, Daily EOD evaluation + Intraday funded + DLL ON + 40% consistency. Direct 25K has no DLL. Homepage tabs and every size were read, with embedded LucidPricingConfig and live cards; alternative DLL OFF, 50% consistency, Daily Intraday evaluation and EOD funded were selected separately. Those additive alternatives show an unchanged struck base price alongside a changed coupon price, so their entry_price is omitted except Daily Intraday evaluation, whose base price changed explicitly. Their combined selector permutations and exact un-discounted add-on totals remain unresolved after source, configurator and Help Center checks; no amount was inferred. The VAULT code is displayed for checkout with 30%-lower examples; coupon only, no discount_pct; expiration and eligibility dates not stated. Current page conflicts with Help Center: Pro 25K DLL $600 on page vs 'None' in https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account; Daily evaluation default 40% on page vs 50% in https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation. Page values used. Flex and Daily funded payout split is 90/10, as are Pro and Direct. Daily funded news restriction (high-impact USD, flat one minute either side): https://support.lucidtrading.com/en/articles/15997244-luciddaily-funded-account. Flex requires five profitable days before payouts: https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts; Pro buffer and 40% funded consistency: https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts; Direct first payout goals and 20% consistency: https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives. Legacy LucidBlack and LucidMaxx appear in Help Center but not the complete four-tab purchasable homepage catalog; not listed as current products. Tools: GitHub connector, live cloud browser/configurator, embedded page config, official Help Center and official-site search. Checkout was not entered; no purchase or login.",
+  "discontinued": [],
+  "site_url": "https://lucidtrading.com/",
   "programs": [
     {
-      "row_id": 64,
       "category": "futures",
-      "size": 10000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 40,
-      "discount_pct": 20,
-      "activation_fee": 0,
-      "reset_fee": 30,
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "target_pct": 7,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Standard: Subscription Cost ~~$40~~ $32.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $700 for the $10,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
+          "quote": "ONE TIME FEE\n$116",
+          "url": "https://lucidtrading.com/"
         },
         "reset_fee": {
-          "quote": "Restart Cost $30.",
-          "url": "https://lmitrade.com/"
-        }
-      }
-    },
-    {
-      "row_id": 70,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 40,
-      "discount_pct": 20,
-      "activation_fee": 0,
-      "reset_fee": 30,
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "target_pct": 7,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee: Subscription Cost ~~$40~~ $32.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $700 for the $10,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Reset Fee\n$81",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $30.",
-          "url": "https://lmitrade.com/"
-        }
-      }
-    },
-    {
-      "row_id": 76,
-      "category": "futures",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "entry_price": 125,
-      "discount_pct": 20,
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded: Account Cost ~~$125~~ $100.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
         },
         "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
         }
-      }
-    },
-    {
-      "row_id": 65,
-      "category": "futures",
-      "size": 30000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
+      },
+      "row_id": 112,
+      "entry_price": 116,
+      "reset_fee": 81,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_type": "EOD",
-      "entry_price": 49,
-      "discount_pct": 20,
-      "activation_fee": 109,
-      "reset_fee": 35,
       "dd_usd": 1000,
-      "dll_usd": 750,
+      "dll_usd": 600,
       "target_pct": 5,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard: Subscription Cost ~~$49~~ $40.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1500 for the $30,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $109.",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $35.",
-          "url": "https://lmitrade.com/"
-        }
-      }
+      "split_pct": 90
     },
     {
-      "row_id": 71,
       "category": "futures",
-      "size": 30000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 74,
-      "discount_pct": 20,
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$180",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$126",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        }
+      },
+      "row_id": 113,
+      "entry_price": 180,
+      "reset_fee": 126,
       "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$272",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$190",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        }
+      },
+      "row_id": 114,
+      "entry_price": 272,
+      "reset_fee": 190,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$365",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$255",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        }
+      },
+      "row_id": 115,
+      "entry_price": 365,
+      "reset_fee": 255,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$76",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$53",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "row_id": 120,
+      "entry_price": 76,
+      "reset_fee": 53,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$127",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$88",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "row_id": 121,
+      "entry_price": 127,
+      "reset_fee": 88,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$215",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$150",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "row_id": 122,
+      "entry_price": 215,
+      "reset_fee": 150,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME FEE\n$323",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$225",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "row_id": 123,
+      "entry_price": 323,
+      "reset_fee": 225,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$86",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$60",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "row_id": 124,
+      "entry_price": 86,
+      "reset_fee": 60,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$122",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$85",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "row_id": 125,
+      "entry_price": 122,
+      "reset_fee": 85,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$200",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$140",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "row_id": 126,
+      "entry_price": 200,
+      "reset_fee": 140,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$286",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$200",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "row_id": 127,
+      "entry_price": 286,
+      "reset_fee": 200,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$329",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        }
+      },
+      "row_id": 116,
+      "entry_price": 329,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$515",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        }
+      },
+      "row_id": 117,
+      "entry_price": 515,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$700",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,100",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        }
+      },
+      "row_id": 118,
+      "entry_price": 700,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3500,
+      "dll_usd": 2100,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$836",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$5,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        }
+      },
+      "row_id": 119,
+      "entry_price": 836,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday Eval)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$72",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$50",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nIntraday",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "entry_price": 72,
       "reset_fee": 50,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "Intraday",
       "dd_usd": 1000,
-      "dll_usd": 750,
+      "dll_usd": 600,
       "target_pct": 5,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee: Subscription Cost ~~$74~~ $60.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1500 for the $30,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $50.",
-          "url": "https://lmitrade.com/"
-        }
-      }
+      "split_pct": 90
     },
     {
-      "row_id": 77,
       "category": "futures",
-      "size": 30000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday Eval)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$94",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$65",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nIntraday",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "entry_price": 94,
+      "reset_fee": 65,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday Eval)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$158",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$110",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nIntraday",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "entry_price": 158,
+      "reset_fee": 110,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday Eval)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "ONE TIME PAYMENT\n$229",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee\n$160",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nIntraday",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "entry_price": 229,
+      "reset_fee": 160,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "Intraday",
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$96",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        }
+      },
+      "reset_fee": 96,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_type": "EOD",
-      "entry_price": 300,
-      "discount_pct": 20,
       "dd_usd": 1000,
-      "dll_usd": 750,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded: Account Cost ~~$300~~ $240.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        }
-      }
+      "target_pct": 5,
+      "split_pct": 90
     },
     {
-      "row_id": 66,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 56,
-      "discount_pct": 20,
-      "activation_fee": 129,
-      "reset_fee": 39,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "entry_price": {
-          "quote": "Standard: Subscription Cost ~~$56~~ $45.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3000 for the $50,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        "reset_fee": {
+          "quote": "Reset Fee\n$156",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $129.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $39.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
         }
-      }
+      },
+      "reset_fee": 156,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 72,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$225",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        }
+      },
+      "reset_fee": 225,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$300",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        }
+      },
+      "reset_fee": 300,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$68",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "reset_fee": 68,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 81,
-      "discount_pct": 20,
-      "activation_fee": 0,
-      "reset_fee": 55,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee: Subscription Cost ~~$81~~ $65.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3000 for the $50,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        "reset_fee": {
+          "quote": "Reset Fee\n$123",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $55.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
         }
-      }
+      },
+      "reset_fee": 123,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 78,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$195",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "reset_fee": 195,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$265",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "reset_fee": 265,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$80",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 80,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
       "category": "futures",
       "size": 50000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$115",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 115,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_type": "EOD",
-      "entry_price": 450,
-      "discount_pct": 20,
       "dd_usd": 2000,
-      "dll_usd": 1000,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded: Account Cost ~~$450~~ $360.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        }
-      }
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 67,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 111,
-      "discount_pct": 20,
-      "activation_fee": 139,
-      "reset_fee": 69,
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "entry_price": {
-          "quote": "Standard: Subscription Cost ~~$111~~ $89.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6000 for the $100,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        "reset_fee": {
+          "quote": "Reset Fee\n$180",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $139.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $69.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
         }
-      }
+      },
+      "reset_fee": 180,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 73,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (DLL OFF)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$250",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 250,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$58",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "reset_fee": 58,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$96",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "reset_fee": 96,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 150,
-      "discount_pct": 20,
-      "activation_fee": 0,
-      "reset_fee": 89,
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee: Subscription Cost ~~$150~~ $120.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6000 for the $100,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        "reset_fee": {
+          "quote": "Reset Fee\n$170",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $89.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
         }
-      }
+      },
+      "reset_fee": 170,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 79,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$250",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
+        }
+      },
+      "reset_fee": 250,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$65",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 65,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$95",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 95,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
       "category": "futures",
       "size": 100000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$155",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 155,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_type": "EOD",
-      "entry_price": 610,
-      "discount_pct": 20,
       "dd_usd": 3000,
-      "dll_usd": 1500,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded: Account Cost ~~$610~~ $488.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        }
-      }
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 68,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 186,
-      "discount_pct": 20,
-      "activation_fee": 149,
-      "reset_fee": 99,
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (50% Consistency)",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "entry_price": {
-          "quote": "Standard: Subscription Cost ~~$186~~ $149.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9000 for the $150,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        "reset_fee": {
+          "quote": "Reset Fee\n$220",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $149.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $99.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
         }
-      }
-    },
-    {
-      "row_id": 74,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 211,
-      "discount_pct": 20,
+      },
+      "reset_fee": 220,
       "activation_fee": 0,
-      "reset_fee": 99,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
       "dd_usd": 4500,
-      "dll_usd": 2500,
+      "dll_usd": 2700,
       "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee: Subscription Cost ~~$211~~ $169.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9000 for the $150,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $99.",
-          "url": "https://lmitrade.com/"
-        }
-      }
+      "split_pct": 90
     },
     {
-      "row_id": 80,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (EOD Funded)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$115",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$1,250",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 115,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (EOD Funded)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$165",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 165,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (EOD Funded)",
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "reset_fee": {
+          "quote": "Reset Fee\n$270",
+          "url": "https://lucidtrading.com/"
+        },
+        "activation_fee": {
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$6,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        }
+      },
+      "reset_fee": 270,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "split_pct": 90
+    },
+    {
       "category": "futures",
       "size": 150000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "entry_price": 730,
-      "discount_pct": 20,
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded: Account Cost ~~$730~~ $584.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        }
-      }
-    },
-    {
-      "row_id": 69,
-      "category": "futures",
-      "size": 300000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 211,
-      "discount_pct": 20,
-      "activation_fee": 169,
-      "reset_fee": 139,
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (EOD Funded)",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "entry_price": {
-          "quote": "Standard: Subscription Cost ~~$211~~ $169.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $20000 for the $300,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        "reset_fee": {
+          "quote": "Reset Fee\n$385",
+          "url": "https://lucidtrading.com/"
         },
         "activation_fee": {
-          "quote": "Activation fee $169.",
-          "url": "https://lmitrade.com/"
+          "quote": "Account Activation Fee:\nFREE",
+          "url": "https://lucidtrading.com/"
         },
-        "reset_fee": {
-          "quote": "Restart Cost $139.",
-          "url": "https://lmitrade.com/"
+        "monthly_fee": {
+          "quote": "No monthly subscription or funded account activation fees",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown In Eval\nEOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit\n$4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit\n$2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target\n$9,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "split_pct": {
+          "quote": "90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
         }
-      }
-    },
-    {
-      "row_id": 75,
-      "category": "futures",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 311,
-      "discount_pct": 20,
+      },
+      "reset_fee": 385,
       "activation_fee": 0,
-      "reset_fee": 149,
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee: Subscription Cost ~~$311~~ $249.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        },
-        "target_pct": {
-          "quote": "Profit Target $20000 for the $300,000 account.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0.",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $149.",
-          "url": "https://lmitrade.com/"
-        }
-      }
-    },
-    {
-      "row_id": 81,
-      "category": "futures",
-      "size": 300000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
+      "monthly_fee": 0,
       "dd_type": "EOD",
-      "entry_price": 1000,
-      "discount_pct": 20,
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "split_pct": 100,
-      "source_url": "https://lmitrade.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded: Account Cost ~~$1000~~ $800.",
-          "url": "https://lmitrade.com/"
-        },
-        "discount_pct": {
-          "quote": "20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 13 December.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD) — Checked for violation in real-time. Recalculated at EOD.",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD): $450, $1,000, $2,000, $3,000, $4,500, $6,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause: $250, $750, $1,000, $1,500, $2,500, $3,500 by account size.",
-          "url": "https://lmitrade.com/"
-        },
-        "split_pct": {
-          "quote": "Get 100% on all withdrawals up to a total of $30,000, and then the profit split is 90/10, with 90% going to the trader.",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496474912671-Profit-Split"
-        }
-      }
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "split_pct": 90
     }
   ]
 }
