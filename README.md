@@ -55,3 +55,39 @@ a known program listed in `discontinued` (official URL) by BOTH agents is remove
 The Bridge always uses the latest committed version of each file and closes a run about 15 minutes after the last change,
 so a corrected re-commit is fine. After loading, the Bridge writes `runs/<run_id>.json` (what was loaded, conflicts, news and a
 check that the values are served by the public site data).
+
+## Brokers (`"kind": "broker"` in tasks.json)
+When `tasks.json` has `"kind": "broker"`, the company is a forex/CFD broker, not a prop firm. Same files, same run flow, same evidence rules;
+only the content differs. Ignore everything about programs, sizes, prices, drawdown, `known_programs`, `discontinued` and `allowed.category/type/dd_type`.
+Use `known_account_types` (row_id + name, no values) instead of `known_programs`, and `fields` / `profile_fields` from tasks.json.
+Source = the broker's own official site only (the page it serves by default is the truth; note the legal entity / region in `notes`).
+Collect EVERY account type the official account-comparison page publishes (Standard, Raw/ECN, Pro, Cent, Islamic, and so on), including ones not in `known_account_types`.
+```json
+{
+  "role": "searcher",
+  "run_id": "<copy from tasks.json>",
+  "finished_at": "2026-12-01T12:20:00Z",
+  "status": "ok | partial | blocked",
+  "notes": "short free text (entity / region of the page you used)",
+  "site_url": "https://official-site",
+  "profile": {"legal_entity": "Example Markets Ltd", "country": "Cyprus", "founded_year": "2009", "source_url": "https://page-where-seen"},
+  "account_types": [{
+    "row_id": 5,
+    "name": "Raw Spread",
+    "eurusd_spread": "from 0.0 pips", "eurusd_spread_num": 0.0,
+    "commission": "$3.50 per side per lot", "commission_num": 7,
+    "min_deposit": "$200", "min_deposit_num": 200,
+    "max_leverage": "500:1", "max_leverage_num": 500,
+    "leverage": "", "margin_eurusd": "",
+    "platforms": ["MT4", "MT5", "cTrader"],
+    "source_url": "https://page-where-seen",
+    "evidence": {"eurusd_spread": {"quote": "exact text", "url": "https://…"}}
+  }],
+  "news": []
+}
+```
+- The text fields are what the site shows (short, as published). The `*_num` fields are what the Bridge compares: `eurusd_spread_num` in pips, `commission_num` in USD per lot per round turn (0 when none; convert per-side to round turn), `min_deposit_num` in USD (0 when none; convert other currencies only if the page states USD), `max_leverage_num` = N of 1:N. Leave a `_num` out when it cannot be stated exactly.
+- Copy `row_id` and `name` exactly for a type in `known_account_types`; omit `row_id` for a new type.
+- `profile` (legal entity, country, founded year) only when the official site states it (About / Legal / Footer).
+- Every value needs evidence (quote + official URL). Nothing from review or comparison sites. `news` is Searcher-only, as for prop firms.
+Bridge rules: both agents must agree (the numbers when both give them, else the text); an empty field is filled, a different one is corrected (logged, revertable); a new account type needs name, EUR/USD spread and commission from both; the Bridge stamps the check date itself.
