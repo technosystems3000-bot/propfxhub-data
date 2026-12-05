@@ -1,81 +1,252 @@
 {
   "role": "searcher",
-  "run_id": "20261205T114330-ig",
-  "finished_at": "2026-12-05T12:05:00Z",
-  "status": "ok",
-  "notes": "Full audit of official IG UK pages (default UK/international site). CFD accounts are provided by IG Markets Ltd and spread betting by IG Index Ltd. EUR/USD minimum spread is 0.6 points; forex has no separate commission; retail EUR/USD margin is 3.33% (1:30) and professional margin 0.45% (1:222). Bank-transfer deposits have no minimum; card deposits have a USD 50 transaction minimum. The international-offering table also shows a £250 UK card-opening figure, so payment-method/region differences are recorded. Current leveraged account family found: the known combined Spread betting / CFD account; no separate Standard/Raw/Cent/Islamic forex rows on the live UK comparison pages. Official forex, charges, margin, account-help, deposits, platform, legal, About and press-release pages checked.",
-  "site_url": "https://www.ig.com",
+  "run_id": "20261205T121746-oanda",
+  "finished_at": "2026-12-05T12:25:00Z",
+  "status": "partial",
+  "notes": "Audited the official OANDA Australia account-comparison page and linked account, platform, legal, group-history and press-release pages. The page lists exactly six live account configurations matching all known rows: Standard, Raw, Premium Spreads, Premium Commission, Professional and Professional Plus. Default regional entity is OANDA Australia Pty Ltd, Australia (ASIC AFSL 412981); other OANDA regions/entities have different conditions. AUD commissions and AUD premium-deposit requirements are preserved as published; USD numeric conversion is omitted where the page gives only AUD. Professional and Professional Plus inherit Premium Spreads OR Premium Commissions, so the comparison table does not publish one standalone EUR/USD spread or commission for those two rows; those fields are intentionally omitted. Premium Spreads says 'up to 0.2' rather than 'from', preserved verbatim. OANDA Group states it was founded in 1996. Recovery completed with direct browser inspection of every comparison-table row and official source cross-checks.",
+  "site_url": "https://www.oanda.com",
   "profile": {
-    "legal_entity": "IG Markets Ltd (CFD) / IG Index Ltd (spread betting)",
-    "country": "United Kingdom",
-    "founded_year": "1974",
-    "source_url": "https://www.ig.com/uk/help-and-support/articles/687038-what-account-types-does-ig-offer",
+    "legal_entity": "OANDA Australia Pty Ltd",
+    "country": "Australia",
+    "founded_year": "1996",
+    "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
     "evidence": {
       "legal_entity": {
-        "quote": "CFD accounts are provided by IG Markets Ltd, spread betting is provided by IG Index Ltd.",
-        "url": "https://www.ig.com/uk/help-and-support/articles/687038-what-account-types-does-ig-offer"
+        "quote": "OANDA Australia Pty Ltd is regulated by the Australian Securities and Investments Commission ASIC (ABN 26 152 088 349, AFSL No. 412981) and is the issuer of the products or services on this website.",
+        "url": "https://www.oanda.com/au-en/trading/account-comparison/"
       },
       "country": {
-        "quote": "Registered in England and Wales ... 88 Wood Street, London EC2V 7QR.",
-        "url": "https://www.ig.com/uk/help-and-support/articles/687038-what-account-types-does-ig-offer"
+        "quote": "OANDA Australia Pty Ltd has its office at Level 26, 1 Bligh Street, Sydney, NSW, 2000, Australia.",
+        "url": "https://www.oanda.com/au-en/trading/account-comparison/"
       },
       "founded_year": {
-        "quote": "When IG was founded in 1974, we were the world's first spread betting firm.",
-        "url": "https://www.iggroup.com/about-us"
+        "quote": "Since its founding in 1996, OANDA has established regulated entities and leadership teams in many of the world's most active financial markets.",
+        "url": "https://www.oanda.com/group/press-release/oanda-acquired-by-ftmo/"
       }
     }
   },
   "account_types": [
     {
-      "row_id": 1,
-      "name": "Spread betting / CFD account",
-      "eurusd_spread": "From 0.6 points",
+      "row_id": 2,
+      "name": "Standard",
+      "eurusd_spread": "from 0.6 on major FX CFDs pairs",
       "eurusd_spread_num": 0.6,
-      "commission": "None for forex/spread betting; CFD share commissions are separate",
+      "commission": "-",
       "commission_num": 0,
-      "min_deposit": "No minimum for bank transfer; USD 50 minimum per debit/credit-card transaction",
+      "min_deposit": "No minimum",
       "min_deposit_num": 0,
-      "max_leverage": "1:30 for retail EUR/USD",
-      "max_leverage_num": 30,
-      "leverage": "Professional EUR/USD margin 0.45%, equivalent to 1:222",
-      "margin_eurusd": "Retail margin 3.33%; professional margin 0.45%",
+      "max_leverage": "Retail clients 30:1; PRO clients up to 300:1",
+      "max_leverage_num": 300,
       "platforms": [
-        "IG online/web platform",
-        "IG mobile app",
+        "OANDA web",
+        "OANDA mobile",
         "MetaTrader 4",
-        "ProRealTime",
-        "TradingView",
-        "L2 Dealer"
+        "MetaTrader 5",
+        "TradingView"
       ],
-      "source_url": "https://www.ig.com/uk/forex",
+      "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
       "evidence": {
         "eurusd_spread": {
-          "quote": "EUR/USD minimum spread 0.6",
-          "url": "https://www.ig.com/uk/charges"
+          "quote": "from 0.6 on major FX CFDs pairs",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
         },
         "commission": {
-          "quote": "Forex trading costs are built into the spread; no separate commission is charged on forex trades.",
-          "url": "https://www.ig.com/uk/charges"
+          "quote": "-",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
         },
         "min_deposit": {
-          "quote": "There is no minimum deposit when you fund your account by bank transfer. The minimum debit/credit-card deposit is $50 per transaction.",
-          "url": "https://www.ig.com/uk/help-and-support/articles/685866-what-s-the-minimum-and-maximum-amount-i-can-deposit"
+          "quote": "No minimum",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
         },
         "max_leverage": {
-          "quote": "EUR/USD retail margin 3.33% (leverage 1:30).",
-          "url": "https://www.ig.com/uk/charges/margin"
-        },
-        "leverage": {
-          "quote": "Professional clients can trade EUR/USD at 0.45% margin, equivalent to 1:222.",
-          "url": "https://www.ig.com/uk/forex"
-        },
-        "margin_eurusd": {
-          "quote": "EUR/USD retail margin 3.33%; professional margin 0.45%.",
-          "url": "https://www.ig.com/uk/forex"
+          "quote": "Retail clients 30:1 PRO clients up to 300:1",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
         },
         "platforms": {
-          "quote": "Our web platform, mobile app, ProRealTime, MetaTrader 4 and L2 Dealer are all free to use; TradingView is also available for IG spread betting and CFD trading.",
-          "url": "https://www.ig.com/uk/trading-platforms"
+          "quote": "Take a position ... using our platforms, TradingView, MT4 and MT5; footer lists OANDA mobile and OANDA web.",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        }
+      }
+    },
+    {
+      "row_id": 3,
+      "name": "Raw",
+      "eurusd_spread": "from 0.0 on major FX CFDs pairs",
+      "eurusd_spread_num": 0,
+      "commission": "A$3.50 per lot traded",
+      "min_deposit": "No minimum",
+      "min_deposit_num": 0,
+      "max_leverage": "Retail clients 30:1; PRO clients up to 300:1",
+      "max_leverage_num": 300,
+      "platforms": [
+        "OANDA web",
+        "OANDA mobile",
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView"
+      ],
+      "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "Spreads from 0.0 on major FX CFDs pairs",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "commission": {
+          "quote": "A$3.50 per lot traded",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "min_deposit": {
+          "quote": "No minimum",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Retail clients 30:1 PRO clients up to 300:1",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "platforms": {
+          "quote": "Take a position ... using our platforms, TradingView, MT4 and MT5; footer lists OANDA mobile and OANDA web.",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        }
+      }
+    },
+    {
+      "row_id": 4,
+      "name": "Premium Spreads",
+      "eurusd_spread": "Reduced spreads up to 0.2 on major FX CFDs",
+      "eurusd_spread_num": 0.2,
+      "commission": "-",
+      "commission_num": 0,
+      "min_deposit": "AUD 10,000",
+      "max_leverage": "Retail clients 30:1; PRO clients up to 300:1",
+      "max_leverage_num": 300,
+      "platforms": [
+        "OANDA web",
+        "OANDA mobile",
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView"
+      ],
+      "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "Reduced spreads up to: 0.2 on major FX CFDs",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "commission": {
+          "quote": "-",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "min_deposit": {
+          "quote": "AUD 10,000",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Retail clients 30:1 PRO clients up to 300:1",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "platforms": {
+          "quote": "Take a position ... using our platforms, TradingView, MT4 and MT5; footer lists OANDA mobile and OANDA web.",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        }
+      }
+    },
+    {
+      "row_id": 5,
+      "name": "Premium Commission",
+      "eurusd_spread": "from 0.0 on major FX CFDs pairs",
+      "eurusd_spread_num": 0,
+      "commission": "A$2.75 per lot traded",
+      "min_deposit": "AUD 10,000",
+      "max_leverage": "Retail clients 30:1; PRO clients up to 300:1",
+      "max_leverage_num": 300,
+      "platforms": [
+        "OANDA web",
+        "OANDA mobile",
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView"
+      ],
+      "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "FX spreads from 0.0",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "commission": {
+          "quote": "A$2.75 per lot traded",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "min_deposit": {
+          "quote": "AUD 10,000",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Retail clients 30:1 PRO clients up to 300:1",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "platforms": {
+          "quote": "Take a position ... using our platforms, TradingView, MT4 and MT5; footer lists OANDA mobile and OANDA web.",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        }
+      }
+    },
+    {
+      "row_id": 6,
+      "name": "Professional",
+      "min_deposit": "No minimum",
+      "min_deposit_num": 0,
+      "max_leverage": "Up to 200:1 on selected FX CFDs pairs and Indices CFDs; 100:1 on Gold CFDs",
+      "max_leverage_num": 200,
+      "platforms": [
+        "OANDA web",
+        "OANDA mobile",
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView"
+      ],
+      "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
+      "evidence": {
+        "min_deposit": {
+          "quote": "No minimum",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Up to 200:1 on selected FX CFDs pairs and Indices CFDs; 100:1 on Gold CFDs",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "platforms": {
+          "quote": "Take a position ... using our platforms, TradingView, MT4 and MT5; footer lists OANDA mobile and OANDA web.",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        }
+      }
+    },
+    {
+      "row_id": 7,
+      "name": "Professional Plus",
+      "min_deposit": "No minimum",
+      "min_deposit_num": 0,
+      "max_leverage": "Up to 300:1 on selected FX CFDs pairs and Indices CFDs; 200:1 on Gold CFDs; 100:1 on Oil CFDs; 10:1 on Bitcoin CFDs",
+      "max_leverage_num": 300,
+      "platforms": [
+        "OANDA web",
+        "OANDA mobile",
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "TradingView"
+      ],
+      "source_url": "https://www.oanda.com/au-en/trading/account-comparison/",
+      "evidence": {
+        "min_deposit": {
+          "quote": "No minimum",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Up to 300:1 on selected FX CFDs pairs and Indices CFDs; 200:1 on Gold CFDs; 100:1 on Oil CFDs; 10:1 on Bitcoin CFDs",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
+        },
+        "platforms": {
+          "quote": "Take a position ... using our platforms, TradingView, MT4 and MT5; footer lists OANDA mobile and OANDA web.",
+          "url": "https://www.oanda.com/au-en/trading/account-comparison/"
         }
       }
     }
@@ -83,27 +254,27 @@
   "news": [
     {
       "category": "brokers",
-      "title": "IG launches daily Anthropic options after landmark IPO",
-      "body": "IG announced the launch of the world's first daily Anthropic options following the company's landmark IPO. Published 1 December 2026.",
-      "source_url": "https://www.ig.com/uk/media-centre/press-release-overview"
+      "title": "OANDA Australia expands offering with US and European share CFDs",
+      "body": "OANDA announced on 15 January 2026 that its Australian CFD offering added share CFDs on US and European listed stocks and introduced a new OANDA One sub-account using MT5.",
+      "source_url": "https://www.oanda.com/group/press-release/oanda-australia-expands-share-cfd-offering-us-eu/"
     },
     {
       "category": "brokers",
-      "title": "IG introduces zero-commission crypto trading for Bitcoin, Ethereum and Solana",
-      "body": "IG announced zero-commission crypto trading for Bitcoin, Ethereum and Solana on 1 June 2026.",
-      "source_url": "https://www.ig.com/uk/media-centre/press-release-overview"
+      "title": "OANDA Prop Trader transitions to FTMO Group",
+      "body": "OANDA announced on 2 March 2026 that its proprietary trading business, OANDA Prop Trader, would transition into the FTMO Group; the formal transition period was scheduled to conclude on 31 March 2026.",
+      "source_url": "https://www.oanda.com/group/press-release/oanda-prop-trader-transition-ftmo-group/"
     },
     {
       "category": "brokers",
-      "title": "IG agrees landmark Sky Sports Premier League partnership",
-      "body": "IG announced a landmark Sky Sports Premier League partnership through Sky Media on 21 August 2026.",
-      "source_url": "https://www.ig.com/uk/media-centre/press-release-overview"
+      "title": "OANDA named #1 for Client Satisfaction and Platform Features in the UK",
+      "body": "OANDA announced on 9 July 2026 that Investment Trends recognised it for Overall Client Satisfaction and Platform Features in the UK.",
+      "source_url": "https://www.oanda.com/group/press-release/"
     },
     {
-      "category": "regulation",
-      "title": "IG Group completed issuer substitution after redomiciliation",
-      "body": "IG Group announced that, effective 13 November 2026, IG Group Holdings plc incorporated in Jersey was substituted for the previous English/Welsh holding company as issuer.",
-      "source_url": "https://www.iggroup.com/investor-relations/press-releases"
+      "category": "brokers",
+      "title": "OANDA named 2026's Most Trusted Global Broker and Top Forex Broker in Singapore",
+      "body": "OANDA announced on 26 October 2026 that it received the 2026 Most Trusted Broker global award and Best Singapore Forex Broker recognition.",
+      "source_url": "https://www.oanda.com/group/press-release/oanda-named-2026s-most-trusted-global-broker/"
     }
   ]
 }
