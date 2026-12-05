@@ -1,237 +1,143 @@
 {
   "role": "verifier",
-  "run_id": "20261205T104653-hfm",
-  "finished_at": "2026-12-05T12:00:00Z",
+  "run_id": "20261205T110902-ic_markets",
+  "finished_at": "2026-12-05T12:30:00Z",
   "status": "partial",
-  "notes": "Audited HFM official site with cloud browser and official pages. hfm.com/int pages redirect by execution-region geolocation to hfeu.com/en, whose default legal entity is HF Markets (Europe) Ltd (Cyprus) and whose account comparison exposes only Premium Pro for Eligible Counterparties and Professional per se clients. Global HFM account comparison and each global account page were independently checked via official first-party pages; global catalog contains InfinityX, Cent, Zero, Pro and Premium. Exact EUR/USD spreads were taken from the official EURUSD trading-specification table (InfinityX 0.5, Cent 1.4, Zero 0.0, Pro 0.6, Premium 1.4); this supersedes InfinityX generic comparison text From 0.3 pip. Zero account page conflict: account-details states minimum opening deposit $0/€0 while its FAQ states $25; account-details value used. HFM company-news page checked: InfinityX introduced 02/04/2026 and Zero/Gold commission update 09/06/2025; no verifier news written. Global catalog pages were not fully renderable in browser because of mandatory regional redirect; this limitation prevents status ok. Pages opened/checked include homepage, EU account comparison, global comparison URL, InfinityX, Cent, Zero, Premium account pages, EUR/USD specification page, About, legal/documents, company-news and footer/legal links. Tools: cloud browser and official GitHub connector. No discontinued accounts identified.",
-  "site_url": "https://www.hfm.com",
+  "notes": "Audited the current official IC Markets EU site in the cloud browser: homepage/footer, account overview, Standard, Raw Spread, cTrader Raw, Funding, Range of Markets, FAQ (including all visible accordion topics), Professional Clients, About Us, Legal Documents links, platform/trading menus and official blog/press pages. The current account catalog on the account-comparison page is exactly Standard, Raw Spread (MetaTrader) and Raw Spread (cTrader). The Trading menu also exposes a Swap Free/Islamic link, but its official URL returns a 404 page ('The page you requested could not be found'), so it is not currently sold and is not written as an account type. Professional Clients is an eligibility category, not a separate pricing account. Account overview/range-of-markets tables state 'No minimum deposit' for the three accounts, while the FAQ states clients can open with as little as EUR 200; the exact account-comparison table value was used and the conflict is recorded. Raw MT4/MT5 commission is explicitly $7 round turn; cTrader page/table publishes '$3.0 per USD 100k' without stating round-turn direction, so commission_num is intentionally omitted for cTrader. The About page says IC Markets was incorporated in Limassol in 2018; legal disclosures also state company registration date 15 June 2016, so founded_year uses the site's stated 2018 operating/incorporation year. Default regional entity: IC Markets (EU) Ltd, Cyprus, CySEC 362/18. Official blog/press and market-news pages were checked for current announcements; no verifier news field is written.",
+  "site_url": "https://www.icmarkets.eu",
   "profile": {
-    "legal_entity": "HF Markets (Europe) Ltd",
+    "legal_entity": "IC Markets (EU) Ltd",
     "country": "Cyprus",
-    "founded_year": "2010",
-    "source_url": "https://www.hfeu.com/en/",
+    "founded_year": "2018",
+    "source_url": "https://www.icmarkets.eu/en/company/about-us",
     "evidence": {
       "legal_entity": {
-        "quote": "HF Markets is a registered brand name of HF Markets (Europe) Ltd",
-        "url": "https://www.hfeu.com/en/"
+        "quote": "IC Markets (EU) Ltd is a limited company registered in Cyprus under company number HE 356877",
+        "url": "https://www.icmarkets.eu/en/company/about-us"
       },
       "country": {
-        "quote": "registered and office address ... Larnaca, Cyprus",
-        "url": "https://www.hfeu.com/en/"
+        "quote": "incorporated in Limassol, Cyprus in 2018",
+        "url": "https://www.icmarkets.eu/en/company/about-us"
       },
       "founded_year": {
-        "quote": "Since 2010, HFM has empowered traders",
-        "url": "https://www.hfm.com/int/en/about"
+        "quote": "IC Markets was incorporated in Limassol, Cyprus in 2018",
+        "url": "https://www.icmarkets.eu/en/company/about-us"
       }
     }
   },
   "account_types": [
     {
-      "row_id": 23,
-      "name": "InfinityX",
-      "eurusd_spread": "0.5 pips",
-      "eurusd_spread_num": 0.5,
-      "commission": "No commission",
+      "row_id": 10,
+      "name": "Standard",
+      "eurusd_spread": "from 0.8 pips",
+      "eurusd_spread_num": 0.8,
+      "commission": "$0 per lot per side (no commission)",
       "commission_num": 0,
-      "min_deposit": "$500",
-      "min_deposit_num": 500,
-      "max_leverage": "Unlimited",
-      "platforms": [
-        "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
-      ],
-      "source_url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD",
-      "evidence": {
-        "eurusd_spread": {
-          "quote": "INFINITYX | Spreads as low as 0.5",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
-        },
-        "commission": {
-          "quote": "Commission: No",
-          "url": "https://www.hfm.com/int/en/trading-accounts/unlimited-leverage-account"
-        },
-        "min_deposit": {
-          "quote": "Minimum opening deposit: $500",
-          "url": "https://www.hfm.com/int/en/trading-accounts/unlimited-leverage-account"
-        },
-        "max_leverage": {
-          "quote": "INFINITYX | Leverage Limit | Unlimited",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
-        },
-        "platforms": {
-          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
-          "url": "https://www.hfm.com/int/en/trading-accounts?acid=m1a1duz2vw&refid=314605"
-        }
-      }
-    },
-    {
-      "row_id": 24,
-      "name": "Cent",
-      "eurusd_spread": "1.4 pips",
-      "eurusd_spread_num": 1.4,
-      "commission": "No commission",
-      "commission_num": 0,
-      "min_deposit": "$0",
+      "min_deposit": "No minimum deposit",
       "min_deposit_num": 0,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
+      "max_leverage": "1:30",
+      "max_leverage_num": 30,
       "platforms": [
         "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
+        "MetaTrader 5"
       ],
-      "source_url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD",
+      "source_url": "https://www.icmarkets.eu/en/trading-accounts/standard-account",
       "evidence": {
         "eurusd_spread": {
-          "quote": "CENT | Spreads as low as 1.4",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
+          "quote": "spreads from as low as 0.8 pip",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/standard-account"
         },
         "commission": {
-          "quote": "Commission: No",
-          "url": "https://www.hfm.com/int/en/trading-accounts/cent-account"
+          "quote": "Commission (per lot per side) $0",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
         },
         "min_deposit": {
-          "quote": "Minimum opening deposit: $0",
-          "url": "https://www.hfm.com/int/en/trading-accounts/cent-account"
+          "quote": "Minimum Deposit — No minimum deposit",
+          "url": "https://www.icmarkets.eu/en/trading-markets/range-of-markets"
         },
         "max_leverage": {
-          "quote": "CENT | Leverage Limit | 1:2000",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
+          "quote": "Leverage up to 1:30",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/standard-account"
         },
         "platforms": {
-          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
-          "url": "https://www.hfm.com/int/en/trading-accounts?acid=m1a1duz2vw&refid=314605"
+          "quote": "MetaTrader 4 & 5",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/standard-account"
         }
       }
     },
     {
-      "row_id": 25,
-      "name": "Zero",
-      "eurusd_spread": "0 pips on Forex",
-      "eurusd_spread_num": 0,
-      "commission": "$6 round turn per 1 lot",
-      "commission_num": 6,
-      "min_deposit": "$0/€0",
+      "row_id": 11,
+      "name": "Raw Spread",
+      "eurusd_spread": "0.1 pips average EUR/USD (from 0.0 pips)",
+      "eurusd_spread_num": 0.1,
+      "commission": "$3.50 per lot per side ($7.00 round turn)",
+      "commission_num": 7,
+      "min_deposit": "No minimum deposit",
       "min_deposit_num": 0,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
+      "max_leverage": "1:30",
+      "max_leverage_num": 30,
       "platforms": [
         "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
+        "MetaTrader 5"
       ],
-      "source_url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD",
+      "source_url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account",
       "evidence": {
         "eurusd_spread": {
-          "quote": "ZERO | Spreads as low as 0.0",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
+          "quote": "Our average EUR/USD spread is 0.1 pips",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account"
         },
         "commission": {
-          "quote": "Round Turn | $6",
-          "url": "https://www.hfm.com/int/en/trading-accounts/zero-account"
+          "quote": "$3.5 ($7.0 per lot round turn)",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
         },
         "min_deposit": {
-          "quote": "Minimum opening deposit: $0/ €0",
-          "url": "https://www.hfm.com/int/en/trading-accounts/zero-account"
+          "quote": "Minimum Deposit — No minimum deposit",
+          "url": "https://www.icmarkets.eu/en/trading-markets/range-of-markets"
         },
         "max_leverage": {
-          "quote": "ZERO | Leverage Limit | 1:2000",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
+          "quote": "1:30 Leverage",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account"
         },
         "platforms": {
-          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
-          "url": "https://www.hfm.com/int/en/trading-accounts?acid=m1a1duz2vw&refid=314605"
+          "quote": "MetaTrader 4 & 5",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account"
         }
       }
     },
     {
-      "row_id": 26,
-      "name": "Pro",
-      "eurusd_spread": "0.6 pips",
-      "eurusd_spread_num": 0.6,
-      "commission": "No commission",
-      "commission_num": 0,
-      "min_deposit": "$100/€100",
-      "min_deposit_num": 100,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
-      "platforms": [
-        "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
-      ],
-      "source_url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD",
-      "evidence": {
-        "eurusd_spread": {
-          "quote": "PRO | Spreads as low as 0.6",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
-        },
-        "commission": {
-          "quote": "Zero commission",
-          "url": "https://www.hfm.com/load_terms?file=HFSV%2F2026-02_HFSV_Account_Opening_Agreement_2026-02.pdf"
-        },
-        "min_deposit": {
-          "quote": "Minimum opening deposit: $100/ €100",
-          "url": "https://www.hfm.com/int/en/trading-accounts?acid=m1a1duz2vw&refid=314605"
-        },
-        "max_leverage": {
-          "quote": "PRO | Leverage Limit | 1:2000",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
-        },
-        "platforms": {
-          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
-          "url": "https://www.hfm.com/int/en/trading-accounts?acid=m1a1duz2vw&refid=314605"
-        }
-      }
-    },
-    {
-      "row_id": 27,
-      "name": "Premium",
-      "eurusd_spread": "1.4 pips",
-      "eurusd_spread_num": 1.4,
-      "commission": "No commission",
-      "commission_num": 0,
-      "min_deposit": "$0/€0",
+      "row_id": 12,
+      "name": "Raw Spread (cTrader)",
+      "eurusd_spread": "0.1 pips average EUR/USD (from 0.0 pips)",
+      "eurusd_spread_num": 0.1,
+      "commission": "$3.0 per USD 100k",
+      "min_deposit": "No minimum deposit",
       "min_deposit_num": 0,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
+      "max_leverage": "1:30",
+      "max_leverage_num": 30,
       "platforms": [
-        "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
+        "cTrader"
       ],
-      "source_url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD",
+      "source_url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw",
       "evidence": {
         "eurusd_spread": {
-          "quote": "PREMIUM | Spreads as low as 1.4",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
+          "quote": "Spreads from 0.0 pips; average on EURUSD being 0.1 pips",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw"
         },
         "commission": {
-          "quote": "Commission: No",
-          "url": "https://www.hfm.com/int/en/trading-accounts/premium-account"
+          "quote": "$3.0 (per USD 100k)",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
         },
         "min_deposit": {
-          "quote": "Minimum opening deposit: $0/ €0",
-          "url": "https://www.hfm.com/int/en/trading-accounts/premium-account"
+          "quote": "Minimum Deposit — No minimum deposit",
+          "url": "https://www.icmarkets.eu/en/trading-markets/range-of-markets"
         },
         "max_leverage": {
-          "quote": "PREMIUM | Leverage Limit | 1:2000",
-          "url": "https://www.hfm.com/int/en/trading-instruments/single-product?symbol=EURUSD"
+          "quote": "1:30 Leverage",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw"
         },
         "platforms": {
-          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
-          "url": "https://www.hfm.com/int/en/trading-accounts?acid=m1a1duz2vw&refid=314605"
+          "quote": "cTrader Raw Spread Connectivity",
+          "url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw"
         }
       }
     }
