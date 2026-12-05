@@ -1,143 +1,74 @@
 {
   "role": "verifier",
-  "run_id": "20261205T110902-ic_markets",
-  "finished_at": "2026-12-05T12:30:00Z",
+  "run_id": "20261205T114330-ig",
+  "finished_at": "2026-12-05T13:00:00Z",
   "status": "partial",
-  "notes": "Audited the current official IC Markets EU site in the cloud browser: homepage/footer, account overview, Standard, Raw Spread, cTrader Raw, Funding, Range of Markets, FAQ (including all visible accordion topics), Professional Clients, About Us, Legal Documents links, platform/trading menus and official blog/press pages. The current account catalog on the account-comparison page is exactly Standard, Raw Spread (MetaTrader) and Raw Spread (cTrader). The Trading menu also exposes a Swap Free/Islamic link, but its official URL returns a 404 page ('The page you requested could not be found'), so it is not currently sold and is not written as an account type. Professional Clients is an eligibility category, not a separate pricing account. Account overview/range-of-markets tables state 'No minimum deposit' for the three accounts, while the FAQ states clients can open with as little as EUR 200; the exact account-comparison table value was used and the conflict is recorded. Raw MT4/MT5 commission is explicitly $7 round turn; cTrader page/table publishes '$3.0 per USD 100k' without stating round-turn direction, so commission_num is intentionally omitted for cTrader. The About page says IC Markets was incorporated in Limassol in 2018; legal disclosures also state company registration date 15 June 2016, so founded_year uses the site's stated 2018 operating/incorporation year. Default regional entity: IC Markets (EU) Ltd, Cyprus, CySEC 362/18. Official blog/press and market-news pages were checked for current announcements; no verifier news field is written.",
-  "site_url": "https://www.icmarkets.eu",
+  "notes": "Audited the current official IG Ireland site in the cloud browser: homepage/region, CFD page, Forex page, exact Forex CFD product-details table, Charges, Trading Platforms, About Us, Terms/Imprint, site map and official Media Centre/press pages. The default regional site is IG Ireland and the legal entity serving CFD, spread betting and options is IG Europe GmbH, Germany; spread betting is restricted to Ireland residents. The current trading account offering is represented by the single known combined Spread betting / CFD account; other pages describe ways to trade (barriers, vanilla options, DMA/Forex Direct) and an investment GIA, but these are products/services rather than additional EUR/USD leveraged account types and their required fields are not applicable. Exact EUR/USD minimum spread is taken from the dedicated CFD product-details table (0.6); the broader Charges page currently shows a conflicting EUR/USD minimum-spread figure of 0.8, so the exact product page wins and the conflict is recorded. The site says opening is free and funds are not required until a trade, so min_deposit_num is 0. Commission is explicitly commission-free for FX CFDs. Max leverage is up to 30x on selected markets; the EUR/USD retail margin table shows 3.33%. Platforms named across the account/forex pages are IG web platform, IG mobile trading app, MetaTrader 4 and ProRealTime. Official media/press pages checked; no verifier news field written.",
+  "site_url": "https://www.ig.com",
   "profile": {
-    "legal_entity": "IC Markets (EU) Ltd",
-    "country": "Cyprus",
-    "founded_year": "2018",
-    "source_url": "https://www.icmarkets.eu/en/company/about-us",
+    "legal_entity": "IG Europe GmbH",
+    "country": "Germany",
+    "founded_year": "1974",
+    "source_url": "https://www.ig.com/ie/about-us",
     "evidence": {
       "legal_entity": {
-        "quote": "IC Markets (EU) Ltd is a limited company registered in Cyprus under company number HE 356877",
-        "url": "https://www.icmarkets.eu/en/company/about-us"
+        "quote": "CFD, spread betting, options and share dealing are accounts provided by IG Europe GmbH",
+        "url": "https://www.ig.com/ie/terms-and-agreements/imprint"
       },
       "country": {
-        "quote": "incorporated in Limassol, Cyprus in 2018",
-        "url": "https://www.icmarkets.eu/en/company/about-us"
+        "quote": "IG Europe GmbH (a company incorporated in the Federal Republic of Germany)",
+        "url": "https://www.ig.com/ie/terms-and-agreements/imprint"
       },
       "founded_year": {
-        "quote": "IC Markets was incorporated in Limassol, Cyprus in 2018",
-        "url": "https://www.icmarkets.eu/en/company/about-us"
+        "quote": "In 1974, we invented spread betting",
+        "url": "https://www.ig.com/ie/about-us"
       }
     }
   },
   "account_types": [
     {
-      "row_id": 10,
-      "name": "Standard",
-      "eurusd_spread": "from 0.8 pips",
-      "eurusd_spread_num": 0.8,
-      "commission": "$0 per lot per side (no commission)",
+      "row_id": 1,
+      "name": "Spread betting / CFD account",
+      "eurusd_spread": "from 0.6 points",
+      "eurusd_spread_num": 0.6,
+      "commission": "Commission-free for FX",
       "commission_num": 0,
-      "min_deposit": "No minimum deposit",
+      "min_deposit": "No funds required until you place a trade",
       "min_deposit_num": 0,
-      "max_leverage": "1:30",
+      "max_leverage": "Up to 30x leverage",
       "max_leverage_num": 30,
+      "margin_eurusd": "Retail margin required 3.33%; professional margin required 0.45%",
       "platforms": [
+        "IG web platform",
+        "IG mobile trading app",
         "MetaTrader 4",
-        "MetaTrader 5"
+        "ProRealTime"
       ],
-      "source_url": "https://www.icmarkets.eu/en/trading-accounts/standard-account",
+      "source_url": "https://www.ig.com/ie/markets/forex/forex-cfd-costs-and-details",
       "evidence": {
         "eurusd_spread": {
-          "quote": "spreads from as low as 0.8 pip",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/standard-account"
+          "quote": "EUR/USD ... Minimum spread 0.6",
+          "url": "https://www.ig.com/ie/markets/forex/forex-cfd-costs-and-details"
         },
         "commission": {
-          "quote": "Commission (per lot per side) $0",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
+          "quote": "CFD ... Commission-free for FX",
+          "url": "https://www.ig.com/ie/markets/forex"
         },
         "min_deposit": {
-          "quote": "Minimum Deposit — No minimum deposit",
-          "url": "https://www.icmarkets.eu/en/trading-markets/range-of-markets"
+          "quote": "Opening a forex trading account with IG is free and simple ... carries no obligation to fund or trade",
+          "url": "https://www.ig.com/ie/markets/forex"
         },
         "max_leverage": {
-          "quote": "Leverage up to 1:30",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/standard-account"
+          "quote": "you can trade with up to 30x leverage on selected markets",
+          "url": "https://www.ig.com/ie/trading/cfd"
+        },
+        "margin_eurusd": {
+          "quote": "EUR/USD ... Retail margin 3.33% ... Professional margin 0.45%",
+          "url": "https://www.ig.com/ie/markets/forex"
         },
         "platforms": {
-          "quote": "MetaTrader 4 & 5",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/standard-account"
-        }
-      }
-    },
-    {
-      "row_id": 11,
-      "name": "Raw Spread",
-      "eurusd_spread": "0.1 pips average EUR/USD (from 0.0 pips)",
-      "eurusd_spread_num": 0.1,
-      "commission": "$3.50 per lot per side ($7.00 round turn)",
-      "commission_num": 7,
-      "min_deposit": "No minimum deposit",
-      "min_deposit_num": 0,
-      "max_leverage": "1:30",
-      "max_leverage_num": 30,
-      "platforms": [
-        "MetaTrader 4",
-        "MetaTrader 5"
-      ],
-      "source_url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account",
-      "evidence": {
-        "eurusd_spread": {
-          "quote": "Our average EUR/USD spread is 0.1 pips",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account"
-        },
-        "commission": {
-          "quote": "$3.5 ($7.0 per lot round turn)",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
-        },
-        "min_deposit": {
-          "quote": "Minimum Deposit — No minimum deposit",
-          "url": "https://www.icmarkets.eu/en/trading-markets/range-of-markets"
-        },
-        "max_leverage": {
-          "quote": "1:30 Leverage",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account"
-        },
-        "platforms": {
-          "quote": "MetaTrader 4 & 5",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/raw-spread-account"
-        }
-      }
-    },
-    {
-      "row_id": 12,
-      "name": "Raw Spread (cTrader)",
-      "eurusd_spread": "0.1 pips average EUR/USD (from 0.0 pips)",
-      "eurusd_spread_num": 0.1,
-      "commission": "$3.0 per USD 100k",
-      "min_deposit": "No minimum deposit",
-      "min_deposit_num": 0,
-      "max_leverage": "1:30",
-      "max_leverage_num": 30,
-      "platforms": [
-        "cTrader"
-      ],
-      "source_url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw",
-      "evidence": {
-        "eurusd_spread": {
-          "quote": "Spreads from 0.0 pips; average on EURUSD being 0.1 pips",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw"
-        },
-        "commission": {
-          "quote": "$3.0 (per USD 100k)",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
-        },
-        "min_deposit": {
-          "quote": "Minimum Deposit — No minimum deposit",
-          "url": "https://www.icmarkets.eu/en/trading-markets/range-of-markets"
-        },
-        "max_leverage": {
-          "quote": "1:30 Leverage",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw"
-        },
-        "platforms": {
-          "quote": "cTrader Raw Spread Connectivity",
-          "url": "https://www.icmarkets.eu/en/trading-accounts/ctrader-raw"
+          "quote": "Online platform; Trading apps; MetaTrader 4; ProRealTime",
+          "url": "https://www.ig.com/ie/trading-platforms"
         }
       }
     }
