@@ -77,6 +77,9 @@ If an official page shows that a known_programs row is no longer sold (clearly m
 
 If a price depends on a selector (for example, a daily-loss limit of 2% or 3%), write the option selected by default on the page into the row with the row_id, and report every other option as a separate row named like "<program name> (3% DLL)", and state in notes which option is the page default.
 
+## 12B. MINIMUM DEPTH AND TAB SWITCHING
+Do not finish after a quick first-view read. Open and read every tab, size and plan switch of every family, and name in `notes` which tabs and selectors you opened. If your tool cannot click or returns only the first view, do not conclude the data is unreadable: open the tab by URL (`#pricing-1-step`, `?plan=`, `/instant`), read the page source or embedded data (`window.*`, JSON in script tags), or switch to another tool. A family visible on the pricing page must have its prices read.
+
 ## 13. FINAL CHECKLIST
 Before writing the file, open every product, plans, pricing, challenges, labs, promotions and announcements page of the official site, list every product currently on sale there, and add each one that is not in known_programs as a new program — matching known_programs alone does not complete the audit.
 - All `known_programs` accounted for (written or named in `notes`); newly discovered programs included.
