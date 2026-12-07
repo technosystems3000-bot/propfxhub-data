@@ -1,810 +1,634 @@
 {
   "role": "verifier",
-  "run_id": "20261207T171744-lmi",
-  "started_at": "2026-12-07T17:17:44Z",
-  "finished_at": "2026-12-07T18:05:28.899Z",
+  "run_id": "20261207T183253-lucid-trading",
+  "started_at": "2026-12-07T18:32:53Z",
+  "finished_at": "2026-12-07T19:05:36.557Z",
   "status": "partial",
-  "notes": "LMI catalog audit completed independently. Cloud-browser test attempted once and failed exactly: Unknown tool({\"name\":\"browser.js\"}); no retry. Firecrawl fallback used: live homepage interaction attempted for Standard, No Activation Fee and Direct Funded selectors; one interact call was rate-limited after two concurrent jobs. Firecrawl rendered markdown and raw HTML were then scraped to verify all three product panels, six sizes, GET configurator URLs, prices, fees and conditions. Official rules read: Qualifying Session rules, Qualifying Session rules - Activation Fee Accounts, Funded Session Consistency Rule, Terms of Use, Refund Policy. Current products: Standard, No Activation Fee and Direct Funded, all VolFix. Sizes 10K/30K/50K/100K/150K/300K. Evaluation subscription costs, activation/restart fees and Direct account costs are recorded exactly as displayed. EOD drawdown and Daily Pause are recorded per size. Active automatic promotion: 20% on new accounts/account extensions (Mini excluded), valid until 13 December; omitted discount_pct because struck-price/current-price presentation conflicts across sizes and exact pre-discount basis is unresolved. No discontinued rows. Known rows 18, written 18, all 18 with entry_price. Direct funded target/activation/split not stated on exact pages and omitted. Status partial due unresolved list-vs-promotion basis and interact rate limit. Tools by family: Firecrawl interact attempted; Firecrawl scrape markdown+HTML used for Standard, No Activation Fee, Direct Funded; Firecrawl scrape used for rules.",
+  "notes": "Lucid Trading audit completed. Cloud-browser test failed exactly: Unknown tool({\"name\":\"browser.js\"}); no retry. Firecrawl fallback used. Official homepage, WooCommerce Store API, product URLs, LucidPro/LucidFlex/LucidDaily/LucidDirect rules, drawdown and payout pages and supported-platform FAQ were read. Current families: LucidPro, LucidFlex, LucidDaily, LucidDirect. Legacy LucidBlack/LucidMaxx products were excluded as legacy/invite-only. Supported platforms in FAQ: NinjaTrader, Tradovate, TradingView, Quantower, Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro and MultiCharts. Known rows 16, written 16; entry_price verified for 12 (all Pro/Flex/Direct) from official WooCommerce API. LucidDaily prices unresolved after two attempts per row: API search/slug queries and exact official product-page scrapes for 25K/50K/100K/150K EOD URLs; titles loaded but no prices. Unresolved row_ids 124,125,126,127. LucidDaily drawdown is selector-dependent (EOD or Intraday), so dd_type omitted for generic rows. Pro/Flex/Direct are EOD. Active coupon VAULT and homepage promotions were not applied to list prices. Direct and evaluation funded split 90%; Pro/Flex targets 1250/3000/6000/9000; Direct no evaluation target. Flex and Daily DLL are optional/customized and omitted when generic row cannot identify selector.",
   "discontinued": [],
-  "site_url": "https://lmitrade.com/",
+  "site_url": "https://lucidtrading.com/",
   "programs": [
     {
-      "row_id": 76,
+      "row_id": 116,
       "category": "futures",
-      "size": 10000,
+      "size": 25000,
       "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 125,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
+      "dd_usd": 1000,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded MINI $10,000 displayed Account Cost $125",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $1,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
         },
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 329 cents = $329",
+          "url": "https://lucidtrading.com/"
+        }
+      },
+      "dd_type": "EOD",
+      "entry_price": 329
+    },
+    {
+      "row_id": 124,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
+      "dd_usd": 1000,
+      "split_pct": 90,
+      "monthly_fee": 0,
+      "evidence": {
         "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $450",
-          "url": "https://lmitrade.com/"
+          "quote": "Max Loss Limit $1,000",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
         },
-        "dll_usd": {
-          "quote": "Daily Pause $250",
-          "url": "https://lmitrade.com/"
+        "dd_type": {
+          "quote": "LucidDaily evaluation drawdown can be End-of-Day or Intraday based on checkout selection.",
+          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
+        },
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
         }
       }
     },
     {
-      "row_id": 70,
+      "row_id": 120,
       "category": "futures",
-      "size": 10000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 40,
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee MINI $10,000 displayed Subscription Cost $40",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $450",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $250",
-          "url": "https://lmitrade.com/"
-        },
-        "monthly_fee": {
-          "quote": "Subscription Cost $40",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $30",
-          "url": "https://lmitrade.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $700 on $10,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        }
-      },
-      "monthly_fee": 40,
-      "activation_fee": 0,
-      "reset_fee": 30,
-      "target_pct": 7.000000000000001
-    },
-    {
-      "row_id": 64,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 40,
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard MINI $10,000 displayed Subscription Cost $40",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $450",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $250",
-          "url": "https://lmitrade.com/"
-        },
-        "monthly_fee": {
-          "quote": "Subscription Cost $40",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $30",
-          "url": "https://lmitrade.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $700 on $10,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        }
-      },
-      "monthly_fee": 40,
-      "activation_fee": 0,
-      "reset_fee": 30,
-      "target_pct": 7.000000000000001
-    },
-    {
-      "row_id": 77,
-      "category": "futures",
-      "size": 30000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
       "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 240,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded SMALL $30,000 displayed Account Cost $240",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $1,000",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $1,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $750",
-          "url": "https://lmitrade.com/"
-        }
-      }
-    },
-    {
-      "row_id": 71,
-      "category": "futures",
-      "size": 30000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 60,
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee SMALL $30,000 displayed Subscription Cost $60",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $1,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $750",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $60",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $50",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $1500 on $30,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Profit Target $1,250",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 76 cents = $76",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 60,
-      "activation_fee": 0,
-      "reset_fee": 50,
-      "target_pct": 5
+      "dd_type": "EOD",
+      "target_pct": 5,
+      "entry_price": 76
     },
     {
-      "row_id": 65,
+      "row_id": 112,
       "category": "futures",
-      "size": 30000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
       "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 40,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Standard SMALL $30,000 displayed Subscription Cost $40",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $1,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $1,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $750",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $40",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $109",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $35",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $1500 on $30,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Profit Target $1,250",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 116 cents = $116",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 40,
-      "activation_fee": 109,
-      "reset_fee": 35,
-      "target_pct": 5
+      "dd_type": "EOD",
+      "target_pct": 5,
+      "entry_price": 116
     },
     {
-      "row_id": 78,
+      "row_id": 117,
       "category": "futures",
       "size": 50000,
       "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
       "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 360,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded MEDIUM $50,000 displayed Account Cost $360",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $2,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $2,000",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dll_usd": {
-          "quote": "Daily Pause $1,000",
-          "url": "https://lmitrade.com/"
+          "quote": "Daily Loss Limit $1,200",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 515 cents = $515",
+          "url": "https://lucidtrading.com/"
         }
-      }
+      },
+      "dd_type": "EOD",
+      "dll_usd": 1200,
+      "entry_price": 515
     },
     {
-      "row_id": 72,
+      "row_id": 125,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
       "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 65,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee MEDIUM $50,000 displayed Subscription Cost $65",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $2,000",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "LucidDaily evaluation drawdown can be End-of-Day or Intraday based on checkout selection.",
+          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $2,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $1,000",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $65",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $55",
-          "url": "https://lmitrade.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3000 on $50,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
         }
-      },
-      "monthly_fee": 65,
-      "activation_fee": 0,
-      "reset_fee": 55,
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 66,
+      "row_id": 121,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
       "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 45,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Standard MEDIUM $50,000 displayed Subscription Cost $45",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $2,000",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $2,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $1,000",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $45",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $129",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $39",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $3000 on $50,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Profit Target $3,000",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 127 cents = $127",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 45,
-      "activation_fee": 129,
-      "reset_fee": 39,
-      "target_pct": 6
+      "dd_type": "EOD",
+      "target_pct": 6,
+      "entry_price": 127
     },
     {
-      "row_id": 79,
+      "row_id": 113,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+      "dd_usd": 2000,
+      "split_pct": 90,
+      "monthly_fee": 0,
+      "evidence": {
+        "dd_usd": {
+          "quote": "Max Loss Limit $2,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
+        "dd_type": {
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown"
+        },
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,200",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 180 cents = $180",
+          "url": "https://lucidtrading.com/"
+        }
+      },
+      "dd_type": "EOD",
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "entry_price": 180
+    },
+    {
+      "row_id": 118,
       "category": "futures",
       "size": 100000,
       "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 488,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
+      "dd_usd": 3500,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded LARGE $100,000 displayed Account Cost $488",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $3,500",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $3,000",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dll_usd": {
-          "quote": "Daily Pause $1,500",
-          "url": "https://lmitrade.com/"
+          "quote": "Daily Loss Limit $2,100",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 700 cents = $700",
+          "url": "https://lucidtrading.com/"
+        }
+      },
+      "dd_type": "EOD",
+      "dll_usd": 2100,
+      "entry_price": 700
+    },
+    {
+      "row_id": 126,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
+      "dd_usd": 3000,
+      "split_pct": 90,
+      "monthly_fee": 0,
+      "evidence": {
+        "dd_usd": {
+          "quote": "Max Loss Limit $3,000",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
+        },
+        "dd_type": {
+          "quote": "LucidDaily evaluation drawdown can be End-of-Day or Intraday based on checkout selection.",
+          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
+        },
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
         }
       }
     },
     {
-      "row_id": 73,
+      "row_id": 122,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
       "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 120,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee LARGE $100,000 displayed Subscription Cost $120",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $3,000",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $3,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $1,500",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $120",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $89",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $6000 on $100,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Profit Target $6,000",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 215 cents = $215",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 120,
-      "activation_fee": 0,
-      "reset_fee": 89,
-      "target_pct": 6
+      "dd_type": "EOD",
+      "target_pct": 6,
+      "entry_price": 215
     },
     {
-      "row_id": 67,
+      "row_id": 114,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
       "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 89,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Standard LARGE $100,000 displayed Subscription Cost $89",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $3,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $3,000",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $1,500",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $89",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
-        "activation_fee": {
-          "quote": "Activation fee $139",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $69",
-          "url": "https://lmitrade.com/"
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,800",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $6000 on $100,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Profit Target $6,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 272 cents = $272",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 89,
-      "activation_fee": 139,
-      "reset_fee": 69,
-      "target_pct": 6
+      "dd_type": "EOD",
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "entry_price": 272
     },
     {
-      "row_id": 80,
+      "row_id": 119,
       "category": "futures",
       "size": 150000,
       "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 584,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
+      "dd_usd": 5000,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded MAX $150,000 displayed Account Cost $584",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $5,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $4,500",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
         },
         "dll_usd": {
-          "quote": "Daily Pause $2,500",
-          "url": "https://lmitrade.com/"
+          "quote": "Daily Loss Limit $3,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 836 cents = $836",
+          "url": "https://lucidtrading.com/"
+        }
+      },
+      "dd_type": "EOD",
+      "dll_usd": 3000,
+      "entry_price": 836
+    },
+    {
+      "row_id": 127,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
+      "dd_usd": 4500,
+      "split_pct": 90,
+      "monthly_fee": 0,
+      "evidence": {
+        "dd_usd": {
+          "quote": "Max Loss Limit $4,500",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
+        },
+        "dd_type": {
+          "quote": "LucidDaily evaluation drawdown can be End-of-Day or Intraday based on checkout selection.",
+          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
+        },
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
+        },
+        "monthly_fee": {
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
         }
       }
     },
     {
-      "row_id": 74,
+      "row_id": 123,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
       "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 169,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee MAX $150,000 displayed Subscription Cost $169",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $4,500",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $4,500",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $2,500",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $169",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $99",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $9000 on $150,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Profit Target $9,000",
+          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
+        },
+        "entry_price": {
+          "quote": "Official WooCommerce product API price 323 cents = $323",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 169,
-      "activation_fee": 0,
-      "reset_fee": 99,
-      "target_pct": 6
+      "dd_type": "EOD",
+      "target_pct": 6,
+      "entry_price": 323
     },
     {
-      "row_id": 68,
+      "row_id": 115,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
       "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 149,
+      "split_pct": 90,
+      "monthly_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Standard MAX $150,000 displayed Subscription Cost $149",
-          "url": "https://lmitrade.com/"
+        "dd_usd": {
+          "quote": "Max Loss Limit $4,500",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
+          "quote": "End-of-Day Drawdown system",
+          "url": "https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown"
         },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $4,500",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $2,500",
-          "url": "https://lmitrade.com/"
+        "split_pct": {
+          "quote": "All funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
+          "url": "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
         },
         "monthly_fee": {
-          "quote": "Subscription Cost $149",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $149",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $99",
-          "url": "https://lmitrade.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9000 on $150,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        }
-      },
-      "monthly_fee": 149,
-      "activation_fee": 149,
-      "reset_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 81,
-      "category": "futures",
-      "size": 300000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 800,
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded EXTRA $300,000 displayed Account Cost $800",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $6,500",
-          "url": "https://lmitrade.com/"
+          "quote": "One-time fee, no monthly rebilling",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "dll_usd": {
-          "quote": "Daily Pause $3,500",
-          "url": "https://lmitrade.com/"
-        }
-      }
-    },
-    {
-      "row_id": 75,
-      "category": "futures",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 249,
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee EXTRA $300,000 displayed Subscription Cost $249",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $6,500",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $3,500",
-          "url": "https://lmitrade.com/"
-        },
-        "monthly_fee": {
-          "quote": "Subscription Cost $249",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $0",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $149",
-          "url": "https://lmitrade.com/"
+          "quote": "Daily Loss Limit $2,700",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
         },
         "target_pct": {
-          "quote": "Profit Target $20000 on $300,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
-        }
-      },
-      "monthly_fee": 249,
-      "activation_fee": 0,
-      "reset_fee": 149,
-      "target_pct": 6.666666666666667
-    },
-    {
-      "row_id": 69,
-      "category": "futures",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/",
-      "entry_price": 169,
-      "evidence": {
+          "quote": "Profit Target $9,000",
+          "url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+        },
         "entry_price": {
-          "quote": "Standard EXTRA $300,000 displayed Subscription Cost $169",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
-          "url": "https://lmitrade.com/"
-        },
-        "dd_usd": {
-          "quote": "Max. Trailing Drawdown (EOD) $6,500",
-          "url": "https://lmitrade.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Pause $3,500",
-          "url": "https://lmitrade.com/"
-        },
-        "monthly_fee": {
-          "quote": "Subscription Cost $169",
-          "url": "https://lmitrade.com/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee $169",
-          "url": "https://lmitrade.com/"
-        },
-        "reset_fee": {
-          "quote": "Restart Cost $139",
-          "url": "https://lmitrade.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $20000 on $300,000",
-          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+          "quote": "Official WooCommerce product API price 365 cents = $365",
+          "url": "https://lucidtrading.com/"
         }
       },
-      "monthly_fee": 169,
-      "activation_fee": 169,
-      "reset_fee": 139,
-      "target_pct": 6.666666666666667
+      "dd_type": "EOD",
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "entry_price": 365
     }
   ]
 }
