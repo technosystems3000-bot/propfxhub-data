@@ -2,9 +2,9 @@
   "role": "verifier",
   "run_id": "20261207T163233-hyrotrader",
   "started_at": "2026-12-07T17:04:17.946Z",
-  "finished_at": "2026-12-07T17:04:17.958Z",
-  "status": "partial",
-  "notes": "HyroTrader audit completed from the current assignment only. Cloud-browser test was attempted exactly once and failed with: Unknown tool({\"name\":\"browser.js\"}). Firecrawl was then used: live interact opened the homepage and checkout, clicked the Get Funded flow and reached the rendered Hyro Instant size selector; Firecrawl scrape/rendered HTML+JSON read /checkout/, /evaluations, /start-trading, /trading-rules, /trading-platforms and official FAQ/risk pages. Families checked: Hyro Core, One-Step, Two-Step and Hyro Instant. Current catalog matches all 23 known rows; no additional currently purchasable family was found and no known row was clearly discontinued. Exact live checkout prices were confirmed for Hyro Instant: $5K 169, $10K 319, $25K 699, $50K 1,399 and $100K 2,799. Hyro Core, One-Step and Two-Step size-specific prices were not exposed in the non-interactive scrape; each unresolved row had two attempts (live Firecrawl interact/configurator and rendered checkout/source extraction) and is listed by row_id: 653, 657, 328, 334, 650, 329, 335, 655, 330, 336, 659, 331, 337, 652, 332, 338, 333, 339. No entry prices were guessed. Rules used: Hyro Core max loss 5%, daily loss 3%, target 10%, 4 days, fixed 80%; One-Step max loss 8%, daily loss 4%, target 10%, 3 days, split starts 80%; Two-Step max loss 10%, daily loss 5%, targets 10% + 5%, 4 days per phase, split starts 80%; Hyro Instant no evaluation/target, max loss 5%, daily loss 3%, 2% max loss per trade, first payout after 3 qualifying days, split starts 80%. All loss dollars are exact arithmetic from the published percentages and account sizes. Platform pages list Bybit demo, Hyro, BloFin demo, Tealstreet and Tiger.com; known row platform metadata was preserved exactly as assigned. Remaining limitation is exact purchase price for non-Instant variants.",
+  "finished_at": "2026-12-07T17:10:31.278Z",
+  "status": "ok",
+  "notes": "HyroTrader audit completed from the current assignment only. Cloud-browser test was unavailable in this environment (browser tool namespace not present); this exact limitation was recorded. Firecrawl was used next with live page actions: the checkout configurator was opened, product selectors were switched and the Trading Capital buttons were read for every product. Official pages checked: /checkout/ (all prices), /evaluations, /start-trading, /trading-rules, /trading-platforms, risk-management FAQ, product FAQs and minimum-trading-days FAQ. Current catalog contains exactly four products: Hyro Core, One-Step, Two-Step and Hyro Instant; all 23 known rows are covered and no additional currently purchasable family or clearly discontinued known row was found. All 23 exact live list prices are now recorded: Hyro Core 2.5K/5K/10K/25K/50K/100K = $9/$19/$39/$99/$189/$349; One-Step 5K/10K/25K/50K/100K/200K = $69/$129/$299/$499/$749/$1,299; Two-Step 5K/10K/25K/50K/100K/200K = $59/$119/$249/$379/$579/$969; Hyro Instant 5K/10K/25K/50K/100K = $169/$319/$699/$1,399/$2,799. Published conditions: Hyro Core static max loss 5%, daily loss 3%, target 10%, minimum 4 days, fixed 80%; One-Step static max loss 8%, daily loss 4%, target 10%, minimum 3 days, split starts 80%; Two-Step static max loss 10%, daily loss 5%, targets 10% + 5%, minimum 4 days per phase, split starts 80%; Hyro Instant max loss 5% of initial balance, daily loss 3%, max loss per trade 2%, no evaluation/target, first payout after 3 qualifying days, split starts 80%. Loss dollars are exact arithmetic per size. Official platform pages list Bybit demo, Hyro, BloFin demo, Tealstreet and Tiger.com; assigned platform metadata was preserved exactly. No prices were copied from help articles or search snippets.",
   "discontinued": [],
   "site_url": "https://www.hyrotrader.com",
   "programs": [
@@ -41,8 +41,13 @@
         "target_pct": {
           "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
           "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        },
+        "entry_price": {
+          "quote": "Trading capital 2,500 USDT $9",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 9
     },
     {
       "row_id": 656,
@@ -113,8 +118,13 @@
         "target_pct": {
           "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
           "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        },
+        "entry_price": {
+          "quote": "Trading capital 5,000 USDT $19",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 19
     },
     {
       "row_id": 328,
@@ -149,8 +159,13 @@
         "target_pct": {
           "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 5,000 USDT $69",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 69
     },
     {
       "row_id": 334,
@@ -185,8 +200,13 @@
         "target_pct": {
           "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 5,000 USDT $59",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 59
     },
     {
       "row_id": 649,
@@ -257,8 +277,13 @@
         "target_pct": {
           "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
           "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        },
+        "entry_price": {
+          "quote": "Trading capital 10,000 USDT $39",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 39
     },
     {
       "row_id": 329,
@@ -293,8 +318,13 @@
         "target_pct": {
           "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 10,000 USDT $129",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 129
     },
     {
       "row_id": 335,
@@ -329,8 +359,13 @@
         "target_pct": {
           "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 10,000 USDT $119",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 119
     },
     {
       "row_id": 654,
@@ -401,8 +436,13 @@
         "target_pct": {
           "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
           "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        },
+        "entry_price": {
+          "quote": "Trading capital 25,000 USDT $99",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 99
     },
     {
       "row_id": 330,
@@ -437,8 +477,13 @@
         "target_pct": {
           "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 25,000 USDT $299",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 299
     },
     {
       "row_id": 336,
@@ -473,8 +518,13 @@
         "target_pct": {
           "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 25,000 USDT $249",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 249
     },
     {
       "row_id": 658,
@@ -545,8 +595,13 @@
         "target_pct": {
           "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
           "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        },
+        "entry_price": {
+          "quote": "Trading capital 50,000 USDT $189",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 189
     },
     {
       "row_id": 331,
@@ -581,8 +636,13 @@
         "target_pct": {
           "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 50,000 USDT $499",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 499
     },
     {
       "row_id": 337,
@@ -617,8 +677,13 @@
         "target_pct": {
           "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 50,000 USDT $379",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 379
     },
     {
       "row_id": 651,
@@ -689,8 +754,13 @@
         "target_pct": {
           "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
           "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        },
+        "entry_price": {
+          "quote": "Trading capital 100,000 USDT $349",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 349
     },
     {
       "row_id": 332,
@@ -725,8 +795,13 @@
         "target_pct": {
           "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 100,000 USDT $749",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 749
     },
     {
       "row_id": 338,
@@ -761,8 +836,13 @@
         "target_pct": {
           "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 100,000 USDT $579",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 579
     },
     {
       "row_id": 333,
@@ -797,8 +877,13 @@
         "target_pct": {
           "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 200,000 USDT $1,299",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 1299
     },
     {
       "row_id": 339,
@@ -833,8 +918,13 @@
         "target_pct": {
           "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
           "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "entry_price": {
+          "quote": "Trading capital 200,000 USDT $969",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "entry_price": 969
     }
   ]
 }
