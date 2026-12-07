@@ -1,1339 +1,1255 @@
 {
   "role": "searcher",
-  "run_id": "20261207T131245-fundednext",
-  "finished_at": "2026-12-07T14:32:54.572Z",
+  "run_id": "20261207T144217-fundingpips",
+  "finished_at": "2026-12-07T15:01:22.687Z",
   "status": "partial",
-  "notes": "Full browser audit of FundedNext official site. Cloud browser used first: opened homepage, CFD Stellar 1-Step/2-Step/Lite/Instant pages and every visible account-size selector; opened Futures page and switched Flex, Rapid Pro, Rapid Daily, Direct tabs and every visible size; opened Futures Bolt. Official platform help article confirms MT4, MT5, cTrader and Match-Trader; futures pages expose NinjaTrader/Tradovate/TradingView options. List prices are the struck-through/list prices before current displayed coupon discounts; coupon codes were not entered into discount_pct. Known row 594 Futures-FNL:006 remains unresolved because no current FNL:006 pricing selector was exposed on the complete Futures catalog; no discontinued claim made. Legacy is described on official help as no longer available for purchase. Tools used: CUA cloud browser; GitHub connector for task and delivery. Remaining limitation: some account-specific future contract limits and activation/reset details are not published in the rendered selectors. Evidence quotes for each price and platform were normalized to the exact rendered selector text where available.",
+  "notes": "Cloud browser was attempted first but unavailable (browser.js returned Unknown tool), so Firecrawl was used as the next allowed method; TinyFish was not used. Firecrawl mapped the official site, scraped every currently discoverable product page and official help/rules pages, and read the official FundingPips blog pricing table. Verified current list prices (before coupon) for Zero, 1 Step Flex, 2 Step Flex, 2 Step Standard, 2 Step Pro and 1 Step Labs001. Current site announcement shows active code XMAS20 for 20% off; not entered in discount_pct. Unresolved known rows: 599, 600, 601, 602 (1 Step Lite and 2 Step Lite prices were not exposed in a public current price table; official rules pages were read). All other known rows have official list-price evidence. Platform evidence: official help states MT5, Match-Trader and cTrader (+$20); task rows require MT5. No discontinued rows asserted.",
   "discontinued": [],
-  "site_url": "https://fundednext.com/",
+  "site_url": "https://fundingpips.com/",
   "programs": [
     {
-      "row_id": 227,
-      "category": "forex",
-      "size": 2000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "entry_price": 59.99,
-      "dd_usd": 120,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"40% OFF Account $ 2K $35.99 $59.99\"",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-instant"
-    },
-    {
-      "row_id": 228,
+      "row_id": 300,
       "category": "forex",
       "size": 5000,
       "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "entry_price": 149.99,
-      "dd_usd": 300,
-      "split_pct": 80,
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "entry_price": 60,
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "radio \"Account $ 5K $149.99\"",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-instant"
+          "quote": "FundingPips Zero | $5K | $60 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
         },
         "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Maximum Trailing Drawdown",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 5%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Split Biweekly: 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "source_url": "https://fundednext.com/cfds/stellar-instant"
+      "dd_type": "Dynamic",
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "split_pct": 95
     },
     {
-      "row_id": 221,
+      "row_id": 280,
       "category": "forex",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "entry_price": 32.99,
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "entry_price": 74,
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 1 Step Flex | $5K | $74 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 12% (static)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "12% Max Loss",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit 2% or 3%; page checkout default uses 3%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Reward cycle Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
       "dd_type": "Static",
-      "dd_usd": 400,
+      "dd_usd": 600,
+      "dll_usd": 150,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 290,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "entry_price": 35,
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Flex | $5K | $35 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Max Loss12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss4%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%; Phase 2 8%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 600,
       "dll_usd": 200,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"9% OFF Account $ 5K $29.99 $32.99\"",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 8% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 4% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 4%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-lite"
-    },
-    {
-      "row_id": 215,
-      "category": "forex",
-      "size": 6000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "entry_price": 65.99,
-      "dd_type": "Static",
-      "dd_usd": 360,
-      "dll_usd": 180,
       "target_pct": 10,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"31% OFF Account $ 6K $44.99 $65.99\"",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 3% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 10%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 95%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
+      "split_pct": 80
     },
     {
-      "row_id": 209,
+      "row_id": 295,
       "category": "forex",
-      "size": 6000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "entry_price": 59.99,
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "entry_price": 29,
+      "source_url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Pro | $5K | $29 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit: 3%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "target_pct": {
+          "quote": "6% profit target in both phases",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "split_pct": {
+          "quote": "80% split on every reward",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "target_pct": 6,
+      "split_pct": 80
+    },
+    {
+      "row_id": 285,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "entry_price": 39,
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Standard | $5K | $39 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Max Loss10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss3% or 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%; Phase 2 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "dll_usd": 150,
+      "target_pct": 8,
+      "split_pct": 80
+    },
+    {
+      "row_id": 301,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "entry_price": 88,
+      "source_url": "https://fundingpips.com/zero",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips Zero | $10K | $88 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Maximum Trailing Drawdown",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 5%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Split Biweekly: 95%",
+          "url": "https://fundingpips.com/zero"
+        }
+      },
+      "dd_type": "Dynamic",
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "split_pct": 95
+    },
+    {
+      "row_id": 281,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "entry_price": 111,
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 1 Step Flex | $10K | $111 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 12% (static)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "12% Max Loss",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit 2% or 3%; page checkout default uses 3%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Reward cycle Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 1200,
+      "dll_usd": 300,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 291,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "entry_price": 64,
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Flex | $10K | $64 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Max Loss12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss4%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%; Phase 2 8%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 1200,
+      "dll_usd": 400,
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 296,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "entry_price": 55,
+      "source_url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Pro | $10K | $55 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit: 3%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "target_pct": {
+          "quote": "6% profit target in both phases",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "split_pct": {
+          "quote": "80% split on every reward",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 600,
       "dll_usd": 300,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"41% OFF Account $ 6K $34.99 $59.99\"",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 10% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 5% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 5%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-2-step"
+      "target_pct": 6,
+      "split_pct": 80
     },
     {
-      "row_id": 229,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "entry_price": 299.99,
-      "dd_usd": 600,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 10K $299.99\"",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-instant"
-    },
-    {
-      "row_id": 222,
+      "row_id": 286,
       "category": "forex",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "entry_price": 59.99,
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "entry_price": 72,
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Standard | $10K | $72 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Max Loss10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss3% or 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%; Phase 2 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
       "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 400,
+      "dd_usd": 1000,
+      "dll_usd": 300,
       "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 10K $59.99\"",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 8% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 4% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 4%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-lite"
+      "split_pct": 80
     },
     {
-      "row_id": 216,
+      "row_id": 302,
       "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "entry_price": 129.99,
-      "dd_type": "Static",
-      "dd_usd": 900,
-      "dll_usd": 450,
-      "target_pct": 10,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 15K $129.99\"",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 3% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 10%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 95%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
-    },
-    {
-      "row_id": 210,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "entry_price": 119.99,
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 15K $119.99\"",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 10% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 5% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 5%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-2-step"
-    },
-    {
-      "row_id": 230,
-      "category": "forex",
-      "size": 20000,
+      "size": 25000,
       "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "entry_price": 599.99,
-      "dd_usd": 1200,
-      "split_pct": 80,
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "entry_price": 188,
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "radio \"Account $ 20K $599.99\"",
-          "url": "https://fundednext.com/cfds/stellar-instant"
+          "quote": "FundingPips Zero | $25K | $188 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Maximum Trailing Drawdown",
+          "url": "https://fundingpips.com/zero"
         },
         "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-instant"
+          "quote": "Max Loss 5%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3%",
+          "url": "https://fundingpips.com/zero"
         },
         "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-instant"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
+          "quote": "Split Biweekly: 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "source_url": "https://fundednext.com/cfds/stellar-instant"
+      "dd_type": "Dynamic",
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "split_pct": 95
     },
     {
-      "row_id": 235,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Daily",
-      "entry_price": 125.99,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $125.99 for Rapid Daily 25K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 234,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Pro",
-      "entry_price": 125.99,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $125.99 for Rapid Pro 25K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 217,
+      "row_id": 282,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "entry_price": 219.99,
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "entry_price": 255,
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 1 Step Flex | $25K | $255 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 12% (static)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "12% Max Loss",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit 2% or 3%; page checkout default uses 3%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Reward cycle Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 3000,
+      "dll_usd": 750,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 292,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "entry_price": 175,
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Flex | $25K | $175 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Max Loss12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss4%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%; Phase 2 8%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 297,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "entry_price": 145,
+      "source_url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Pro | $25K | $145 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit: 3%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "target_pct": {
+          "quote": "6% profit target in both phases",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "split_pct": {
+          "quote": "80% split on every reward",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 1500,
       "dll_usd": 750,
-      "target_pct": 10,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 25K $219.99\"",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 3% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 10%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 95%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
+      "target_pct": 6,
+      "split_pct": 80
     },
     {
-      "row_id": 211,
+      "row_id": 287,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "entry_price": 199.99,
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "entry_price": 195,
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Standard | $25K | $195 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Max Loss10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss3% or 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%; Phase 2 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 2500,
-      "dll_usd": 1250,
+      "dll_usd": 750,
       "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 25K $199.99\"",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 10% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 5% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 5%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-2-step"
+      "split_pct": 80
     },
     {
-      "row_id": 223,
+      "row_id": 303,
       "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "entry_price": 139.99,
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 25K $139.99\"",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 8% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 4% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 4%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-lite"
-    },
-    {
-      "row_id": 240,
-      "category": "futures",
       "size": 50000,
       "type": "Direct",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Direct Funded",
-      "entry_price": 284.99,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "split_pct": 90,
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "entry_price": 244,
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "account selector shows list price $284.99 for Direct Funded 50K",
-          "url": "https://fundednext.com/futures"
+          "quote": "FundingPips Zero | $50K | $244 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
         },
         "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://fundednext.com/futures"
+          "quote": "Maximum Trailing Drawdown",
+          "url": "https://fundingpips.com/zero"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Limit",
-          "url": "https://fundednext.com/futures"
+          "quote": "Max Loss 5%",
+          "url": "https://fundingpips.com/zero"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit",
-          "url": "https://fundednext.com/futures"
+          "quote": "Daily Loss 3%",
+          "url": "https://fundingpips.com/zero"
         },
         "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
+          "quote": "Split Biweekly: 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "source_url": "https://fundednext.com/futures"
+      "dd_type": "Dynamic",
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "split_pct": 95
     },
     {
-      "row_id": 231,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Flex Challenge",
-      "entry_price": 141.99,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $141.99 for Flex Challenge 50K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Every purchase includes a 95% Reward Share.",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 237,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Daily",
-      "entry_price": 299.99,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $299.99 for Rapid Daily 50K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 236,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Pro",
-      "entry_price": 299.99,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $299.99 for Rapid Pro 50K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 218,
+      "row_id": 283,
       "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "entry_price": 329.99,
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "entry_price": 353,
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 1 Step Flex | $50K | $353 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 12% (static)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "12% Max Loss",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit 2% or 3%; page checkout default uses 3%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Reward cycle Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 1500,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 293,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "entry_price": 299,
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Flex | $50K | $299 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Max Loss12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss4%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%; Phase 2 8%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 2000,
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 298,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "entry_price": 249,
+      "source_url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Pro | $50K | $249 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit: 3%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "target_pct": {
+          "quote": "6% profit target in both phases",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "split_pct": {
+          "quote": "80% split on every reward",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 3000,
       "dll_usd": 1500,
-      "target_pct": 10,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 50K $329.99\"",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 3% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 10%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 95%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
+      "target_pct": 6,
+      "split_pct": 80
     },
     {
-      "row_id": 212,
+      "row_id": 288,
       "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "entry_price": 299.99,
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "entry_price": 349,
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Standard | $50K | $349 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Max Loss10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss3% or 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%; Phase 2 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 5000,
-      "dll_usd": 2500,
+      "dll_usd": 1500,
       "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 50K $299.99\"",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 10% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 5% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 5%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-2-step"
+      "split_pct": 80
     },
     {
-      "row_id": 224,
+      "row_id": 304,
       "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "entry_price": 229.99,
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 50K $229.99\"",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 8% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 4% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 4%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-lite"
-    },
-    {
-      "row_id": 592,
-      "category": "futures",
       "size": 100000,
       "type": "Direct",
-      "platform": "NinjaTrader / Tradovate / TradingView",
-      "variant_name": "Direct Funded",
-      "entry_price": 584.99,
-      "dd_type": "EOD",
-      "dd_usd": 3500,
-      "dll_usd": 2000,
-      "split_pct": 90,
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "entry_price": 444,
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "account selector shows list price $584.99 for Direct Funded 100K",
-          "url": "https://fundednext.com/futures"
+          "quote": "FundingPips Zero | $100K | $444 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
         },
         "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://fundednext.com/futures"
+          "quote": "Maximum Trailing Drawdown",
+          "url": "https://fundingpips.com/zero"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Limit",
-          "url": "https://fundednext.com/futures"
+          "quote": "Max Loss 5%",
+          "url": "https://fundingpips.com/zero"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit",
-          "url": "https://fundednext.com/futures"
+          "quote": "Daily Loss 3%",
+          "url": "https://fundingpips.com/zero"
         },
         "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
+          "quote": "Split Biweekly: 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "source_url": "https://fundednext.com/futures"
+      "dd_type": "Dynamic",
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 95
     },
     {
-      "row_id": 232,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Flex Challenge",
-      "entry_price": 273.99,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $273.99 for Flex Challenge 100K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Every purchase includes a 95% Reward Share.",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 239,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Daily",
-      "entry_price": 483.99,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $483.99 for Rapid Daily 100K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 238,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Pro",
-      "entry_price": 483.99,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $483.99 for Rapid Pro 100K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 219,
+      "row_id": 284,
       "category": "forex",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "entry_price": 569.99,
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "entry_price": 666,
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 1 Step Flex | $100K | $666 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 12% (static)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "12% Max Loss",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit 2% or 3%; page checkout default uses 3%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Reward cycle Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 12000,
+      "dll_usd": 3000,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 595,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Labs001",
+      "entry_price": 99,
+      "source_url": "https://fundingpips.com/1-step-labs001",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 1 Step Labs001 | $100K | $99 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "3% trailing max loss",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "dd_usd": {
+          "quote": "3% trailing max loss ($3,000 on $100K)",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit 1%",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "target_pct": {
+          "quote": "5% profit target",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "split_pct": {
+          "quote": "Daily85% Split",
+          "url": "https://fundingpips.com/1-step-labs001"
+        }
+      },
+      "dd_type": "Dynamic",
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "target_pct": 5,
+      "split_pct": 85
+    },
+    {
+      "row_id": 294,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "entry_price": 555,
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Flex | $100K | $555 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Max Loss12%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss4%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%; Phase 2 8%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "dd_type": "Static",
+      "dd_usd": 12000,
+      "dll_usd": 4000,
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 299,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "entry_price": 466,
+      "source_url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Pro | $100K | $466 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit: 3%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "target_pct": {
+          "quote": "6% profit target in both phases",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "split_pct": {
+          "quote": "80% split on every reward",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 6000,
       "dll_usd": 3000,
-      "target_pct": 10,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 100K $569.99\"",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 3% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 10%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 95%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
+      "target_pct": 6,
+      "split_pct": 80
     },
     {
-      "row_id": 213,
+      "row_id": 289,
       "category": "forex",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "entry_price": 549.99,
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "entry_price": 652,
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Standard | $100K | $652 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss 10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Max Loss10%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss3% or 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%; Phase 2 5%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Split Bi-weekly: 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 10000,
-      "dll_usd": 5000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 100K $549.99\"",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 10% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 5% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 5%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-2-step"
-    },
-    {
-      "row_id": 225,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "entry_price": 399.99,
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 4000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 100K $399.99\"",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 8% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 4% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 4%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-lite"
-    },
-    {
-      "row_id": 593,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "NinjaTrader / Tradovate / TradingView",
-      "variant_name": "Direct Funded",
-      "entry_price": 754.99,
-      "dd_type": "EOD",
-      "dd_usd": 5000,
       "dll_usd": 3000,
-      "split_pct": 90,
+      "target_pct": 8,
+      "split_pct": 80
+    },
+    {
+      "row_id": 305,
+      "category": "forex",
+      "size": 200000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "entry_price": 888,
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "account selector shows list price $754.99 for Direct Funded 150K",
-          "url": "https://fundednext.com/futures"
+          "quote": "FundingPips Zero | $200K | $888 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
         },
         "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://fundednext.com/futures"
+          "quote": "Maximum Trailing Drawdown",
+          "url": "https://fundingpips.com/zero"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Limit",
-          "url": "https://fundednext.com/futures"
+          "quote": "Max Loss 5%",
+          "url": "https://fundingpips.com/zero"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit",
-          "url": "https://fundednext.com/futures"
+          "quote": "Daily Loss 3%",
+          "url": "https://fundingpips.com/zero"
         },
         "split_pct": {
-          "quote": "90% Reward Share",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
+          "quote": "Split Biweekly: 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "source_url": "https://fundednext.com/futures"
+      "dd_type": "Dynamic",
+      "dd_usd": 10000,
+      "dll_usd": 6000,
+      "split_pct": 95
     },
     {
-      "row_id": 233,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Flex Challenge",
-      "entry_price": 490.99,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "account selector shows list price $490.99 for Flex Challenge 150K",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Every purchase includes a 95% Reward Share.",
-          "url": "https://fundednext.com/futures"
-        },
-        "platform": {
-          "quote": "The Futures pricing page provides the official Trading Platforms selector for futures challenges.",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "source_url": "https://fundednext.com/futures"
-    },
-    {
-      "row_id": 220,
+      "row_id": 598,
       "category": "forex",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "entry_price": 1099.99,
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "entry_price": 919,
+      "source_url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "FundingPips 2 Step Pro | $200K | $919 list price",
+          "url": "https://fundingpips.com/blog/fundingpips-vs-hola-prime-challenge-fees"
+        },
+        "platform": {
+          "quote": "Three platforms: MT5, Match-Trader, and cTrader (+$20).",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/48368490585105-Compare-Account-Models"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit: 6%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit: 3%",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "target_pct": {
+          "quote": "6% profit target in both phases",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        },
+        "split_pct": {
+          "quote": "80% split on every reward",
+          "url": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro"
+        }
+      },
       "dd_type": "Static",
       "dd_usd": 12000,
       "dll_usd": 6000,
-      "target_pct": 10,
-      "split_pct": 95,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 200K $1,099.99\"",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 6% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 3% of account size",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 10%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 95%",
-          "url": "https://fundednext.com/cfds/stellar-1-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
-    },
-    {
-      "row_id": 214,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "entry_price": 1099.99,
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 200K $1,099.99\"",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 10% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 5% of account size",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 5%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-2-step"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-2-step"
-    },
-    {
-      "row_id": 226,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "entry_price": 798.99,
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 8000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "radio \"Account $ 200K $798.99\"",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type: Static",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss limit: 8% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: 4% of account size",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "target_pct": {
-          "quote": "Profit target: 8% then 4%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "split_pct": {
-          "quote": "Reward Share: Up to 80%",
-          "url": "https://fundednext.com/cfds/stellar-lite"
-        },
-        "platform": {
-          "quote": "FundedNext offers MetaTrader 4 (MT4), MetaTrader 5 (MT5), Match-Trader, cTrader.",
-          "url": "https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext"
-        }
-      },
-      "source_url": "https://fundednext.com/cfds/stellar-lite"
-    },
-    {
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView",
-      "variant_name": "Futures Bolt",
-      "entry_price": 99.99,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "split_pct": 80,
-      "source_url": "https://fundednext.com/futures/bolt",
-      "evidence": {
-        "entry_price": {
-          "quote": "Start Bolt from $99.99; Bolt $50K challenge fee $99.99.",
-          "url": "https://fundednext.com/futures/bolt"
-        },
-        "dd_type": {
-          "quote": "Drawdown Mode End-of-day trailing",
-          "url": "https://fundednext.com/futures/bolt"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss Limit $2,000",
-          "url": "https://fundednext.com/futures/bolt"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000 (Soft Breach)",
-          "url": "https://fundednext.com/futures/bolt"
-        },
-        "split_pct": {
-          "quote": "Reward Share Up to 80%",
-          "url": "https://fundednext.com/futures/bolt"
-        },
-        "platform": {
-          "quote": "The Futures Bolt page links the official Trading Platforms selector.",
-          "url": "https://fundednext.com/futures/bolt"
-        }
-      }
+      "target_pct": 6,
+      "split_pct": 80
     }
   ],
   "news": [
     {
       "category": "prop_trading",
-      "title": "FundedNext lists four current Stellar CFD families",
-      "body": "The official CFD pages list Stellar 2-Step, Stellar 1-Step, Stellar Lite and Stellar Instant with separate account-size pricing selectors and rule tables.",
-      "source_url": "https://fundednext.com/cfds/stellar-1-step"
+      "title": "FundingPips announced a 20% XMAS20 promotion",
+      "body": "The official site currently displays a Christmas promotion offering 20% off all accounts with code XMAS20.",
+      "source_url": "https://fundingpips.com/zero"
     },
     {
       "category": "prop_trading",
-      "title": "FundedNext Futures catalog includes Flex, Rapid, Direct and Bolt",
-      "body": "The official Futures pages present Flex, Rapid Pro, Rapid Daily and Direct challenges; the separate Bolt page is also currently purchasable.",
-      "source_url": "https://fundednext.com/futures"
+      "title": "FundingPips Labs001 became a permanent model",
+      "body": "FundingPips states that 1 Step Labs001 is now a permanent model sold next to 1 Step Flex, with a $100K purchase shown at $99.",
+      "source_url": "https://fundingpips.com/1-step-labs001"
     }
   ]
 }
