@@ -1,930 +1,810 @@
 {
   "role": "verifier",
-  "run_id": "20261207T163233-hyrotrader",
-  "started_at": "2026-12-07T17:04:17.946Z",
-  "finished_at": "2026-12-07T17:10:31.278Z",
-  "status": "ok",
-  "notes": "HyroTrader audit completed from the current assignment only. Cloud-browser test was unavailable in this environment (browser tool namespace not present); this exact limitation was recorded. Firecrawl was used next with live page actions: the checkout configurator was opened, product selectors were switched and the Trading Capital buttons were read for every product. Official pages checked: /checkout/ (all prices), /evaluations, /start-trading, /trading-rules, /trading-platforms, risk-management FAQ, product FAQs and minimum-trading-days FAQ. Current catalog contains exactly four products: Hyro Core, One-Step, Two-Step and Hyro Instant; all 23 known rows are covered and no additional currently purchasable family or clearly discontinued known row was found. All 23 exact live list prices are now recorded: Hyro Core 2.5K/5K/10K/25K/50K/100K = $9/$19/$39/$99/$189/$349; One-Step 5K/10K/25K/50K/100K/200K = $69/$129/$299/$499/$749/$1,299; Two-Step 5K/10K/25K/50K/100K/200K = $59/$119/$249/$379/$579/$969; Hyro Instant 5K/10K/25K/50K/100K = $169/$319/$699/$1,399/$2,799. Published conditions: Hyro Core static max loss 5%, daily loss 3%, target 10%, minimum 4 days, fixed 80%; One-Step static max loss 8%, daily loss 4%, target 10%, minimum 3 days, split starts 80%; Two-Step static max loss 10%, daily loss 5%, targets 10% + 5%, minimum 4 days per phase, split starts 80%; Hyro Instant max loss 5% of initial balance, daily loss 3%, max loss per trade 2%, no evaluation/target, first payout after 3 qualifying days, split starts 80%. Loss dollars are exact arithmetic per size. Official platform pages list Bybit demo, Hyro, BloFin demo, Tealstreet and Tiger.com; assigned platform metadata was preserved exactly. No prices were copied from help articles or search snippets.",
+  "run_id": "20261207T171744-lmi",
+  "started_at": "2026-12-07T17:17:44Z",
+  "finished_at": "2026-12-07T18:05:28.899Z",
+  "status": "partial",
+  "notes": "LMI catalog audit completed independently. Cloud-browser test attempted once and failed exactly: Unknown tool({\"name\":\"browser.js\"}); no retry. Firecrawl fallback used: live homepage interaction attempted for Standard, No Activation Fee and Direct Funded selectors; one interact call was rate-limited after two concurrent jobs. Firecrawl rendered markdown and raw HTML were then scraped to verify all three product panels, six sizes, GET configurator URLs, prices, fees and conditions. Official rules read: Qualifying Session rules, Qualifying Session rules - Activation Fee Accounts, Funded Session Consistency Rule, Terms of Use, Refund Policy. Current products: Standard, No Activation Fee and Direct Funded, all VolFix. Sizes 10K/30K/50K/100K/150K/300K. Evaluation subscription costs, activation/restart fees and Direct account costs are recorded exactly as displayed. EOD drawdown and Daily Pause are recorded per size. Active automatic promotion: 20% on new accounts/account extensions (Mini excluded), valid until 13 December; omitted discount_pct because struck-price/current-price presentation conflicts across sizes and exact pre-discount basis is unresolved. No discontinued rows. Known rows 18, written 18, all 18 with entry_price. Direct funded target/activation/split not stated on exact pages and omitted. Status partial due unresolved list-vs-promotion basis and interact rate limit. Tools by family: Firecrawl interact attempted; Firecrawl scrape markdown+HTML used for Standard, No Activation Fee, Direct Funded; Firecrawl scrape used for rules.",
   "discontinued": [],
-  "site_url": "https://www.hyrotrader.com",
+  "site_url": "https://lmitrade.com/",
   "programs": [
     {
-      "row_id": 653,
-      "category": "crypto",
-      "size": 2500,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "dd_type": "Static",
-      "dd_usd": 125,
-      "dll_usd": 75,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core",
-      "evidence": {
-        "dd_type": {
-          "quote": "Static loss limits",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $125",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $75",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "split_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "target_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "entry_price": {
-          "quote": "Trading capital 2,500 USDT $9",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 9
-    },
-    {
-      "row_id": 656,
-      "category": "crypto",
-      "size": 5000,
+      "row_id": 76,
+      "category": "futures",
+      "size": 10000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 150,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant",
-      "evidence": {
-        "dd_type": {
-          "quote": "Maximum loss: 5% of your initial balance",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $250",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $150",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "split_pct": {
-          "quote": "Daily loss limit 3%; Maximum loss 5% of your initial balance; Maximum loss per trade 2%; no evaluation or profit target; first payout after 3 qualifying trading days; profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "entry_price": {
-          "quote": "Trading capital 5,000 USDT $169",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 169
-    },
-    {
-      "row_id": 657,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 150,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core",
-      "evidence": {
-        "dd_type": {
-          "quote": "Static loss limits",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $250",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $150",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "split_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "target_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "entry_price": {
-          "quote": "Trading capital 5,000 USDT $19",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 19
-    },
-    {
-      "row_id": 328,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "dd_type": "Static",
-      "dd_usd": 400,
-      "dll_usd": 200,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 8% of initial balance = $400",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 4% of initial balance = $200",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 5,000 USDT $69",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 69
-    },
-    {
-      "row_id": 334,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "dd_type": "Static",
-      "dd_usd": 500,
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "dd_type": "EOD",
+      "dd_usd": 450,
       "dll_usd": 250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 125,
       "evidence": {
+        "entry_price": {
+          "quote": "Direct Funded MINI $10,000 displayed Account Cost $125",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 10% of initial balance = $500",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 5% of initial balance = $250",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 5,000 USDT $59",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $250",
+          "url": "https://lmitrade.com/"
         }
-      },
-      "entry_price": 59
+      }
     },
     {
-      "row_id": 649,
-      "category": "crypto",
+      "row_id": 70,
+      "category": "futures",
       "size": 10000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "dd_type": "EOD",
+      "dd_usd": 450,
+      "dll_usd": 250,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 40,
+      "evidence": {
+        "entry_price": {
+          "quote": "No Activation Fee MINI $10,000 displayed Subscription Cost $40",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $250",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $40",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $30",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $700 on $10,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 40,
+      "activation_fee": 0,
+      "reset_fee": 30,
+      "target_pct": 7.000000000000001
+    },
+    {
+      "row_id": 64,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "dd_type": "EOD",
+      "dd_usd": 450,
+      "dll_usd": 250,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 40,
+      "evidence": {
+        "entry_price": {
+          "quote": "Standard MINI $10,000 displayed Subscription Cost $40",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $250",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $40",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $30",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $700 on $10,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 40,
+      "activation_fee": 0,
+      "reset_fee": 30,
+      "target_pct": 7.000000000000001
+    },
+    {
+      "row_id": 77,
+      "category": "futures",
+      "size": 30000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 300,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant",
-      "evidence": {
-        "dd_type": {
-          "quote": "Maximum loss: 5% of your initial balance",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $500",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $300",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "split_pct": {
-          "quote": "Daily loss limit 3%; Maximum loss 5% of your initial balance; Maximum loss per trade 2%; no evaluation or profit target; first payout after 3 qualifying trading days; profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $319",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 319
-    },
-    {
-      "row_id": 650,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 300,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core",
-      "evidence": {
-        "dd_type": {
-          "quote": "Static loss limits",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $500",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $300",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "split_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "target_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $39",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 39
-    },
-    {
-      "row_id": 329,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 400,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 8% of initial balance = $800",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 4% of initial balance = $400",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $129",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 129
-    },
-    {
-      "row_id": 335,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "dd_type": "Static",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "dd_type": "EOD",
       "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "dll_usd": 750,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 240,
       "evidence": {
+        "entry_price": {
+          "quote": "Direct Funded SMALL $30,000 displayed Account Cost $240",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 10% of initial balance = $1,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 5% of initial balance = $500",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $119",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $750",
+          "url": "https://lmitrade.com/"
         }
-      },
-      "entry_price": 119
+      }
     },
     {
-      "row_id": 654,
-      "category": "crypto",
-      "size": 25000,
+      "row_id": 71,
+      "category": "futures",
+      "size": 30000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 750,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 60,
+      "evidence": {
+        "entry_price": {
+          "quote": "No Activation Fee SMALL $30,000 displayed Subscription Cost $60",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $750",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $60",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $50",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1500 on $30,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 60,
+      "activation_fee": 0,
+      "reset_fee": 50,
+      "target_pct": 5
+    },
+    {
+      "row_id": 65,
+      "category": "futures",
+      "size": 30000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 750,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 40,
+      "evidence": {
+        "entry_price": {
+          "quote": "Standard SMALL $30,000 displayed Subscription Cost $40",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $750",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $40",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $109",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $35",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1500 on $30,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 40,
+      "activation_fee": 109,
+      "reset_fee": 35,
+      "target_pct": 5
+    },
+    {
+      "row_id": 78,
+      "category": "futures",
+      "size": 50000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "dll_usd": 750,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant",
-      "evidence": {
-        "dd_type": {
-          "quote": "Maximum loss: 5% of your initial balance",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $1,250",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $750",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "split_pct": {
-          "quote": "Daily loss limit 3%; Maximum loss 5% of your initial balance; Maximum loss per trade 2%; no evaluation or profit target; first payout after 3 qualifying trading days; profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $699",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 699
-    },
-    {
-      "row_id": 655,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "dll_usd": 750,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core",
-      "evidence": {
-        "dd_type": {
-          "quote": "Static loss limits",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $1,250",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $750",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "split_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "target_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $99",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 99
-    },
-    {
-      "row_id": 330,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "dd_type": "Static",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "dd_type": "EOD",
       "dd_usd": 2000,
       "dll_usd": 1000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 360,
       "evidence": {
+        "entry_price": {
+          "quote": "Direct Funded MEDIUM $50,000 displayed Account Cost $360",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 8% of initial balance = $2,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 4% of initial balance = $1,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $299",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $1,000",
+          "url": "https://lmitrade.com/"
         }
-      },
-      "entry_price": 299
+      }
     },
     {
-      "row_id": 336,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 10% of initial balance = $2,500",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 5% of initial balance = $1,250",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $249",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 249
-    },
-    {
-      "row_id": 658,
-      "category": "crypto",
+      "row_id": 72,
+      "category": "futures",
       "size": 50000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 65,
+      "evidence": {
+        "entry_price": {
+          "quote": "No Activation Fee MEDIUM $50,000 displayed Subscription Cost $65",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $1,000",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $65",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $55",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000 on $50,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 65,
+      "activation_fee": 0,
+      "reset_fee": 55,
+      "target_pct": 6
+    },
+    {
+      "row_id": 66,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 45,
+      "evidence": {
+        "entry_price": {
+          "quote": "Standard MEDIUM $50,000 displayed Subscription Cost $45",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $1,000",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $45",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $129",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $39",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000 on $50,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 45,
+      "activation_fee": 129,
+      "reset_fee": 39,
+      "target_pct": 6
+    },
+    {
+      "row_id": 79,
+      "category": "futures",
+      "size": 100000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "dd_type": "Static",
-      "dd_usd": 2500,
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
       "dll_usd": 1500,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant",
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 488,
       "evidence": {
+        "entry_price": {
+          "quote": "Direct Funded LARGE $100,000 displayed Account Cost $488",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "Maximum loss: 5% of your initial balance",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $2,500",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
+          "quote": "Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $1,500",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "split_pct": {
-          "quote": "Daily loss limit 3%; Maximum loss 5% of your initial balance; Maximum loss per trade 2%; no evaluation or profit target; first payout after 3 qualifying trading days; profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $1,399",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $1,500",
+          "url": "https://lmitrade.com/"
         }
-      },
-      "entry_price": 1399
+      }
     },
     {
-      "row_id": 659,
-      "category": "crypto",
-      "size": 50000,
+      "row_id": 73,
+      "category": "futures",
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "dd_type": "Static",
-      "dd_usd": 2500,
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
       "dll_usd": 1500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core",
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 120,
       "evidence": {
+        "entry_price": {
+          "quote": "No Activation Fee LARGE $100,000 displayed Subscription Cost $120",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "Static loss limits",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $2,500",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+          "quote": "Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $1,500",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+          "quote": "Daily Pause $1,500",
+          "url": "https://lmitrade.com/"
         },
-        "split_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        "monthly_fee": {
+          "quote": "Subscription Cost $120",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $89",
+          "url": "https://lmitrade.com/"
         },
         "target_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $189",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Profit Target $6000 on $100,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
         }
       },
-      "entry_price": 189
+      "monthly_fee": 120,
+      "activation_fee": 0,
+      "reset_fee": 89,
+      "target_pct": 6
     },
     {
-      "row_id": 331,
-      "category": "crypto",
-      "size": 50000,
+      "row_id": 67,
+      "category": "futures",
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 89,
       "evidence": {
+        "entry_price": {
+          "quote": "Standard LARGE $100,000 displayed Subscription Cost $89",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 8% of initial balance = $4,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 4% of initial balance = $2,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $1,500",
+          "url": "https://lmitrade.com/"
         },
-        "split_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
+        "monthly_fee": {
+          "quote": "Subscription Cost $89",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $139",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $69",
+          "url": "https://lmitrade.com/"
         },
         "target_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $499",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Profit Target $6000 on $100,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
         }
       },
-      "entry_price": 499
+      "monthly_fee": 89,
+      "activation_fee": 139,
+      "reset_fee": 69,
+      "target_pct": 6
     },
     {
-      "row_id": 337,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "dd_type": "Static",
-      "dd_usd": 5000,
+      "row_id": 80,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "dd_type": "EOD",
+      "dd_usd": 4500,
       "dll_usd": 2500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 584,
       "evidence": {
+        "entry_price": {
+          "quote": "Direct Funded MAX $150,000 displayed Account Cost $584",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 10% of initial balance = $5,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 5% of initial balance = $2,500",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $379",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $2,500",
+          "url": "https://lmitrade.com/"
         }
-      },
-      "entry_price": 379
+      }
     },
     {
-      "row_id": 651,
-      "category": "crypto",
-      "size": 100000,
+      "row_id": 74,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 2500,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 169,
+      "evidence": {
+        "entry_price": {
+          "quote": "No Activation Fee MAX $150,000 displayed Subscription Cost $169",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $2,500",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $169",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $99",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000 on $150,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 169,
+      "activation_fee": 0,
+      "reset_fee": 99,
+      "target_pct": 6
+    },
+    {
+      "row_id": 68,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 2500,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 149,
+      "evidence": {
+        "entry_price": {
+          "quote": "Standard MAX $150,000 displayed Subscription Cost $149",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_usd": {
+          "quote": "Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Pause $2,500",
+          "url": "https://lmitrade.com/"
+        },
+        "monthly_fee": {
+          "quote": "Subscription Cost $149",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $149",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $99",
+          "url": "https://lmitrade.com/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000 on $150,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
+        }
+      },
+      "monthly_fee": 149,
+      "activation_fee": 149,
+      "reset_fee": 99,
+      "target_pct": 6
+    },
+    {
+      "row_id": 81,
+      "category": "futures",
+      "size": 300000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 3000,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "dd_type": "EOD",
+      "dd_usd": 6500,
+      "dll_usd": 3500,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 800,
       "evidence": {
+        "entry_price": {
+          "quote": "Direct Funded EXTRA $300,000 displayed Account Cost $800",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "Maximum loss: 5% of your initial balance",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $5,000",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
+          "quote": "Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $3,000",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "split_pct": {
-          "quote": "Daily loss limit 3%; Maximum loss 5% of your initial balance; Maximum loss per trade 2%; no evaluation or profit target; first payout after 3 qualifying trading days; profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-instant"
-        },
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $2,799",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $3,500",
+          "url": "https://lmitrade.com/"
         }
-      },
-      "entry_price": 2799
+      }
     },
     {
-      "row_id": 652,
-      "category": "crypto",
-      "size": 100000,
+      "row_id": 75,
+      "category": "futures",
+      "size": 300000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 3000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "dd_type": "EOD",
+      "dd_usd": 6500,
+      "dll_usd": 3500,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 249,
       "evidence": {
+        "entry_price": {
+          "quote": "No Activation Fee EXTRA $300,000 displayed Subscription Cost $249",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "Static loss limits",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 5% of initial balance = $5,000",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+          "quote": "Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 3% of initial balance = $3,000",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+          "quote": "Daily Pause $3,500",
+          "url": "https://lmitrade.com/"
         },
-        "split_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
+        "monthly_fee": {
+          "quote": "Subscription Cost $249",
+          "url": "https://lmitrade.com/"
+        },
+        "activation_fee": {
+          "quote": "Activation fee $0",
+          "url": "https://lmitrade.com/"
+        },
+        "reset_fee": {
+          "quote": "Restart Cost $149",
+          "url": "https://lmitrade.com/"
         },
         "target_pct": {
-          "quote": "Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Min. trading days 4; Profit split 80%",
-          "url": "https://www.hyrotrader.com/faq/getting-started/what-is-hyro-core"
-        },
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $349",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Profit Target $20000 on $300,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
         }
       },
-      "entry_price": 349
+      "monthly_fee": 249,
+      "activation_fee": 0,
+      "reset_fee": 149,
+      "target_pct": 6.666666666666667
     },
     {
-      "row_id": 332,
-      "category": "crypto",
-      "size": 100000,
+      "row_id": 69,
+      "category": "futures",
+      "size": 300000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 4000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "dd_type": "EOD",
+      "dd_usd": 6500,
+      "dll_usd": 3500,
+      "source_url": "https://lmitrade.com/",
+      "entry_price": 169,
       "evidence": {
+        "entry_price": {
+          "quote": "Standard EXTRA $300,000 displayed Subscription Cost $169",
+          "url": "https://lmitrade.com/"
+        },
         "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
+          "quote": "Max. Trailing Drawdown (EOD): Checked for violation in real-time. Recalculated at EOD (end of day).",
+          "url": "https://lmitrade.com/"
         },
         "dd_usd": {
-          "quote": "Maximum loss 8% of initial balance = $8,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/"
         },
         "dll_usd": {
-          "quote": "Daily loss limit 4% of initial balance = $4,000",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Daily Pause $3,500",
+          "url": "https://lmitrade.com/"
         },
-        "split_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
+        "monthly_fee": {
+          "quote": "Subscription Cost $169",
+          "url": "https://lmitrade.com/"
         },
-        "target_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
+        "activation_fee": {
+          "quote": "Activation fee $169",
+          "url": "https://lmitrade.com/"
         },
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $749",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 749
-    },
-    {
-      "row_id": 338,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 10% of initial balance = $10,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 5% of initial balance = $5,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
+        "reset_fee": {
+          "quote": "Restart Cost $139",
+          "url": "https://lmitrade.com/"
         },
         "target_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $579",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Profit Target $20000 on $300,000",
+          "url": "https://docs.lmitrade.com/hc/en-us/articles/5496568795807-Qualifying-Session-rules"
         }
       },
-      "entry_price": 579
-    },
-    {
-      "row_id": 333,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 8000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 8% of initial balance = $16,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 4% of initial balance = $8,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Min. trading days 3; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 200,000 USDT $1,299",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 1299
-    },
-    {
-      "row_id": 339,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "dd_type": {
-          "quote": "static loss limits",
-          "url": "https://www.hyrotrader.com/evaluations"
-        },
-        "dd_usd": {
-          "quote": "Maximum loss 10% of initial balance = $20,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "dll_usd": {
-          "quote": "Daily loss limit 5% of initial balance = $10,000",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "split_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "target_pct": {
-          "quote": "Max loss 10%; Daily loss 5%; Evaluation profit target 10% + 5%; Min. trading days 4 + 4; Profit split starts at 80%",
-          "url": "https://www.hyrotrader.com/checkout/"
-        },
-        "entry_price": {
-          "quote": "Trading capital 200,000 USDT $969",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      },
-      "entry_price": 969
+      "monthly_fee": 169,
+      "activation_fee": 169,
+      "reset_fee": 139,
+      "target_pct": 6.666666666666667
     }
   ]
 }
