@@ -1,1321 +1,1028 @@
 {
   "role": "searcher",
-  "run_id": "20261207T151224-fxify",
-  "finished_at": "2026-12-07T16:16:30.305Z",
-  "status": "partial",
-  "notes": "Audited FXIFY (prop), assigned run 20261207T151224-fxify. Cloud browser availability test succeeded via the ChatGPT cloud CUA browser; browser.js wrapper returned “Unknown tool” and was not retried. Cloud browser was used for the rendered official site, the public purchase configurator, product pages, selector/size switches, FAQ, Black Friday page and linked Terms PDF. Firecrawl and TinyFish were not used. Total known rows: 54; written with live list-price evidence: 54; verified entry prices: 68. Catalog covered: 2-Phase Classic (6 sizes), 2-Phase Standard (8), 2-Phase Pro (7), 3-Phase (8), Lightning (4), Instant Funding Standard (6 known + newly found 75k/100k), Instant Funding Lite (5), Crypto Instant Funding (5), Crypto Standard (1 Step) (5), One Phase Standard (8 newly found), One Phase Black Friday Static (4 newly found). Prices are official configurator list prices before coupon. Current code BLACK35 requires manual code entry, so no discount_pct is reported; official offer page says through Dec 9, 2026 11:59 PM EST and excludes Instant Funding Lite. Catalog/rules pages and visible configurator selectors were opened; FAQ activation-fee search yielded no exact public fee for these selected configurations. No activation_fee/reset_fee/monthly_fee assumed. Terms PDF opened but text search/extraction was unavailable in the cloud PDF viewer. Crypto page lists TradingView as coming soon; crypto catalog rows remain DXTrade. Standard 2-Phase row platform metadata says DXtrade but current configurator exposes DXTrade and TradingView; noted mismatch. Trailing drawdown conditions were observed for some families but omitted from dd_type because allowed enum excludes Trailing. Instant Funding page defaulted to stale 2-Phase Classic content; direct configurator selections were used for prices, and this mismatch remains a limitation. Linked FXIFY Futures site redirects to Futureify, treated as a separate brand. Unresolved: exact fees beyond public entry price; trailing dd_type unavailable in schema; full terms PDF extraction; verification of every edge-case rule across sizes/platforms; no discontinued rows asserted. Tools by family: cloud browser for all FXIFY Forex families and Crypto; no Firecrawl because cloud browser operated selectors and pages successfully. started_at 2026-12-07T15:12:24Z; finished_at 2026-12-07T16:16:30.305Z.",
-  "site_url": "https://fxify.com/",
+  "run_id": "20261207T163233-hyrotrader",
+  "finished_at": "2026-12-07T17:01:58.260Z",
+  "status": "ok",
+  "notes": "HyroTrader prop audit. started_at 2026-12-07T16:33:33Z; finished_at 2026-12-07T17:01:58.260Z. Mandatory cloud-browser test: tool call error: tool call failed for codex_apps/browser.js\\n\\nCaused by: Mcp error: -32001: Unknown tool({\"name\":\"browser.js\"}); no retry. Firecrawl was therefore used. Firecrawl rendered https://www.hyrotrader.com/checkout/ and the official evaluations page; the checkout embedded matrix (products/byType) was parsed for every visible family tab (Hyro Core, One-Step, Two-Step, Hyro Instant), every listed account size, and all current displayed sale prices plus originalPrice list prices. Automatic 10% discount is published in checkout settings; entry_price is originalPrice and discount_pct=10. Rules attributes were read from the same checkout data; evaluations page states static loss limits. Core: 5% max loss, 3% daily loss, 10% target, 4 days, 80% split. One-Step: 8% max loss, 4% daily loss, 10% target, 3 days, 80% split. Two-Step: 10% max loss, 5% daily loss, targets 10% + 5% over 4 + 4 days, 80% split (target_pct omitted because schema has one number). Hyro Instant: 5% max loss, 3% daily loss, 2% max loss per trade, no target, 3 qualifying days before first payout, 80% split. No activation/reset/monthly fee was published in the live checkout data, so omitted. Total known rows 23; written 23; verified entry prices 23; unresolved configurations none. Official news checked via Firecrawl: relaunch and Hyro Core launch posts. Tools by family: Firecrawl scrape for checkout/evaluations/trading-rules/blog; shell was used only to inspect the Firecrawl-retrieved HTML payload because browser was unavailable; TinyFish not used.",
+  "discontinued": [],
+  "site_url": "https://www.hyrotrader.com",
   "programs": [
     {
-      "row_id": 603,
-      "category": "forex",
-      "size": 1000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 69,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Standard, $1,000 account: list price $69.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Standard: 8% daily loss and 8% trailing max loss; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 623,
-      "category": "forex",
+      "row_id": 653,
+      "category": "crypto",
       "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 19,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Lite, $2,500 account: list price $19.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Lite: 3% daily loss, 4% trailing max loss, 20% consistency; 5 min. trading days; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 624,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Standard, $2,500 account: list price $119.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Standard: 8% daily loss and 8% trailing max loss; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 635,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 125,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Instant Funding, $5,000 account: list price $125.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Crypto Instant: 3% daily drawdown, 6% max trailing drawdown, 25% consistency; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 636,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 44,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Lite, $5,000 account: list price $44.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Lite: 3% daily loss, 4% trailing max loss, 20% consistency; 5 min. trading days; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 637,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 229,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Standard, $5,000 account: list price $229.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Standard: 8% daily loss and 8% trailing max loss; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 638,
-      "category": "forex",
-      "size": 5000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/2-phase-classic/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 10,
+      "discount_pct": 10,
+      "dd_usd": 125,
+      "dll_usd": 75,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Classic, $5,000 account: list price $59.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Hyro Core, trading capital 2500, displayed price $9, originalPrice $10.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Classic static: 5% target, 4% daily loss, 10% static max loss; min. 4 trading days; split up to 100%.",
-          "url": "https://fxify.com/programs/2-phase-classic/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 391,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $5,000 account: list price $59.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 639,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 39,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $5,000 account: list price $39.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 640,
+      "row_id": 657,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/crypto/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 21.11,
+      "discount_pct": 10,
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Standard (1 Step), $5,000 account: list price $59.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Hyro Core, trading capital 5000, displayed price $19, originalPrice $21.11.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Crypto Standard: 9% target, 3% daily drawdown, 6% max trailing drawdown; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 604,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 250,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Instant Funding, $10,000 account: list price $250.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Crypto Instant: 3% daily drawdown, 6% max trailing drawdown, 25% consistency; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 605,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Lite, $10,000 account: list price $89.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Lite: 3% daily loss, 4% trailing max loss, 20% consistency; 5 min. trading days; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 606,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 449,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Standard, $10,000 account: list price $449.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Standard: 8% daily loss and 8% trailing max loss; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 607,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/2-phase-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Classic, $10,000 account: list price $89.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Classic static: 5% target, 4% daily loss, 10% static max loss; min. 4 trading days; split up to 100%.",
-          "url": "https://fxify.com/programs/2-phase-classic/"
-        }
-      }
-    },
-    {
-      "row_id": 608,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 129,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $10,000 account: list price $129.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
-        }
-      }
-    },
-    {
-      "row_id": 392,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $10,000 account: list price $89.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 609,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $10,000 account: list price $59.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 610,
+      "row_id": 650,
       "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 99,
-      "source_url": "https://fxify.com/programs/crypto/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 43.33,
+      "discount_pct": 10,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Standard (1 Step), $10,000 account: list price $99.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Hyro Core, trading capital 10000, displayed price $39, originalPrice $43.33.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Crypto Standard: 9% target, 3% daily drawdown, 6% max trailing drawdown; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 611,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/lightning/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Lightning, $10,000 account: list price $59.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Lightning: 5% target, 3% daily loss, 4% trailing max loss; 3 min. days, 5 max. days, 30% consistency.",
-          "url": "https://fxify.com/programs/lightning/"
-        }
-      }
-    },
-    {
-      "row_id": 618,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/2-phase-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Classic, $15,000 account: list price $119.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Classic static: 5% target, 4% daily loss, 10% static max loss; min. 4 trading days; split up to 100%.",
-          "url": "https://fxify.com/programs/2-phase-classic/"
-        }
-      }
-    },
-    {
-      "row_id": 393,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $15,000 account: list price $119.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 619,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 79,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $15,000 account: list price $79.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 625,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 525,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Instant Funding, $25,000 account: list price $525.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Crypto Instant: 3% daily drawdown, 6% max trailing drawdown, 25% consistency; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 626,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 169,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Lite, $25,000 account: list price $169.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Lite: 3% daily loss, 4% trailing max loss, 20% consistency; 5 min. trading days; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 627,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 899,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Standard, $25,000 account: list price $899.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Standard: 8% daily loss and 8% trailing max loss; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 628,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/2-phase-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Classic, $25,000 account: list price $199.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Classic static: 5% target, 4% daily loss, 10% static max loss; min. 4 trading days; split up to 100%.",
-          "url": "https://fxify.com/programs/2-phase-classic/"
-        }
-      }
-    },
-    {
-      "row_id": 629,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 225,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $25,000 account: list price $225.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
-        }
-      }
-    },
-    {
-      "row_id": 394,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $25,000 account: list price $199.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 630,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 149,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $25,000 account: list price $149.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 631,
+      "row_id": 655,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 249,
-      "source_url": "https://fxify.com/programs/crypto/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 110,
+      "discount_pct": 10,
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Standard (1 Step), $25,000 account: list price $249.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Hyro Core, trading capital 25000, displayed price $99, originalPrice $110.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Crypto Standard: 9% target, 3% daily drawdown, 6% max trailing drawdown; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 632,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "entry_price": 149,
-      "source_url": "https://fxify.com/programs/lightning/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Lightning, $25,000 account: list price $149.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Lightning: 5% target, 3% daily loss, 4% trailing max loss; 3 min. days, 5 max. days, 30% consistency.",
-          "url": "https://fxify.com/programs/lightning/"
-        }
-      }
-    },
-    {
-      "row_id": 641,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 999,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Instant Funding, $50,000 account: list price $999.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Crypto Instant: 3% daily drawdown, 6% max trailing drawdown, 25% consistency; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 642,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 289,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Lite, $50,000 account: list price $289.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Lite: 3% daily loss, 4% trailing max loss, 20% consistency; 5 min. trading days; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 643,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 1749,
-      "source_url": "https://fxify.com/instant-funding/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Instant Funding Standard, $50,000 account: list price $1749.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Instant Standard: 8% daily loss and 8% trailing max loss; split up to 90%.",
-          "url": "https://fxify.com/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 644,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/2-phase-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Classic, $50,000 account: list price $379.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Classic static: 5% target, 4% daily loss, 10% static max loss; min. 4 trading days; split up to 100%.",
-          "url": "https://fxify.com/programs/2-phase-classic/"
-        }
-      }
-    },
-    {
-      "row_id": 645,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 375,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $50,000 account: list price $375.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
-        }
-      }
-    },
-    {
-      "row_id": 395,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $50,000 account: list price $379.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 646,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 249,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $50,000 account: list price $249.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 647,
+      "row_id": 659,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 499,
-      "source_url": "https://fxify.com/programs/crypto/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 210,
+      "discount_pct": 10,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Standard (1 Step), $50,000 account: list price $499.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Hyro Core, trading capital 50000, displayed price $189, originalPrice $210.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Crypto Standard: 9% target, 3% daily drawdown, 6% max trailing drawdown; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 648,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "entry_price": 249,
-      "source_url": "https://fxify.com/programs/lightning/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Lightning, $50,000 account: list price $249.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Lightning: 5% target, 3% daily loss, 4% trailing max loss; 3 min. days, 5 max. days, 30% consistency.",
-          "url": "https://fxify.com/programs/lightning/"
-        }
-      }
-    },
-    {
-      "row_id": 612,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 1999,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Instant Funding, $100,000 account: list price $1999.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Crypto Instant: 3% daily drawdown, 6% max trailing drawdown, 25% consistency; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 613,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/2-phase-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Classic, $100,000 account: list price $549.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Classic static: 5% target, 4% daily loss, 10% static max loss; min. 4 trading days; split up to 100%.",
-          "url": "https://fxify.com/programs/2-phase-classic/"
-        }
-      }
-    },
-    {
-      "row_id": 614,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 599,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $100,000 account: list price $599.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
-        }
-      }
-    },
-    {
-      "row_id": 396,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $100,000 account: list price $549.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 615,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 399,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $100,000 account: list price $399.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 616,
+      "row_id": 652,
       "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 999,
-      "source_url": "https://fxify.com/programs/crypto/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 387.78,
+      "discount_pct": 10,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Crypto Standard (1 Step), $100,000 account: list price $999.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Hyro Core, trading capital 100000, displayed price $349, originalPrice $387.78.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Crypto Standard: 9% target, 3% daily drawdown, 6% max trailing drawdown; 80% biweekly split.",
-          "url": "https://fxify.com/programs/crypto/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 656,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 187.78,
+      "discount_pct": 10,
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: Hyro Instant, trading capital 5000, displayed price $169, originalPrice $187.78.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Instant checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 617,
-      "category": "forex",
+      "row_id": 649,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 354.44,
+      "discount_pct": 10,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: Hyro Instant, trading capital 10000, displayed price $319, originalPrice $354.44.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Instant checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 654,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 776.67,
+      "discount_pct": 10,
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: Hyro Instant, trading capital 25000, displayed price $699, originalPrice $776.67.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Instant checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 658,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 1554.44,
+      "discount_pct": 10,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: Hyro Instant, trading capital 50000, displayed price $1399, originalPrice $1554.44.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Instant checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 651,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 3110,
+      "discount_pct": 10,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: Hyro Instant, trading capital 100000, displayed price $2799, originalPrice $3110.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant checkout tier data maxLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant checkout tier data dailyLoss 3% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Hyro Instant checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 328,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 76.67,
+      "discount_pct": 10,
+      "dd_usd": 400,
+      "dll_usd": 200,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: One-Step, trading capital 5000, displayed price $69, originalPrice $76.67.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "One-Step checkout tier data maxLoss 8% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "One-Step checkout tier data dailyLoss 4% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "One-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "One-Step checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 329,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 143.33,
+      "discount_pct": 10,
+      "dd_usd": 800,
+      "dll_usd": 400,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: One-Step, trading capital 10000, displayed price $129, originalPrice $143.33.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "One-Step checkout tier data maxLoss 8% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "One-Step checkout tier data dailyLoss 4% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "One-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "One-Step checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 330,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 332.22,
+      "discount_pct": 10,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: One-Step, trading capital 25000, displayed price $299, originalPrice $332.22.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "One-Step checkout tier data maxLoss 8% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "One-Step checkout tier data dailyLoss 4% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "One-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "One-Step checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 331,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 554.44,
+      "discount_pct": 10,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Checkout embedded product matrix: One-Step, trading capital 50000, displayed price $499, originalPrice $554.44.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "One-Step checkout tier data maxLoss 8% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "One-Step checkout tier data dailyLoss 4% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "One-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "One-Step checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 332,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "entry_price": 399,
-      "source_url": "https://fxify.com/programs/lightning/",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 832.22,
+      "discount_pct": 10,
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected Lightning, $100,000 account: list price $399.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: One-Step, trading capital 100000, displayed price $749, originalPrice $832.22.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Lightning: 5% target, 3% daily loss, 4% trailing max loss; 3 min. days, 5 max. days, 30% consistency.",
-          "url": "https://fxify.com/programs/lightning/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "One-Step checkout tier data maxLoss 8% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "One-Step checkout tier data dailyLoss 4% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "One-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "One-Step checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 620,
-      "category": "forex",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 849,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $150,000 account: list price $849.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
-        }
-      }
-    },
-    {
-      "row_id": 621,
-      "category": "forex",
+      "row_id": 333,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 1099,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 1443.33,
+      "discount_pct": 10,
+      "dd_usd": 16000,
+      "dll_usd": 8000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $200,000 account: list price $1099.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: One-Step, trading capital 200000, displayed price $1299, originalPrice $1443.33.",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "One-Step checkout tier data maxLoss 8% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "One-Step checkout tier data dailyLoss 4% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "One-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "target_pct": {
+          "quote": "One-Step checkout tier data profitTarget 10%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 397,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 1049,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $200,000 account: list price $1049.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 622,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 799,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $200,000 account: list price $799.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 633,
-      "category": "forex",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 1350,
-      "source_url": "https://fxify.com/programs/2-phase-pro/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Pro, $250,000 account: list price $1350.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Pro static: 4% target, 4% daily loss, 8% max loss; min. 3 trading days; 80% split.",
-          "url": "https://fxify.com/programs/2-phase-pro/"
-        }
-      }
-    },
-    {
-      "row_id": 398,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 2950,
-      "source_url": "https://fxify.com/programs/2-phase-standard/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 2-Phase Standard, $400,000 account: list price $2950.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Standard: 10% target, 4% daily loss, 10% trailing max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/2-phase-standard/"
-        }
-      }
-    },
-    {
-      "row_id": 634,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 1599,
-      "source_url": "https://fxify.com/programs/3-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public purchase configurator selected 3-Phase, $400,000 account: list price $1599.",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        },
-        "catalog_rules": {
-          "quote": "Three Phase: 5% target, 5% daily loss and 5% max loss; min. 5 trading days; split up to 90%.",
-          "url": "https://fxify.com/programs/3-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
+      "row_id": 334,
+      "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/one-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 65.56,
+      "discount_pct": 10,
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $5,000 account: $59 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Checkout embedded product matrix: Two-Step, trading capital 5000, displayed price $59, originalPrice $65.56.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step checkout tier data maxLoss 10% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step checkout tier data dailyLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Two-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "category": "forex",
+      "row_id": 335,
+      "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/one-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 132.22,
+      "discount_pct": 10,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $10,000 account: $89 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Checkout embedded product matrix: Two-Step, trading capital 10000, displayed price $119, originalPrice $132.22.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step checkout tier data maxLoss 10% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step checkout tier data dailyLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Two-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $15,000 account: $119 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
+      "row_id": 336,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/one-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 276.67,
+      "discount_pct": 10,
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $25,000 account: $199 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Checkout embedded product matrix: Two-Step, trading capital 25000, displayed price $249, originalPrice $276.67.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step checkout tier data maxLoss 10% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step checkout tier data dailyLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Two-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "category": "forex",
+      "row_id": 337,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/one-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 421.11,
+      "discount_pct": 10,
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $50,000 account: $379 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Checkout embedded product matrix: Two-Step, trading capital 50000, displayed price $379, originalPrice $421.11.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step checkout tier data maxLoss 10% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step checkout tier data dailyLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Two-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "category": "forex",
+      "row_id": 338,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/one-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 643.33,
+      "discount_pct": 10,
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $100,000 account: $549 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Checkout embedded product matrix: Two-Step, trading capital 100000, displayed price $579, originalPrice $643.33.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step checkout tier data maxLoss 10% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step checkout tier data dailyLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Two-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "category": "forex",
+      "row_id": 339,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 1049,
-      "source_url": "https://fxify.com/programs/one-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 1076.67,
+      "discount_pct": 10,
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $200,000 account: $1049 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 2950,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Standard, $400,000 account: $2950 (before any coupon code).",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 or TradingView",
-      "variant_name": "One Phase Black Friday Static",
-      "entry_price": 109,
-      "source_url": "https://fxify.com/black-friday-account/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Black Friday Static, $10,000 account: $109 (before any coupon code).",
-          "url": "https://fxify.com/black-friday-account/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 or TradingView",
-      "variant_name": "One Phase Black Friday Static",
-      "entry_price": 239,
-      "source_url": "https://fxify.com/black-friday-account/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Black Friday Static, $25,000 account: $239 (before any coupon code).",
-          "url": "https://fxify.com/black-friday-account/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 or TradingView",
-      "variant_name": "One Phase Black Friday Static",
-      "entry_price": 459,
-      "source_url": "https://fxify.com/black-friday-account/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Black Friday Static, $50,000 account: $459 (before any coupon code).",
-          "url": "https://fxify.com/black-friday-account/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 or TradingView",
-      "variant_name": "One Phase Black Friday Static",
-      "entry_price": 659,
-      "source_url": "https://fxify.com/black-friday-account/",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for One Phase Black Friday Static, $100,000 account: $659 (before any coupon code).",
-          "url": "https://fxify.com/black-friday-account/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 75000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 2499,
-      "source_url": "https://trader.fxify.com/purchasechallenge?lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for Instant Funding Standard, $75,000 account: $2499 (before any coupon code).",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 4249,
-      "source_url": "https://trader.fxify.com/purchasechallenge?lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "FXIFY public configurator/list price for Instant Funding Standard, $100,000 account: $4249 (before any coupon code).",
-          "url": "https://trader.fxify.com/purchasechallenge?lang=en"
+          "quote": "Checkout embedded product matrix: Two-Step, trading capital 200000, displayed price $969, originalPrice $1076.67.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "discount_pct": {
+          "quote": "Checkout settings defaultDiscountPercentage: 10 and showDiscount: true.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Every challenge on the evaluations page has static loss limits.",
+          "url": "https://www.hyrotrader.com/evaluations/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step checkout tier data maxLoss 10% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step checkout tier data dailyLoss 5% of starting balance for every size.",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Two-Step checkout tier data profitSplit 80%.",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     }
   ],
-  "discontinued": [],
   "news": [
     {
       "category": "prop_trading",
-      "title": "FXIFY Launches One Step Static Account for Black Friday",
-      "body": "FXIFY is offering One Step Static accounts in 10K, 25K, 50K and 100K sizes. The offer page lists the regular prices and says the BLACK35 code applies through December 9, 2026 at 11:59 PM EST; Instant Funding Lite is excluded.",
-      "source_url": "https://fxify.com/black-friday-account/"
+      "title": "HyroTrader Relaunch Introduces Static Drawdown and New Program Menu",
+      "body": "HyroTrader announced an October 2026 relaunch with static drawdown on every challenge, the Hyro platform and additional trading venues. The November update states Zero-Step is no longer sold and highlights Hyro Core, Hyro Instant, One-Step and Two-Step as the current choices.",
+      "source_url": "https://www.hyrotrader.com/blog/hyrotrader-relaunch/"
     },
     {
       "category": "prop_trading",
-      "title": "FXIFY Black Friday Offer: 35% Off with BLACK35",
-      "body": "FXIFY's offer page advertises 35% off eligible programs with code BLACK35 through December 9, 2026 at 11:59 PM EST. Instant Funding Lite is excluded.",
-      "source_url": "https://fxify.com/black-friday-account/"
-    },
-    {
-      "category": "prop_trading",
-      "title": "FXIFY Rewards Program Goes Live",
-      "body": "FXIFY announced that its rewards program is live, with details published in its official announcement.",
-      "source_url": "https://hub.fxify.com/"
+      "title": "Hyro Core Launches as a One-Phase Crypto Challenge From $9",
+      "body": "HyroTrader introduced Hyro Core in November 2026 as a one-phase crypto challenge starting at $9 for a $2,500 simulated evaluation account, with an 80% funded profit split.",
+      "source_url": "https://www.hyrotrader.com/blog/cheap-crypto-prop-firm-challenge-9-dollars/"
     }
   ]
 }
