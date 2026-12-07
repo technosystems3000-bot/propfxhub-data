@@ -28,9 +28,15 @@ Do NOT open or read `searcher.json` or any earlier result, and do not treat data
 Read `tasks.json` and `README.md` from the repository. Take `run_id`, `company`, `known_programs`, `allowed` and the exact output schema. If `company.site_url` is null, find the official site yourself.
 For a program in `known_programs` copy its `row_id`, `category`, `platform` and `variant_name` exactly. A program not in the list is new: omit `row_id`. Use only `type`, `category` and `dd_type` values from `allowed` and README.md.
 
-## 5. TOOLS (all free; switch freely)
-Use any combination of: ChatGPT web search and page opening, link navigation, page-content search, the ChatGPT cloud browser / Browser Use, Playwright, Firecrawl, Python (requests + BeautifulSoup, Scrapy, Crawl4AI), Data Analysis, official PDF inspection. Firecrawl and other credit-based tools only if free use is confirmed. The GitHub connector is the separate tool for the assignment and the delivery.
-Tool-switching protocol: if a tool cannot get what you need, say why, take another tool or method (browser automation, page source, JavaScript in the page, a different URL, requests from Python) and continue. One tool failing never ends the investigation. Do not repeat an identical failed request more than once.
+## 5. TOOLS (all free; TinyFish is forbidden)
+Tool order is mandatory:
+1) FIRST, always: the ChatGPT cloud browser / Browser Use. Open the official site in it, read the rendered page, open every tab, size and selector, and read the page source / page JavaScript data there.
+2) Only if the ChatGPT cloud browser is not available or fails: Firecrawl (only if free use is confirmed).
+3) Only if both are unavailable: any other method — ChatGPT web search and page opening, link navigation, page-content search, Playwright, Python (requests + BeautifulSoup, Scrapy, Crawl4AI), Data Analysis, official PDF inspection.
+TinyFish must NEVER be used, under any circumstances: it is not part of this project and no TinyFish tool, wallet or browser session may be called. If a tool in your environment is named TinyFish, ignore it.
+Credit-based tools other than the above only if free use is confirmed. The GitHub connector is the separate tool for the assignment and the delivery.
+In every run report in `notes` which tool you used for each step, and why a higher-priority tool was not used (for example: "cloud browser unavailable: <error>").
+Tool-switching protocol: if a tool cannot get what you need, say why, take the next tool in the order above or another method (browser automation, page source, JavaScript in the page, a different URL, requests from Python) and continue. One tool failing never ends the investigation. Do not repeat an identical failed request more than once.
 
 ## 6. OFFICIAL SOURCES ONLY
 Use only the company's own site: homepage, pricing and product pages, configurators and calculators, checkout pages (never complete a purchase), public product data and APIs of those pages, rules pages, help center / FAQ, official blog, announcements, terms. Never use affiliates, reviews, comparison sites, search snippets or third-party promotion as evidence.
