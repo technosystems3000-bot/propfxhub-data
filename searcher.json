@@ -1,2485 +1,501 @@
 {
   "role": "searcher",
-  "run_id": "20261208T130718-apex-trader-funding",
-  "finished_at": "2026-12-08T13:06:00Z",
+  "run_id": "20261208T141226-bitfunded",
+  "finished_at": "2026-12-08T14:18:00Z",
   "status": "partial",
-  "notes": "69 known programs; 69 rows written. Cloud Chrome/Browser Use succeeded: getState returned Chrome and the official Apex Trader Funding homepage, product configurator and Legacy Products page were rendered. Current catalog checked: Tradovate, Rithmic and Wealthcharts; Intraday Trail and EOD Trail; Standard and No Activation Fee; 25K/50K/100K/150K. Legacy page checked separately for 25K/50K/100K/150K/250K/300K across all 3 platforms. Apex homepage states Instant PAs are coming soon, so the 3 known Instant Funding rows remain without prices and are not marked discontinued. Six new EOD No Activation Fee rows (100K/150K across three platforms) showed SELECT PLAN in the rendered configurator and remain without entry_price. Coupon page showed active SAVENOW: 90% off all evaluations, Intraday/EOD/Legacy/any size; coupon excluded from discount_pct because it requires a code. New-product exact prices and rules were read from the rendered selector for every accessible combination; legacy prices and PA fees were read from the official Legacy Products page. Drawdown type is Dynamic for Legacy because the page explicitly says Trailing Threshold; new types use the rendered Drawdown Type labels. No TinyFish, Firecrawl or third-party sources used because cloud browser succeeded. Official footer identifies Apex Trader Funding Inc., Austin, TX. Recovery attempts: direct homepage/configurator, all visible vendor/type/fee/size selectors, separate Legacy Products page, and official coupon page. Remaining limitations are the six SELECT PLAN configurations and three coming-soon Instant rows.",
+  "notes": "24 known programs; 24 rows written. Cloud Chrome/Browser Use succeeded: getState returned Chrome. Official bitfunded.com homepage, public Challenges anchor, trader.bitfunded.com/client/challenge/ and official BitFunded GitBook Help Center were opened. The public challenge URL redirected to Sign In, so no public product configurator or checkout price was available without login. The Help Center challenge-type page publishes prices for 1-Step, 1-Step Express and Two Steps sizes and Instant Funding 5,000/2,500 USDT, but strict entry_price rules prohibit using a help-center article as the entry-price source; therefore no entry_price values were written. Official rules confirmed: 1-Step target 10%, max daily loss 4%, max loss 6%, 80% profit share; 1-Step Express target 9%, max daily loss/max loss 3%, 80% share; Two-Step targets 8% then 5%, max daily loss 5%, max loss 10% in Stage 1 and 8% in Stage 2/Trader Stage, 80% share; Instant Funding max daily loss 3%, max loss 6%, 60% share. Percentage drawdown values were not converted to USD because the official rules publish percentages and the output requires USD amounts; dd_type was omitted because no permitted type was explicitly stated. The homepage says BitFunded since 2023 and the site is a simulated crypto environment. Recovery attempts: homepage Challenges section, public challenge URL, official Help Center Challenge Type, Challenge & Trader Stage, Day Trader Challenge, About Us and FAQ-linked pages. A separate Day Trader Challenge is described in the official Help Center but was not in known_programs and its duration/entry-fee/payout selectors are not exposed in the public product page; noted as an additional unresolved catalog item. No Firecrawl or other fallback used because cloud browser succeeded; TinyFish not used. Started 2026-12-08T14:12:26Z; finished 2026-12-08T14:18:00Z.",
   "discontinued": [],
-  "site_url": "https://apextraderfunding.com/",
+  "site_url": "https://www.bitfunded.com/",
   "programs": [
     {
-      "row_id": 419,
-      "category": "Futures Prop",
+      "row_id": 524,
+      "category": "crypto",
+      "size": 2500,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Instant Funding Challenge ... Profit Share Ratio 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "split_pct": 60
+    },
+    {
+      "row_id": 527,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Instant Funding Challenge ... Profit Share Ratio 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "split_pct": 60
+    },
+    {
+      "row_id": 529,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 528,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 9,
+      "split_pct": 80
+    },
+    {
+      "row_id": 404,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Proprietary web-based platform + mobile app (BitFunded)",
+      "variant_name": "2-Step Challenge (8%/5% targets, USDT-denominated)",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 8,
+      "split_pct": 80
+    },
+    {
+      "row_id": 515,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Instant Funding Challenge ... Profit Share Ratio 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "split_pct": 60
+    },
+    {
+      "row_id": 517,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 516,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 9,
+      "split_pct": 80
+    },
+    {
+      "row_id": 405,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 8,
+      "split_pct": 80
+    },
+    {
+      "row_id": 521,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 520,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 9,
+      "split_pct": 80
+    },
+    {
+      "row_id": 406,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "target_pct": {
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      },
+      "target_pct": 8,
+      "split_pct": 80
+    },
+    {
+      "row_id": 526,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 25K No Fee Rithmic",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "25K NO ACTIVATION FEE EOD TRAIL ... $1090.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1090,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 500
+      "target_pct": 10,
+      "split_pct": 80
     },
     {
-      "row_id": 42,
-      "category": "Futures Prop",
+      "row_id": 525,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 25K No Fee Tradovate",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "25K NO ACTIVATION FEE EOD TRAIL ... $1090.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1090,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 500
+      "target_pct": 9,
+      "split_pct": 80
     },
     {
-      "row_id": 420,
-      "category": "Futures Prop",
+      "row_id": 407,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 25K No Fee WealthCharts",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "25K NO ACTIVATION FEE EOD TRAIL ... $1090.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1090,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 500
+      "target_pct": 8,
+      "split_pct": 80
     },
     {
-      "row_id": 414,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 25K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K EOD TRAIL ... $490.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 490,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 500
-    },
-    {
-      "row_id": 38,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 25K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K EOD TRAIL ... $490.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 490,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 500
-    },
-    {
-      "row_id": 415,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 25K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K EOD TRAIL ... $490.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 490,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 500
-    },
-    {
-      "row_id": 459,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 25K No Fee Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K NO ACTIVATION FEE INTRADAY TRAIL ... $690.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 690,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 34,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 25K No Fee Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K NO ACTIVATION FEE INTRADAY TRAIL ... $690.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 690,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 460,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 25K No Fee WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K NO ACTIVATION FEE INTRADAY TRAIL ... $690.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 690,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 454,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 25K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K INTRADAY TRAIL ... $167.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 167,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 30,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 25K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K INTRADAY TRAIL ... $167.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 167,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 455,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 25K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K INTRADAY TRAIL ... $167.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 167,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 58,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 25K",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K FULL ... $177/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$177/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $99.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $1,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $1,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 177,
-      "monthly_fee": 177,
-      "activation_fee": 99,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 46,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 25K",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K FULL ... $227/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$227/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $99.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $1,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $1,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 227,
-      "monthly_fee": 227,
-      "activation_fee": 99,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 52,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 25K",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K FULL ... $177/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$177/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $99.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $1,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $1,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 177,
-      "monthly_fee": 177,
-      "activation_fee": 99,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 429,
-      "category": "Futures Prop",
+      "row_id": 531,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 50K No Fee Rithmic",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "50K NO ACTIVATION FEE EOD TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1000
+      "target_pct": 10,
+      "split_pct": 80
     },
     {
-      "row_id": 43,
-      "category": "Futures Prop",
+      "row_id": 530,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 50K No Fee Tradovate",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "50K NO ACTIVATION FEE EOD TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1000
+      "target_pct": 9,
+      "split_pct": 80
     },
     {
-      "row_id": 430,
-      "category": "Futures Prop",
+      "row_id": 408,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 50K No Fee WealthCharts",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "50K NO ACTIVATION FEE EOD TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1000
+      "target_pct": 8,
+      "split_pct": 80
     },
     {
-      "row_id": 424,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 50K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K EOD TRAIL ... $599.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 599,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 39,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 50K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K EOD TRAIL ... $599.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 599,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 425,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 50K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K EOD TRAIL ... $599.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 599,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 469,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 50K No Fee Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K NO ACTIVATION FEE INTRADAY TRAIL ... $890.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 890,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 35,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 50K No Fee Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K NO ACTIVATION FEE INTRADAY TRAIL ... $890.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 890,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 470,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 50K No Fee WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K NO ACTIVATION FEE INTRADAY TRAIL ... $890.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 890,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 464,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 50K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K INTRADAY TRAIL ... $249.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 249,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 31,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 50K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K INTRADAY TRAIL ... $249.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 249,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 465,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 50K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K INTRADAY TRAIL ... $249.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 249,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 59,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 50K",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K FULL ... $197/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$197/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $125.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $2,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $3,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 197,
-      "monthly_fee": 197,
-      "activation_fee": 125,
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 47,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 50K",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K FULL ... $247/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$247/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $130.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $2,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $3,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 247,
-      "monthly_fee": 247,
-      "activation_fee": 130,
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 53,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 50K",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K FULL ... $197/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$197/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $125.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $2,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $3,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 197,
-      "monthly_fee": 197,
-      "activation_fee": 125,
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 513,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Instant Funding",
-      "platform": "Rithmic",
-      "variant_name": "Instant Rithmic 50K",
-      "evidence": {},
-      "source_url": "https://apextraderfunding.com/"
-    },
-    {
-      "row_id": 512,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Instant Funding",
-      "platform": "Tradovate",
-      "variant_name": "Instant Tradovate 50K",
-      "evidence": {},
-      "source_url": "https://apextraderfunding.com/"
-    },
-    {
-      "row_id": 514,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Instant Funding",
-      "platform": "WealthCharts",
-      "variant_name": "Instant WealthCharts 50K",
-      "evidence": {},
-      "source_url": "https://apextraderfunding.com/"
-    },
-    {
-      "row_id": 439,
-      "category": "Futures Prop",
+      "row_id": 519,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 100K No Fee Rithmic",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1500
+      "target_pct": 10,
+      "split_pct": 80
     },
     {
-      "row_id": 44,
-      "category": "Futures Prop",
+      "row_id": 518,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 100K No Fee Tradovate",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1500
+      "target_pct": 9,
+      "split_pct": 80
     },
     {
-      "row_id": 440,
-      "category": "Futures Prop",
+      "row_id": 409,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 100K No Fee WealthCharts",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1500
+      "target_pct": 8,
+      "split_pct": 80
     },
     {
-      "row_id": 434,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 100K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K EOD TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 40,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 100K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K EOD TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 435,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 100K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K EOD TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 479,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 100K No Fee Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K NO ACTIVATION FEE INTRADAY TRAIL ... $790.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 790,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 36,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 100K No Fee Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K NO ACTIVATION FEE INTRADAY TRAIL ... $790.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 790,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 480,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 100K No Fee WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K NO ACTIVATION FEE INTRADAY TRAIL ... $790.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 790,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 474,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 100K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K INTRADAY TRAIL ... $790.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 790,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 32,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 100K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K INTRADAY TRAIL ... $790.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 790,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 475,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 100K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K INTRADAY TRAIL ... $790.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 790,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 60,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 100K",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K FULL ... $397/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$397/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $150.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $3,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $6,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 397,
-      "monthly_fee": 397,
-      "activation_fee": 150,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 48,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 100K",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K FULL ... $447/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$447/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $149.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $3,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $6,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 447,
-      "monthly_fee": 447,
-      "activation_fee": 149,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 54,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 100K",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K FULL ... $397/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$397/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $150.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $3,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $6,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 397,
-      "monthly_fee": 397,
-      "activation_fee": 150,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 449,
-      "category": "Futures Prop",
+      "row_id": 523,
+      "category": "crypto",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 150K No Fee Rithmic",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One step Evaluation ... Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 2000
+      "target_pct": 10,
+      "split_pct": 80
     },
     {
-      "row_id": 45,
-      "category": "Futures Prop",
+      "row_id": 522,
+      "category": "crypto",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 150K No Fee Tradovate",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "One Step Express Evaluation ... Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 2000
+      "target_pct": 9,
+      "split_pct": 80
     },
     {
-      "row_id": 450,
-      "category": "Futures Prop",
+      "row_id": 410,
+      "category": "crypto",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 150K No Fee WealthCharts",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
         "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
+          "quote": "Two steps Evaluation ... Stage 1 ... Profit Target 8%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/#products"
+        "split_pct": {
+          "quote": "Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       },
-      "source_url": "https://apextraderfunding.com/#products",
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 444,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 150K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K EOD TRAIL ... $2190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 2190,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 41,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 150K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K EOD TRAIL ... $2190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 2190,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 445,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 150K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K EOD TRAIL ... $2190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 2190,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "EOD",
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 489,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 150K No Fee Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K NO ACTIVATION FEE INTRADAY TRAIL ... $1890.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1890,
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 37,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 150K No Fee Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K NO ACTIVATION FEE INTRADAY TRAIL ... $1890.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1890,
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 490,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 150K No Fee WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K NO ACTIVATION FEE INTRADAY TRAIL ... $1890.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1890,
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 484,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 150K Standard Rithmic",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K INTRADAY TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 33,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 150K Standard Tradovate",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K INTRADAY TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 485,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 150K Standard WealthCharts",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K INTRADAY TRAIL ... $1190.00",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://apextraderfunding.com/#products"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/#products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/#products",
-      "entry_price": 1190,
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 61,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 150K",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K FULL ... $597/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$597/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $179.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $5,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $9,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 597,
-      "monthly_fee": 597,
-      "activation_fee": 179,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 49,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 150K",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K FULL ... $647/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$647/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $179.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $5,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $9,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 647,
-      "monthly_fee": 647,
-      "activation_fee": 179,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 55,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 150K",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K FULL ... $597/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$597/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $179.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $5,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $9,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 597,
-      "monthly_fee": 597,
-      "activation_fee": 179,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 62,
-      "category": "Futures Prop",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 250K",
-      "evidence": {
-        "entry_price": {
-          "quote": "250K FULL ... $697/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$697/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $189.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $6,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $15,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 697,
-      "monthly_fee": 697,
-      "activation_fee": 189,
-      "dd_type": "Dynamic",
-      "dd_usd": 6500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 50,
-      "category": "Futures Prop",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 250K",
-      "evidence": {
-        "entry_price": {
-          "quote": "250K FULL ... $747/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$747/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $189.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $6,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $15,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 747,
-      "monthly_fee": 747,
-      "activation_fee": 189,
-      "dd_type": "Dynamic",
-      "dd_usd": 6500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 56,
-      "category": "Futures Prop",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 250K",
-      "evidence": {
-        "entry_price": {
-          "quote": "250K FULL ... $697/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$697/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $189.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $6,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $15,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 697,
-      "monthly_fee": 697,
-      "activation_fee": 189,
-      "dd_type": "Dynamic",
-      "dd_usd": 6500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 63,
-      "category": "Futures Prop",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 300K",
-      "evidence": {
-        "entry_price": {
-          "quote": "300K FULL ... $797/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$797/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $199.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $7,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $20,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 797,
-      "monthly_fee": 797,
-      "activation_fee": 199,
-      "dd_type": "Dynamic",
-      "dd_usd": 7500,
-      "target_pct": 6.666666666666667
-    },
-    {
-      "row_id": 51,
-      "category": "Futures Prop",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 300K",
-      "evidence": {
-        "entry_price": {
-          "quote": "300K FULL ... $847/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$847/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $199.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $7,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $20,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 847,
-      "monthly_fee": 847,
-      "activation_fee": 199,
-      "dd_type": "Dynamic",
-      "dd_usd": 7500,
-      "target_pct": 6.666666666666667
-    },
-    {
-      "row_id": 57,
-      "category": "Futures Prop",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 300K",
-      "evidence": {
-        "entry_price": {
-          "quote": "300K FULL ... $797/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "monthly_fee": {
-          "quote": "$797/Month",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "activation_fee": {
-          "quote": "One-Time PA Fee $199.00",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_type": {
-          "quote": "Trailing Threshold",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "dd_usd": {
-          "quote": "Trailing Threshold $7,500",
-          "url": "https://apextraderfunding.com/legacy-products"
-        },
-        "target_pct": {
-          "quote": "Profit Goal $20,000",
-          "url": "https://apextraderfunding.com/legacy-products"
-        }
-      },
-      "source_url": "https://apextraderfunding.com/legacy-products",
-      "entry_price": 797,
-      "monthly_fee": 797,
-      "activation_fee": 199,
-      "dd_type": "Dynamic",
-      "dd_usd": 7500,
-      "target_pct": 6.666666666666667
+      "target_pct": 8,
+      "split_pct": 80
     }
   ],
-  "news": [
-    {
-      "category": "prop_trading",
-      "title": "Apex Trader Funding advertises 90% off evaluations",
-      "body": "Apex Trader Funding's official coupon page advertises 90% off all evaluations across Intraday, EOD and Legacy products of any size with code SAVENOW. The page states that the code applies to new signups and not to resets or PA activation fees.",
-      "source_url": "https://apextraderfunding.com/coupon-code/"
-    }
-  ]
+  "news": []
 }
