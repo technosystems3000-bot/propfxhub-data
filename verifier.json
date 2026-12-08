@@ -1,953 +1,2714 @@
 {
   "role": "verifier",
-  "run_id": "20261208T101005-tradeify",
-  "finished_at": "2026-12-08T10:25:46.302Z",
+  "run_id": "20261208T111804-alpha-capital-group",
+  "finished_at": "2026-12-08T11:33:57.101Z",
   "status": "partial",
-  "notes": "Known programs: 20. Programs written: 24 (20 known plus four newly discovered Select 30% consistency variants). Verified entry_price: 24. Catalog families and selectors opened on the official pricing configurator: Growth (25K/50K/100K/150K), Select (30%/40%/50% consistency selectors; 25K/50K/100K/150K and 300K 40% path), Lightning (25K/50K/100K/150K), Inter Miami (10K/25K/50K), and platform selector Tradovate, WealthCharts, Rithmic/Tradesea. Tradeify Terminal was displayed as SOLD OUT and was not listed as a purchasable program. Current coupon banner: GET 30% OFF WITH CODE \"DEC\" • ENDS 31 DECEMBER, 11:59PM EST; code-required, so no discount_pct was written. Entry prices are list prices before the DEC code. Growth 25K reset display showed struck $70 and $60 with the coupon; list reset_fee recorded as $70. Select 300K is current and permanently available per the official help-center catalog; no 50%/30% 300K option was exposed. Conditions are taken from the exact pricing configuration: Growth/Select/Lightning quote trailing/max drawdown EOD; Miami quote Static Drawdown and Soft DLL. Select 30% rows were current selector variants from the live embedded configuration; their prices and resets were read from the official product data but not individually made the visible default, so status is partial. Split percentages were omitted where the official configuration did not provide a scalar split; Miami's funded card showed 80% / 10% / 10% but the audited known rows are evaluations. Tools: ChatGPT cloud Chrome/Browser Use succeeded on the first getState call and was used for homepage, rendered pricing configurator, all family tabs/selectors, embedded JavaScript product data, and official Help Center. GitHub connector used for tasks.json, README.md, final write and read-back. Firecrawl and all other fallback methods were not used because the cloud browser succeeded. Started_at: 2026-12-08T10:21:19Z. Finished_at: 2026-12-08T10:25:46.302Z.",
-  "site_url": "https://tradeify.co/",
+  "notes": "Known programs: 66. Programs written: 66 (66 known plus 0 newly discovered current-size/configuration rows). Verified entry_price: 66. Cloud-browser test: first await cua.getState() succeeded; Chrome opened Alpha Capital Group and was used for all research. Official product configurator https://alphacapitalgroup.uk/product was opened and selectors were switched: Direct (2.5K/5K/10K/25K/50K/100K/200K), 1 Step with Alpha One 6%/10%/12% and all exposed sizes, 2 Step with Alpha Pro 6%/8%/10% and Bi-Weekly/On-Demand selectors across 5K–200K, and Alpha Swing across 5K–200K. Official rules page and Help Center were opened. Current live selector values were used when embedded checkout data conflicted; this affected several Alpha One and Pro prices, and the live product page takes precedence. Current catalog also exposes Alpha Swing 50K/100K/200K, added without row_id. Alpha Three is explicitly legacy/existing-accounts-only/no longer sold and was not a current purchasable program. Coupon prompts FUNDED40/ALPHA20 are code-required and were not written as discount_pct. No Firecrawl, web search, Python, or other fallback was used because the cloud browser succeeded. Remaining limitation: the page describes optional 90% add-ons, but no separate 90% selector/configuration was exposed during the audited public checkout; those variants were omitted rather than guessed. Started_at: 2026-12-08T11:18:04Z. Finished_at: 2026-12-08T11:33:57.101Z.",
+  "site_url": "https://alphacapitalgroup.uk",
   "programs": [
     {
-      "row_id": 13,
-      "category": "futures",
-      "size": 25000,
+      "row_id": 168,
+      "category": "forex",
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Growth Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 99,
-      "reset_fee": 70,
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 6%",
+      "entry_price": 37,
       "activation_fee": 0,
-      "dd_usd": 1000,
-      "dll_usd": 600,
+      "dd_type": "Dynamic",
+      "dd_usd": 200,
+      "dll_usd": 150,
       "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
+      "source_url": "https://alphacapitalgroup.uk/product",
       "evidence": {
         "entry_price": {
-          "quote": "25KEvaluation $99 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $70",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Live product selector: Alpha One 6% $5,000 — $37.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
         },
         "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
         },
         "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Alpha One 6%: 1-step target 6%; 4% trailing drawdown; exact account amount $200",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Daily Loss 3% of $5,000 = $150",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "target_pct": {
-          "quote": "Profit Target $1,500 on $25,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Profit target 6%; Alpha One 6%: 1-step target 6%; 4% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
         }
       }
     },
     {
-      "row_id": 14,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Growth Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 145,
-      "reset_fee": 95,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "dll_usd": 1250,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "50KEvaluation $145 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $95",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,250",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 on $50,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 15,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Growth Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 255,
-      "reset_fee": 169,
-      "activation_fee": 0,
-      "dd_usd": 3500,
-      "dll_usd": 2500,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "100KEvaluation $255 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $169",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $3,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $3,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000 on $100,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 16,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Growth Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 369,
-      "reset_fee": 229,
-      "activation_fee": 0,
-      "dd_usd": 5000,
-      "dll_usd": 3750,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "150KEvaluation $369 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $229",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $5,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $5,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $3,750",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 on $150,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 17,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 40% Consistency",
-      "dd_type": "EOD",
-      "entry_price": 109,
-      "reset_fee": 75,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "25KEvaluation $109 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $75",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500 on $25,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 18,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 40% Consistency",
-      "dd_type": "EOD",
-      "entry_price": 174,
-      "reset_fee": 119,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "50KEvaluation $174 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $119",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 on $50,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 19,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 40% Consistency",
-      "dd_type": "EOD",
-      "entry_price": 265,
-      "reset_fee": 169,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "100KEvaluation $265 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $169",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $3,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $3,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000 on $100,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 20,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 40% Consistency",
-      "dd_type": "EOD",
-      "entry_price": 369,
-      "reset_fee": 239,
-      "activation_fee": 0,
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "150KEvaluation $369 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $239",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $4,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $4,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 on $150,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 21,
-      "category": "futures",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 40% Consistency",
-      "dd_type": "EOD",
-      "entry_price": 525,
-      "reset_fee": null,
-      "activation_fee": 0,
-      "dd_usd": 8000,
-      "dll_usd": 4000,
-      "target_pct": 4.666666666666667,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "300KEvaluation $525 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee N/A",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $8,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $8,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $4,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $14,000 on $300,000 (4.666666666666667%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 22,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 50% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 135,
-      "reset_fee": 90,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "25KEvaluation $135 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $90",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500 on $25,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 23,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 50% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 216,
-      "reset_fee": 152,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "50KEvaluation $216 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $152",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 on $50,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 24,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 50% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 329,
-      "reset_fee": 230,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "100KEvaluation $329 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $230",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $3,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $3,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000 on $100,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 25,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 50% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 459,
-      "reset_fee": 319,
-      "activation_fee": 0,
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "150KEvaluation $459 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $319",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $4,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $4,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 on $150,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 30% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 99,
-      "reset_fee": 69,
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "25KEvaluation $99 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $69",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500 on $25,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 30% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 145,
-      "reset_fee": 105,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "50KEvaluation $145 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $105",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 on $50,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 30% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 229,
-      "reset_fee": 164,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "100KEvaluation $229 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $164",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $3,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $3,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000 on $100,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Select Evaluation — 30% Consistency Add-on",
-      "dd_type": "EOD",
-      "entry_price": 319,
-      "reset_fee": 225,
-      "activation_fee": 0,
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "150KEvaluation $319 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $225",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee None",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Trailing Max Drawdown (EOD) $4,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Trailing Max Drawdown (EOD) $4,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 on $150,000 (6%)",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 26,
-      "category": "futures",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Lightning Funded",
-      "dd_type": "EOD",
-      "entry_price": 345,
-      "dd_usd": 1000,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "25KFunded $345 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (EOD) $1,000",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 27,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Lightning Funded",
-      "dd_type": "EOD",
-      "entry_price": 492,
-      "dd_usd": 2000,
-      "dll_usd": 1250,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "50KFunded $492 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (EOD) $2,000",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,250",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 28,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Lightning Funded",
-      "dd_type": "EOD",
-      "entry_price": 660,
-      "dd_usd": 3500,
-      "dll_usd": 2250,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "100KFunded $660 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Max Drawdown (EOD) $3,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (EOD) $3,500",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,250",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 29,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "Tradovate / Rithmic / WealthCharts",
-      "variant_name": "Lightning Funded",
-      "dd_type": "EOD",
-      "entry_price": 796,
-      "dd_usd": 5250,
-      "dll_usd": 3000,
-      "source_url": "https://tradeify.co/#pricing",
-      "evidence": {
-        "entry_price": {
-          "quote": "150KFunded $796 one time payment",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_type": {
-          "quote": "Max Drawdown (EOD) $5,250",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (EOD) $5,250",
-          "url": "https://tradeify.co/#pricing"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $3,000",
-          "url": "https://tradeify.co/#pricing"
-        }
-      }
-    },
-    {
-      "row_id": 675,
-      "category": "futures",
+      "row_id": 169,
+      "category": "forex",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Inter Miami Evaluation — Soft DLL",
-      "dd_type": "Static",
-      "entry_price": 113,
-      "dd_usd": 500,
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 6%",
+      "entry_price": 67,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 400,
       "dll_usd": 300,
-      "target_pct": 10,
-      "source_url": "https://tradeify.co/#pricing",
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
       "evidence": {
         "entry_price": {
-          "quote": "10KEvaluation $113 per evaluation",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Live product selector: Alpha One 6% $10,000 — $67.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
         },
         "dd_type": {
-          "quote": "Static Drawdown $500",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dd_usd": {
-          "quote": "Static Drawdown $500",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Alpha One 6%: 1-step target 6%; 4% trailing drawdown; exact account amount $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $300",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Daily Loss 3% of $10,000 = $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "target_pct": {
-          "quote": "Profit Target $1,000 on $10,000 (10%)",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Profit target 6%; Alpha One 6%: 1-step target 6%; 4% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
         }
       }
     },
     {
-      "row_id": 676,
-      "category": "futures",
+      "row_id": 170,
+      "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Inter Miami Evaluation — Soft DLL",
-      "dd_type": "Static",
-      "entry_price": 219,
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 6%",
+      "entry_price": 157,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
       "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 8,
-      "source_url": "https://tradeify.co/#pricing",
+      "dll_usd": 750,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
       "evidence": {
         "entry_price": {
-          "quote": "25KEvaluation $219 per evaluation",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Live product selector: Alpha One 6% $25,000 — $157.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
         },
         "dd_type": {
-          "quote": "Static Drawdown $1,000",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dd_usd": {
-          "quote": "Static Drawdown $1,000",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Alpha One 6%: 1-step target 6%; 4% trailing drawdown; exact account amount $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Daily Loss 3% of $25,000 = $750",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "target_pct": {
-          "quote": "Profit Target $2,000 on $25,000 (8%)",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Profit target 6%; Alpha One 6%: 1-step target 6%; 4% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
         }
       }
     },
     {
-      "row_id": 677,
-      "category": "futures",
+      "row_id": 171,
+      "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Inter Miami Evaluation — Soft DLL",
-      "dd_type": "Static",
-      "entry_price": 376,
-      "dd_usd": 1500,
-      "dll_usd": 900,
-      "target_pct": 7,
-      "source_url": "https://tradeify.co/#pricing",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 6%",
+      "entry_price": 237,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 2000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
       "evidence": {
         "entry_price": {
-          "quote": "50KEvaluation $376 per evaluation",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Live product selector: Alpha One 6% $50,000 — $237.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
         },
         "dd_type": {
-          "quote": "Static Drawdown $1,500",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dd_usd": {
-          "quote": "Static Drawdown $1,500",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Alpha One 6%: 1-step target 6%; 4% trailing drawdown; exact account amount $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $900",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Daily Loss 3% of $50,000 = $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         },
         "target_pct": {
-          "quote": "Profit Target $3,500 on $50,000 (7%)",
-          "url": "https://tradeify.co/#pricing"
+          "quote": "Profit target 6%; Alpha One 6%: 1-step target 6%; 4% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 172,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 6%",
+      "entry_price": 397,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 4000,
+      "dll_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 6% $100,000 — $397.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 6%: 1-step target 6%; 4% trailing drawdown; exact account amount $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $100,000 = $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha One 6%: 1-step target 6%; 4% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 173,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 6%",
+      "entry_price": 647,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 8000,
+      "dll_usd": 6000,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 6% $200,000 — $647.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 6%: 1-step target 6%; 4% trailing drawdown; exact account amount $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $200,000 = $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha One 6%: 1-step target 6%; 4% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 174,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 10%",
+      "entry_price": 47,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 300,
+      "dll_usd": 200,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 10% $5,000 — $47.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 10%: 1-step target 10%; 6% trailing drawdown; exact account amount $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $5,000 = $200",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha One 10%: 1-step target 10%; 6% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 175,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 10%",
+      "entry_price": 87,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 600,
+      "dll_usd": 400,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 10% $10,000 — $87.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 10%: 1-step target 10%; 6% trailing drawdown; exact account amount $600",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $10,000 = $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha One 10%: 1-step target 10%; 6% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 176,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 10%",
+      "entry_price": 187,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 1500,
+      "dll_usd": 1000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 10% $25,000 — $187.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 10%: 1-step target 10%; 6% trailing drawdown; exact account amount $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $25,000 = $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha One 10%: 1-step target 10%; 6% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 177,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 10%",
+      "entry_price": 277,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 10% $50,000 — $277.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 10%: 1-step target 10%; 6% trailing drawdown; exact account amount $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $50,000 = $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha One 10%: 1-step target 10%; 6% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 178,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 10%",
+      "entry_price": 477,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 6000,
+      "dll_usd": 4000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 10% $100,000 — $477.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 10%: 1-step target 10%; 6% trailing drawdown; exact account amount $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $100,000 = $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha One 10%: 1-step target 10%; 6% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 179,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 10%",
+      "entry_price": 947,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 12000,
+      "dll_usd": 8000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 10% $200,000 — $947.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 10%: 1-step target 10%; 6% trailing drawdown; exact account amount $12,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $200,000 = $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha One 10%: 1-step target 10%; 6% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 180,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 12%",
+      "entry_price": 57,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 400,
+      "dll_usd": 250,
+      "target_pct": 12,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 12% $5,000 — $57.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 12%: 1-step target 12%; 8% trailing drawdown; exact account amount $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $5,000 = $250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%; Alpha One 12%: 1-step target 12%; 8% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 181,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 12%",
+      "entry_price": 107,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 800,
+      "dll_usd": 500,
+      "target_pct": 12,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 12% $10,000 — $107.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 12%: 1-step target 12%; 8% trailing drawdown; exact account amount $800",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $10,000 = $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%; Alpha One 12%: 1-step target 12%; 8% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 182,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 12%",
+      "entry_price": 217,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 2000,
+      "dll_usd": 1250,
+      "target_pct": 12,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 12% $25,000 — $217.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 12%: 1-step target 12%; 8% trailing drawdown; exact account amount $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $25,000 = $1,250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%; Alpha One 12%: 1-step target 12%; 8% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 183,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 12%",
+      "entry_price": 347,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 4000,
+      "dll_usd": 2500,
+      "target_pct": 12,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 12% $50,000 — $347.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 12%: 1-step target 12%; 8% trailing drawdown; exact account amount $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $50,000 = $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%; Alpha One 12%: 1-step target 12%; 8% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 184,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha One 12%",
+      "entry_price": 587,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 8000,
+      "dll_usd": 5000,
+      "target_pct": 12,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha One 12% $100,000 — $587.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha One 12%: 1-step target 12%; 8% trailing drawdown; exact account amount $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $100,000 = $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%; Alpha One 12%: 1-step target 12%; 8% trailing drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 185,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6%",
+      "entry_price": 27,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% $5,000 — $27.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $5,000 = $150",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 186,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6%",
+      "entry_price": 47,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% $10,000 — $47.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $600",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $10,000 = $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 187,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6%",
+      "entry_price": 117,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "dll_usd": 750,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% $25,000 — $117.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $25,000 = $750",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 188,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6%",
+      "entry_price": 217,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% $50,000 — $217.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $50,000 = $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 189,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6%",
+      "entry_price": 397,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% $100,000 — $397.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $100,000 = $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 190,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6%",
+      "entry_price": 797,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 12000,
+      "dll_usd": 6000,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% $200,000 — $797.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $12,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $200,000 = $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 691,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
+      "entry_price": 30,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% (Bi-Weekly) $5,000 — $30.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $5,000 = $150",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 679,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
+      "entry_price": 55,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% (Bi-Weekly) $10,000 — $55.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $600",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $10,000 = $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 688,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
+      "entry_price": 127,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "dll_usd": 750,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% (Bi-Weekly) $25,000 — $127.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $25,000 = $750",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 694,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
+      "entry_price": 227,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% (Bi-Weekly) $50,000 — $227.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $50,000 = $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 682,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
+      "entry_price": 427,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% (Bi-Weekly) $100,000 — $427.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $100,000 = $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 685,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
+      "entry_price": 847,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 12000,
+      "dll_usd": 6000,
+      "target_pct": 6,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 6% (Bi-Weekly) $200,000 — $847.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%; exact account amount $12,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $200,000 = $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 6%; Alpha Pro 6%: Phase 1 6%, Phase 2 6%, static drawdown 6%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 191,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8%",
+      "entry_price": 37,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 400,
+      "dll_usd": 200,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% $5,000 — $37.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $5,000 = $200",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 192,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8%",
+      "entry_price": 57,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 800,
+      "dll_usd": 400,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% $10,000 — $57.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $800",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $10,000 = $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 193,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8%",
+      "entry_price": 177,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% $25,000 — $177.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $25,000 = $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 194,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8%",
+      "entry_price": 297,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% $50,000 — $297.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $50,000 = $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 195,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8%",
+      "entry_price": 527,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% $100,000 — $527.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $100,000 = $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 196,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8%",
+      "entry_price": 997,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 16000,
+      "dll_usd": 8000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% $200,000 — $997.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $16,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $200,000 = $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 692,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
+      "entry_price": 40,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 400,
+      "dll_usd": 200,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% (Bi-Weekly) $5,000 — $40.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $5,000 = $200",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 680,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
+      "entry_price": 67,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 800,
+      "dll_usd": 400,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% (Bi-Weekly) $10,000 — $67.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $800",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $10,000 = $400",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 689,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
+      "entry_price": 197,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% (Bi-Weekly) $25,000 — $197.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $25,000 = $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 695,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
+      "entry_price": 327,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% (Bi-Weekly) $50,000 — $327.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $50,000 = $2,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 683,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
+      "entry_price": 577,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% (Bi-Weekly) $100,000 — $577.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $100,000 = $4,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 686,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
+      "entry_price": 1097,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 16000,
+      "dll_usd": 8000,
+      "target_pct": 8,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 8% (Bi-Weekly) $200,000 — $1097.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%; exact account amount $16,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 4% of $200,000 = $8,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 8%; Alpha Pro 8%: Phase 1 8%, Phase 2 5%, static drawdown 8%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 197,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10%",
+      "entry_price": 33,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% $5,000 — $33.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $5,000 = $250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 198,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10%",
+      "entry_price": 77,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% $10,000 — $77.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $10,000 = $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 199,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10%",
+      "entry_price": 177,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% $25,000 — $177.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $25,000 = $1,250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 200,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10%",
+      "entry_price": 267,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% $50,000 — $267.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $50,000 = $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 201,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10%",
+      "entry_price": 447,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% $100,000 — $447.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $100,000 = $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 202,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10%",
+      "entry_price": 897,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% $200,000 — $897.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $20,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $200,000 = $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 690,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
+      "entry_price": 37,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% (Bi-Weekly) $5,000 — $37.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $5,000 = $250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 678,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
+      "entry_price": 87,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% (Bi-Weekly) $10,000 — $87.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $10,000 = $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 687,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
+      "entry_price": 197,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% (Bi-Weekly) $25,000 — $197.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $25,000 = $1,250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 693,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
+      "entry_price": 297,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% (Bi-Weekly) $50,000 — $297.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $50,000 = $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 681,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
+      "entry_price": 497,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% (Bi-Weekly) $100,000 — $497.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $100,000 = $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 684,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
+      "entry_price": 997,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Pro 10% (Bi-Weekly) $200,000 — $997.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%; exact account amount $20,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $200,000 = $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Pro 10%: Phase 1 10%, Phase 2 5%, static drawdown 10%",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 203,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Swing",
+      "entry_price": 70,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Swing $5,000 — $70.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown; exact account amount $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $5,000 = $250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 204,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Swing",
+      "entry_price": 147,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Swing $10,000 — $147.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown; exact account amount $1,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $10,000 = $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 205,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Swing",
+      "entry_price": 247,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Swing $25,000 — $247.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown; exact account amount $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $25,000 = $1,250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 206,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Swing",
+      "entry_price": 357,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Swing $50,000 — $357.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown; exact account amount $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $50,000 = $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 207,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Swing",
+      "entry_price": 577,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Swing $100,000 — $577.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown; exact account amount $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $100,000 = $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 208,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
+      "variant_name": "Alpha Swing",
+      "entry_price": 1097,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "target_pct": 10,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Swing $200,000 — $1097.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown; exact account amount $20,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 5% of $200,000 = $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%; Alpha Swing: Phase 1 10%, Phase 2 5%, 10% static drawdown",
+          "url": "https://alphacapitalgroup.uk/product"
+        }
+      }
+    },
+    {
+      "row_id": 161,
+      "category": "forex",
+      "size": 2500,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 30,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 125,
+      "dll_usd": 75,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $2,500 — $30.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $125",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $2,500 = $75",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        }
+      }
+    },
+    {
+      "row_id": 162,
+      "category": "forex",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 67,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $5,000 — $67.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $5,000 = $150",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        }
+      }
+    },
+    {
+      "row_id": 163,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 97,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $10,000 — $97.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $10,000 = $300",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        }
+      }
+    },
+    {
+      "row_id": 164,
+      "category": "forex",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 197,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $25,000 — $197.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $1,250",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $25,000 = $750",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        }
+      }
+    },
+    {
+      "row_id": 165,
+      "category": "forex",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 257,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $50,000 — $257.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $2,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $50,000 = $1,500",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        }
+      }
+    },
+    {
+      "row_id": 166,
+      "category": "forex",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 457,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $100,000 — $457.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $5,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $100,000 = $3,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        }
+      }
+    },
+    {
+      "row_id": 167,
+      "category": "forex",
+      "size": 200000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Alpha Direct",
+      "entry_price": 897,
+      "activation_fee": 0,
+      "dd_type": "Dynamic",
+      "dd_usd": 10000,
+      "dll_usd": 6000,
+      "split_pct": 90,
+      "source_url": "https://alphacapitalgroup.uk/product",
+      "evidence": {
+        "entry_price": {
+          "quote": "Live product selector: Alpha Direct $200,000 — $897.00 one-time payment",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "activation_fee": {
+          "quote": "Trade Your Way With an Account Built Around You: no activation fees.",
+          "url": "https://alphacapitalgroup.uk/product"
+        },
+        "dd_type": {
+          "quote": "Max Loss trailing; trails based on the maximum account balance achieved on the account.",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dd_usd": {
+          "quote": "Alpha Direct: qualified from purchase; 5% trailing drawdown; no profit target; exact account amount $10,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss 3% of $200,000 = $6,000",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
+        },
+        "split_pct": {
+          "quote": "Performance Split 90%",
+          "url": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026"
         }
       }
     }
