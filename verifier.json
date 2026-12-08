@@ -1,2505 +1,1093 @@
 {
   "role": "verifier",
-  "run_id": "20261208T171626-e8-markets",
-  "finished_at": "2026-12-08T19:11:30.893Z",
+  "run_id": "20261208T191640-ftmo",
+  "finished_at": "2026-12-08T19:27:23.912Z",
   "status": "partial",
-  "notes": "Total known programs: 58. Programs written: 54. Verified entry_price: 54. Current catalog verified from official E8 configurators: E8 Classic, E8 Classic (No Daily Drawdown), E8 One, E8 Pro, E8 Signature Futures, E8 Zero MAX and E8 Zero Starter. All known rows were either written or documented as discontinued. Cloud browser: first test call await cua.getState() succeeded after the environment became available; Chrome was used to open and read the official E8 Markets Classic/Perpetual and E8 Futures configurators, every visible product selector and every visible account-size selector. Browser navigation to e8-signature returned the site's own ERROR 500 page; the official Help Center labels E8 Signature as a Legacy product. Fallback used before browser availability: official-source web search/opening only. It was superseded by direct Chrome verification once the browser became available. Firecrawl was not used. GitHub connector read tasks.json and README.md and is used for delivery. TinyFish was not used. Prices are list prices shown before the active coupon: E8BF is shown on Classic/One/Pro pages and E8 on Futures pages. Coupon prices were not written to discount_pct because a code is required. No activation fee is shown for current live programs and is recorded as 0 with evidence. Source conflict: the Classic selector headline says 4% static drawdown, while the exact live Classic configuration card shows 5% Max and a 5% floor; the exact configuration was used. E8 Signature Forex is not included as current because the official help center classifies it as legacy and its product page currently returns ERROR 500. Unresolved selector variants: E8 Pro and E8 Zero expose payout controls/options beyond the default 80%; the alternate 100% prices were not exposed successfully in this run, so only the exact 80% default rows are written. No value was guessed. Recovery check: missing known row_ids: none. Remaining limitation: no new product row was added for alternate payout selections because their exact live prices could not be read.",
-  "discontinued": [
-    {
-      "row_id": 257,
-      "quote": "E8 Signature is listed by the official Help Center under “Legacy products”; its official product page currently returns “ERROR 500” and it is absent from the current Classic Markets/Perpetual selector.",
-      "url": "https://help.e8markets.com/en/articles/13106558-all-product-overviews-e8-one-vs-e8-zero-vs-e8-pro-vs-e8-signature-vs-e8-classic"
-    },
-    {
-      "row_id": 258,
-      "quote": "E8 Signature is listed by the official Help Center under “Legacy products”; its official product page currently returns “ERROR 500” and it is absent from the current Classic Markets/Perpetual selector.",
-      "url": "https://help.e8markets.com/en/articles/13106558-all-product-overviews-e8-one-vs-e8-zero-vs-e8-pro-vs-e8-signature-vs-e8-classic"
-    },
-    {
-      "row_id": 259,
-      "quote": "E8 Signature is listed by the official Help Center under “Legacy products”; its official product page currently returns “ERROR 500” and it is absent from the current Classic Markets/Perpetual selector.",
-      "url": "https://help.e8markets.com/en/articles/13106558-all-product-overviews-e8-one-vs-e8-zero-vs-e8-pro-vs-e8-signature-vs-e8-classic"
-    },
-    {
-      "row_id": 260,
-      "quote": "E8 Signature is listed by the official Help Center under “Legacy products”; its official product page currently returns “ERROR 500” and it is absent from the current Classic Markets/Perpetual selector.",
-      "url": "https://help.e8markets.com/en/articles/13106558-all-product-overviews-e8-one-vs-e8-zero-vs-e8-pro-vs-e8-signature-vs-e8-classic"
-    }
-  ],
-  "site_url": "https://e8markets.com/",
+  "notes": "Total known programs: 25. Programs written: 24. Programs with verified entry_price: 15. Official cloud Chrome first test await cua.getState() succeeded. Browser used for FTMO homepage, 1-Step, 2-Step, Instant, Futures overview, Futures rules, Futures comparison table, and public futures configurator (which redirected to login). Homepage embedded ftmoPricingTable pricing JSON was read and cross-checked against rendered cards. All current CFD and Futures families were attempted; all known rows are represented. CFD list fees are in EUR. $100K 1-Step automatic special price is €399 versus €499 list (20%); $100K 2-Step special price €439 versus €540 list is noted but discount_pct omitted because the selector presents it as a special deal rather than a separately stated automatic percentage. Futures public pages expose monthly subscriptions and reset fees; the configurator is login-gated, so no one-time entry_price was written for Futures. Firecrawl, web search, third-party sources and searcher.json were not used; TinyFish was not used. Remaining limitation: exact futures platform names and any separate one-time entry fee are not publicly exposed before login.",
+  "site_url": "https://ftmo.com/en/",
   "programs": [
     {
-      "row_id": 576,
-      "category": "forex",
-      "size": 2000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 29,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 100,
-      "target_pct": 8,
-      "split_pct": 80,
-      "dll_usd": 40,
-      "source_url": "https://e8markets.com/e8-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic account selector: $2,000K $29",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_type": {
-          "quote": "Static drawdown: a fixed loss limit based on your initial balance; it never moves.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 2K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/e8-classic/"
-        }
-      },
-      "notes": "Default selector is 2% daily drawdown."
-    },
-    {
-      "row_id": 575,
-      "category": "forex",
-      "size": 2000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 36,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 100,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/e8-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic account selector: $2,000K $36",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_type": {
-          "quote": "No Daily Limit; only the 5% static drawdown applies.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 2K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
-        }
-      },
-      "notes": "Default selector is No Daily Limit; daily-loss field omitted because the page states no daily drawdown."
-    },
-    {
-      "row_id": 583,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 59,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "dll_usd": 100,
-      "source_url": "https://e8markets.com/e8-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic account selector: $5,000K $59",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_type": {
-          "quote": "Static drawdown: a fixed loss limit based on your initial balance; it never moves.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 5K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/e8-classic/"
-        }
-      },
-      "notes": "Default selector is 2% daily drawdown."
-    },
-    {
-      "row_id": 582,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 69,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/e8-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic account selector: $5,000K $69",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_type": {
-          "quote": "No Daily Limit; only the 5% static drawdown applies.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 5K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
-        }
-      },
-      "notes": "Default selector is No Daily Limit; daily-loss field omitted because the page states no daily drawdown."
-    },
-    {
-      "row_id": 241,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 48,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 200,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $5K $48",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $300",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $200",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $450 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=5&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 261,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 48,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 200,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $5K $48",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $300",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $200",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $450 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=5&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 249,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 32,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 400,
-      "dll_usd": 125,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $5K $32",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $400",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $125",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $400 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=5&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 269,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 32,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 400,
-      "dll_usd": 125,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $5K $32",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $400",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $125",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $400 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=5&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 573,
+      "row_id": 128,
       "category": "forex",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 119,
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 89,
       "activation_fee": 0,
       "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "dll_usd": 200,
-      "source_url": "https://e8markets.com/e8-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic account selector: $10,000K $119",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_type": {
-          "quote": "Static drawdown: a fixed loss limit based on your initial balance; it never moves.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 10K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/e8-classic/"
-        }
-      },
-      "notes": "Default selector is 2% daily drawdown."
-    },
-    {
-      "row_id": 572,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 129,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/e8-classic/",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic account selector: $10,000K $129",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_type": {
-          "quote": "No Daily Limit; only the 5% static drawdown applies.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 10K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
-        }
-      },
-      "notes": "Default selector is No Daily Limit; daily-loss field omitted because the page states no daily drawdown."
-    },
-    {
-      "row_id": 242,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 88,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 400,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $10K $88",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $600",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $400",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $900 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=10&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 262,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 88,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 400,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $10K $88",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $600",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $400",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $900 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=10&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 250,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 68,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $10K $68",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $800",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $250",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $800 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=10&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 270,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 68,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $10K $68",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $800",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $250",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $800 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=10&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 579,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 229,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "target_pct": 8,
-      "split_pct": 80,
+      "dd_usd": 1000,
       "dll_usd": 500,
-      "source_url": "https://e8markets.com/e8-classic/",
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Classic account selector: $25,000K $229",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Account $10,000 ... One-time refundable fee from €89",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         },
         "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The FTMO Challenge fee is reimbursed with your first Reward.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         },
         "dd_type": {
-          "quote": "Static drawdown: a fixed loss limit based on your initial balance; it never moves.",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The equity of the trading account must never fall below 90% of the initial account balance at any time.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         },
         "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 25K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The Maximum Loss during the FTMO Challenge is set at 10% of the initial balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         },
         "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Max Daily Loss is set as 5% from the initial account balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target ... 10% ... and 5% in Verification.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Rewards ... Up to 90% of your simulated profits.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         }
-      },
-      "notes": "Default selector is 2% daily drawdown."
+      }
     },
     {
-      "row_id": 578,
+      "row_id": 129,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 250,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25,000 ... One-time refundable fee from €250",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "The FTMO Challenge fee is reimbursed with your first Reward.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "The equity of the trading account must never fall below 90% of the initial account balance at any time.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Maximum Loss during the FTMO Challenge is set at 10% of the initial balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss is set as 5% from the initial account balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target ... 10% ... and 5% in Verification.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Rewards ... Up to 90% of your simulated profits.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 130,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 345,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $50,000 ... One-time refundable fee from €345",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "The FTMO Challenge fee is reimbursed with your first Reward.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "The equity of the trading account must never fall below 90% of the initial account balance at any time.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Maximum Loss during the FTMO Challenge is set at 10% of the initial balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss is set as 5% from the initial account balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target ... 10% ... and 5% in Verification.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Rewards ... Up to 90% of your simulated profits.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 131,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 540,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $100,000 ... One-time refundable fee from €540",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "The FTMO Challenge fee is reimbursed with your first Reward.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "The equity of the trading account must never fall below 90% of the initial account balance at any time.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Maximum Loss during the FTMO Challenge is set at 10% of the initial balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss is set as 5% from the initial account balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target ... 10% ... and 5% in Verification.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Rewards ... Up to 90% of your simulated profits.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 132,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 1080,
+      "activation_fee": 0,
+      "dd_type": "Static",
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $200,000 ... One-time refundable fee from €1080",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "The FTMO Challenge fee is reimbursed with your first Reward.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "The equity of the trading account must never fall below 90% of the initial account balance at any time.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Maximum Loss during the FTMO Challenge is set at 10% of the initial balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss is set as 5% from the initial account balance.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target ... 10% ... and 5% in Verification.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Rewards ... Up to 90% of your simulated profits.",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 133,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 79,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 300,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $10,000 ... One-time fee (non-refundable) €79",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "One-time fee (non-refundable)",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "Maximum Loss Limit is a balance-based end-of-day trailing limit.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Max Loss Amount is 10% of initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Reach a 10% profit ... to pass.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "90% of your simulated profits.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 134,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 199,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2500,
+      "dll_usd": 750,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25,000 ... One-time fee (non-refundable) €199",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "One-time fee (non-refundable)",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "Maximum Loss Limit is a balance-based end-of-day trailing limit.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Max Loss Amount is 10% of initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Reach a 10% profit ... to pass.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "90% of your simulated profits.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 135,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
       "entry_price": 319,
       "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/e8-classic/",
+      "dd_type": "EOD",
+      "dd_usd": 5000,
+      "dll_usd": 1500,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Classic account selector: $25,000K $319",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Account $50,000 ... One-time fee (non-refundable) €319",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "One-time fee (non-refundable)",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dd_type": {
-          "quote": "No Daily Limit; only the 5% static drawdown applies.",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Maximum Loss Limit is a balance-based end-of-day trailing limit.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 25K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The Max Loss Amount is 10% of initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Reach a 10% profit ... to pass.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "90% of your simulated profits.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         }
-      },
-      "notes": "Default selector is No Daily Limit; daily-loss field omitted because the page states no daily drawdown."
+      }
     },
     {
-      "row_id": 243,
+      "row_id": 136,
       "category": "forex",
-      "size": 25000,
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 188,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 1000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $25K $188",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $1,500",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $1,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $2,250 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=25&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 263,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 188,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 1000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $25K $188",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $1,500",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $1,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $2,250 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=25&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 251,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 148,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "dll_usd": 625,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $25K $148",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $2,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $625",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $2,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=25&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 271,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 148,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "dll_usd": 625,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $25K $148",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $2,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $625",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $2,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=25&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 589,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 120,
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 499,
       "activation_fee": 0,
       "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "dd_usd": 10000,
+      "dll_usd": 3000,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "discount_pct": 20,
       "evidence": {
         "entry_price": {
-          "quote": "E8 Signature Futures selector: $25K $120",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Account $100,000 ... One-time fee (non-refundable) €499",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "One-time fee (non-refundable)",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dd_type": {
-          "quote": "EOD Dynamic Drawdown",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Maximum Loss Limit is a balance-based end-of-day trailing limit.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dd_usd": {
-          "quote": "EOD Dynamic Drawdown $1,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "The Max Loss Amount is 10% of initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dll_usd": {
-          "quote": "Daily Pause $500",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "target_pct": {
-          "quote": "Profit Target $1,500 (6%)",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Reach a 10% profit ... to pass.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "90% of your simulated profits.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "discount_pct": {
+          "quote": "20% Off Special deal on $100K 1-Step Challenge; card €399 against €499 list price.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         }
-      },
-      "notes": "Daily Pause is a soft loss limit in the Performance stage; 35% best-day rule and five profitable days between payouts are additional official rules."
+      }
     },
     {
-      "row_id": 580,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 228,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero MAX selector: $25K $228",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $1,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
-    },
-    {
-      "row_id": 581,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 128,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter selector: $25K $128",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $1,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
-    },
-    {
-      "row_id": 585,
+      "row_id": 137,
       "category": "forex",
-      "size": 50000,
+      "size": 200000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 449,
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 999,
       "activation_fee": 0,
-      "dd_type": "Static",
+      "dd_type": "EOD",
+      "dd_usd": 20000,
+      "dll_usd": 6000,
+      "target_pct": 10,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $200,000 ... One-time fee (non-refundable) €999",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "activation_fee": {
+          "quote": "One-time fee (non-refundable)",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_type": {
+          "quote": "Maximum Loss Limit is a balance-based end-of-day trailing limit.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "The Max Loss Amount is 10% of initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Reach a 10% profit ... to pass.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "90% of your simulated profits.",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        }
+      }
+    },
+    {
+      "row_id": 591,
+      "category": "forex",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 169,
+      "activation_fee": 0,
+      "dd_type": "Intraday",
+      "dd_usd": 500,
+      "dll_usd": 150,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $5,000 ... One-time fee (non-refundable) €169",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "activation_fee": {
+          "quote": "Pick from $5,000 to $100,000 of simulated capital and pay a one-time fee.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss ... is a balance-based, intraday trailing limit.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "The Maximum Loss ... stays a fixed 10% of your Initial Simulated Capital below your highest balance.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "The rewards on the FTMO Instant Account are set at 90% of the simulated profits.",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "notes": "Consistency: Best Day capped at 30% of total profit; no profit target is shown."
+    },
+    {
+      "row_id": 138,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 339,
+      "activation_fee": 0,
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "dll_usd": 300,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $10,000 ... One-time fee (non-refundable) €339",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "activation_fee": {
+          "quote": "Pick from $5,000 to $100,000 of simulated capital and pay a one-time fee.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss ... is a balance-based, intraday trailing limit.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "The Maximum Loss ... stays a fixed 10% of your Initial Simulated Capital below your highest balance.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "The rewards on the FTMO Instant Account are set at 90% of the simulated profits.",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "notes": "Consistency: Best Day capped at 30% of total profit; no profit target is shown."
+    },
+    {
+      "row_id": 139,
+      "category": "forex",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 749,
+      "activation_fee": 0,
+      "dd_type": "Intraday",
       "dd_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "dll_usd": 1000,
-      "source_url": "https://e8markets.com/e8-classic/",
+      "dll_usd": 750,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/instant-account/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Classic account selector: $50,000K $449",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Account $25,000 ... One-time fee (non-refundable) €749",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Pick from $5,000 to $100,000 of simulated capital and pay a one-time fee.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dd_type": {
-          "quote": "Static drawdown: a fixed loss limit based on your initial balance; it never moves.",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The Maximum Loss ... is a balance-based, intraday trailing limit.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 50K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The Maximum Loss ... stays a fixed 10% of your Initial Simulated Capital below your highest balance.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "The rewards on the FTMO Instant Account are set at 90% of the simulated profits.",
+          "url": "https://ftmo.com/en/instant-account/"
         }
       },
-      "notes": "Default selector is 2% daily drawdown."
+      "notes": "Consistency: Best Day capped at 30% of total profit; no profit target is shown."
     },
     {
-      "row_id": 584,
+      "row_id": 140,
       "category": "forex",
       "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 629,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 1499,
       "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/e8-classic/",
+      "dd_type": "Intraday",
+      "dd_usd": 5000,
+      "dll_usd": 1500,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/instant-account/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Classic account selector: $50,000K $629",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Account $50,000 ... One-time fee (non-refundable) €1499",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "Pick from $5,000 to $100,000 of simulated capital and pay a one-time fee.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dd_type": {
-          "quote": "No Daily Limit; only the 5% static drawdown applies.",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The Maximum Loss ... is a balance-based, intraday trailing limit.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dd_usd": {
-          "quote": "Your loss floor sits 5% below your start; 50K configuration shows the fixed static drawdown.",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The Maximum Loss ... stays a fixed 10% of your Initial Simulated Capital below your highest balance.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
-        "target_pct": {
-          "quote": "Profit Target 8%",
-          "url": "https://e8markets.com/e8-classic/"
+        "dll_usd": {
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/e8-classic/"
+          "quote": "The rewards on the FTMO Instant Account are set at 90% of the simulated profits.",
+          "url": "https://ftmo.com/en/instant-account/"
         }
       },
-      "notes": "Default selector is No Daily Limit; daily-loss field omitted because the page states no daily drawdown."
+      "notes": "Consistency: Best Day capped at 30% of total profit; no profit target is shown."
     },
     {
-      "row_id": 244,
+      "row_id": 141,
       "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 288,
+      "size": 100000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 2999,
       "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 2000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts",
+      "dd_type": "Intraday",
+      "dd_usd": 10000,
+      "dll_usd": 3000,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/instant-account/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 One account selector: $50K $288",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
+          "quote": "Account $100,000 ... One-time fee (non-refundable) €2999",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
+          "quote": "Pick from $5,000 to $100,000 of simulated capital and pay a one-time fee.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
+          "quote": "The Maximum Loss ... is a balance-based, intraday trailing limit.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dd_usd": {
-          "quote": "Dynamic Drawdown $3,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
+          "quote": "The Maximum Loss ... stays a fixed 10% of your Initial Simulated Capital below your highest balance.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "dll_usd": {
-          "quote": "Daily drawdown $2,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,500 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
+          "quote": "Maximum Daily Loss is set as 3% from the initial balance.",
+          "url": "https://ftmo.com/en/instant-account/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=50&dr=6&p=80&view=cards#accounts"
+          "quote": "The rewards on the FTMO Instant Account are set at 90% of the simulated profits.",
+          "url": "https://ftmo.com/en/instant-account/"
         }
       },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
+      "notes": "Consistency: Best Day capped at 30% of total profit; no profit target is shown."
     },
     {
-      "row_id": 264,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 288,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 2000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $50K $288",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $3,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $2,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,500 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=50&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 252,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 228,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 1250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $50K $228",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $4,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $1,250",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=50&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 272,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 228,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 1250,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $50K $228",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $4,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $1,250",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=50&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 590,
+      "row_id": 413,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 170,
-      "activation_fee": 0,
+      "platform": "",
+      "variant_name": "Growth",
+      "monthly_fee": 119,
+      "reset_fee": 109,
       "dd_type": "EOD",
       "dd_usd": 2000,
       "dll_usd": 1000,
       "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature Futures selector: $50K $170",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Account size $50K $119/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $109",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD Dynamic Drawdown",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD Dynamic Drawdown $2,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD) $2,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dll_usd": {
-          "quote": "Daily Pause $1,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 (6%)",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        }
-      },
-      "notes": "Daily Pause is a soft loss limit in the Performance stage; 35% best-day rule and five profitable days between payouts are additional official rules."
-    },
-    {
-      "row_id": 586,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 328,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero MAX selector: $50K $328",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $1,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Daily Loss $1,000 Soft",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
           "quote": "Profit Target $3,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Payout ratio of 90%, news trading and much more",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
+      "notes": "No one-time entry fee exposed publicly; monthly subscription is the confirmed price."
     },
     {
-      "row_id": 277,
+      "row_id": 143,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 218,
-      "activation_fee": 0,
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "monthly_fee": 119,
+      "reset_fee": 109,
       "dd_type": "EOD",
-      "dd_usd": 1500,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
       "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter selector: $50K $218",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Account size $50K $119/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $109",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $1,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD) $2,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $1,000 Soft",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
           "quote": "Profit Target $3,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Payout ratio of 90%, news trading and much more",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
+      "notes": "No one-time entry fee exposed publicly; monthly subscription is the confirmed price."
     },
     {
-      "row_id": 245,
-      "category": "forex",
-      "size": 100000,
+      "row_id": 144,
+      "category": "futures",
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 488,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 4000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "monthly_fee": 139,
+      "reset_fee": 129,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://ftmo.com/en/futures/comparison-table/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $100K $488",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
+        "monthly_fee": {
+          "quote": "Pro account size $50K $139/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $129",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "Dynamic Drawdown $6,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Max Drawdown (EoD) $3,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dll_usd": {
-          "quote": "Daily drawdown $4,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Daily Loss $1,000 Hard",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
-          "quote": "Profit Target $9,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Profit Target $3,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         }
       },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
+      "notes": "The comparison table states 100% withdrawable amount for Pro but also a universal payout ratio 90/10; split_pct omitted due unresolved presentation conflict. No one-time entry fee exposed publicly."
     },
     {
-      "row_id": 265,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 488,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 4000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $100K $488",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $6,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $4,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 253,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 488,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $100K $488",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $8,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $2,500",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $8,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=100&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 273,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 488,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $100K $488",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $8,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $2,500",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $8,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=100&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 587,
+      "row_id": 412,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 280,
-      "activation_fee": 0,
+      "platform": "",
+      "variant_name": "Growth",
+      "monthly_fee": 169,
+      "reset_fee": 159,
       "dd_type": "EOD",
       "dd_usd": 3000,
       "dll_usd": 2000,
       "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature Futures selector: $100K $280",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Account size $100K $169/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $159",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD Dynamic Drawdown",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD Dynamic Drawdown $3,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD) $3,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dll_usd": {
-          "quote": "Daily Pause $2,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Daily Loss $2,000 Soft",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
-          "quote": "Profit Target $6,000 (6%)",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Profit Target $6,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Payout ratio of 90%, news trading and much more",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "notes": "Daily Pause is a soft loss limit in the Performance stage; 35% best-day rule and five profitable days between payouts are additional official rules."
+      "notes": "No one-time entry fee exposed publicly; monthly subscription is the confirmed price."
     },
     {
-      "row_id": 574,
+      "row_id": 145,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 588,
-      "activation_fee": 0,
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "monthly_fee": 169,
+      "reset_fee": 159,
       "dd_type": "EOD",
       "dd_usd": 3000,
-      "target_pct": 6.5,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero MAX selector: $100K $588",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Account size $100K $169/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $159",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $3,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD) $3,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $2,000 Soft",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
-          "quote": "Profit Target $6,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Profit Target $6,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Payout ratio of 90%, news trading and much more",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
+      "notes": "No one-time entry fee exposed publicly; monthly subscription is the confirmed price."
     },
     {
-      "row_id": 278,
+      "row_id": 146,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 338,
-      "activation_fee": 0,
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "monthly_fee": 199,
+      "reset_fee": 189,
       "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6.5,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "dd_usd": 4500,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "source_url": "https://ftmo.com/en/futures/comparison-table/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter selector: $100K $338",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Pro account size $100K $199/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $189",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $3,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD) $4,500",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $1,500 Hard",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
-          "quote": "Profit Target $6,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Profit Target $6,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         }
       },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
+      "notes": "The comparison table states 100% withdrawable amount for Pro but also a universal payout ratio 90/10; split_pct omitted due unresolved presentation conflict. No one-time entry fee exposed publicly."
     },
     {
-      "row_id": 588,
+      "row_id": 411,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 450,
-      "activation_fee": 0,
+      "platform": "",
+      "variant_name": "Growth",
+      "monthly_fee": 229,
+      "reset_fee": 219,
       "dd_type": "EOD",
-      "dd_usd": 4000,
+      "dd_usd": 4500,
       "dll_usd": 3000,
       "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature Futures selector: $150K $450",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Account size $150K $229/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $219",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD Dynamic Drawdown",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD Dynamic Drawdown $4,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD) $4,500",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dll_usd": {
-          "quote": "Daily Pause $3,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 (6%)",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        }
-      },
-      "notes": "Daily Pause is a soft loss limit in the Performance stage; 35% best-day rule and five profitable days between payouts are additional official rules."
-    },
-    {
-      "row_id": 279,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 438,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 3990,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter selector: $150K $438",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $3,990",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Daily Loss $3,000 Soft",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
           "quote": "Profit Target $9,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Payout ratio of 90%, news trading and much more",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
+      "notes": "No one-time entry fee exposed publicly; monthly subscription is the confirmed price."
     },
     {
-      "row_id": 246,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 798,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 8000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $200K $798",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $12,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $8,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $18,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=200&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 266,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 798,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 8000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $200K $798",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $12,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $8,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $18,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=200&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 254,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 998,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 5000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $200K $998",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $16,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $5,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $16,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=200&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 274,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 998,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 5000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $200K $998",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $16,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $5,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $16,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=200&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 577,
+      "row_id": 147,
       "category": "futures",
-      "size": 200000,
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 1088,
-      "activation_fee": 0,
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "monthly_fee": 229,
+      "reset_fee": 219,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "Account size $150K $229/mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $219",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "dd_type": {
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $4,500",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $3,000 Soft",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%, news trading and much more",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "notes": "No one-time entry fee exposed publicly; monthly subscription is the confirmed price."
+    },
+    {
+      "row_id": 148,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "monthly_fee": 269,
+      "reset_fee": 259,
       "dd_type": "EOD",
       "dd_usd": 6000,
-      "target_pct": 6.75,
-      "split_pct": 80,
-      "source_url": "https://e8futures.com/?market=futures#accounts",
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://ftmo.com/en/futures/comparison-table/",
       "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero MAX selector: $200K $1088",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "monthly_fee": {
+          "quote": "Pro account size $150K $269/mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8futures.com/?market=futures#accounts"
+        "reset_fee": {
+          "quote": "Reset Fee $259",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_type": {
-          "quote": "EOD-Dynamic Drawdown — a moving loss limit based on the highest end-of-day balance.",
-          "url": "https://e8futures.com/?market=futures#accounts"
+          "quote": "Max Drawdown (EoD)",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dd_usd": {
-          "quote": "EOD-Dynamic Drawdown $6,000",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $13,500",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8futures.com/?market=futures#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; Zero has an official 100% payout option. No separate 100% row was added because the browser did not expose the alternate price."
-    },
-    {
-      "row_id": 247,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 1598,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 24000,
-      "dll_usd": 16000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $400K $1598",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $24,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
+          "quote": "Max Drawdown (EoD) $6,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "dll_usd": {
-          "quote": "Daily drawdown $16,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
+          "quote": "Daily Loss $2,000 Hard",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         },
         "target_pct": {
-          "quote": "Profit Target $36,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=400&dr=6&p=80&view=cards#accounts"
+          "quote": "Profit Target $9,000",
+          "url": "https://ftmo.com/en/futures/comparison-table/"
         }
       },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 267,
-      "category": "crypto",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 1598,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 24000,
-      "dll_usd": 16000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $400K $1598",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $24,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $16,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $36,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=400&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 255,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 2098,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 32000,
-      "dll_usd": 10000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $400K $2098",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $32,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $10,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $32,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=400&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 275,
-      "category": "crypto",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 2098,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 32000,
-      "dll_usd": 10000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $400K $2098",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $32,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $10,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $32,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=400&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 248,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 1998,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 30000,
-      "dll_usd": 20000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $500K $1998",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $30,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $20,000",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $45,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=forex&b=500&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 268,
-      "category": "crypto",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 1998,
-      "activation_fee": 0,
-      "dd_type": "Dynamic",
-      "dd_usd": 30000,
-      "dll_usd": 20000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One account selector: $500K $1998",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Dynamic Drawdown 6% Max",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Dynamic Drawdown $30,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $20,000",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $45,000 (9%)",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1S&market=perpetual&b=500&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Default payout selector is 80%; the page also exposes an Increase Payout control, but the alternate payout price was not successfully exposed in the browser run."
-    },
-    {
-      "row_id": 256,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 2598,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 40000,
-      "dll_usd": 12500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $500K $2598",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $40,000",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $12,500",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $40,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=forex&b=500&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
-    },
-    {
-      "row_id": 276,
-      "category": "crypto",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 2598,
-      "activation_fee": 0,
-      "dd_type": "Static",
-      "dd_usd": 40000,
-      "dll_usd": 12500,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro account selector: $500K $2598",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "activation_fee": {
-          "quote": "Activation fee No Activation Fee",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_type": {
-          "quote": "Static drawdown 8% Max; calculated from the initial balance and never trails.",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "dd_usd": {
-          "quote": "Static Drawdown $40,000",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "dll_usd": {
-          "quote": "Daily drawdown $12,500",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $40,000 (8%)",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        },
-        "split_pct": {
-          "quote": "Payout 80%",
-          "url": "https://e8markets.com/?a=1V&market=perpetual&b=500&dr=8&p=80&view=cards#accounts"
-        }
-      },
-      "notes": "Canonical configuration uses 8% static drawdown and 80% payout; the page exposes payout/drawdown selectors."
+      "notes": "The comparison table states 100% withdrawable amount for Pro but also a universal payout ratio 90/10; split_pct omitted due unresolved presentation conflict. No one-time entry fee exposed publicly."
     }
   ]
 }
