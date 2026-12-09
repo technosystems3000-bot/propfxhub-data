@@ -1,865 +1,2764 @@
 {
   "role": "searcher",
-  "run_id": "20261209T143856-alpha-futures",
-  "finished_at": "2026-12-09T15:03:48.145Z",
+  "run_id": "20261209T153905-apex-trader-funding",
+  "finished_at": "2026-12-09T16:07:53.136Z",
   "status": "partial",
-  "notes": "Official Cloud Chrome/Browser Use test call succeeded on alpha-futures.com. Official homepage checkout and the public backend catalog endpoint were audited, plus the Alpha Daily OPS 002 page and official homepage FAQ/resources. Known programs: 19; programs written: 20 including newly discovered OPS 002 Alpha Daily; verified entry_price: 20. Catalog: Zero 25K/50K/100K; Standard 50K/100K/150K; Advanced 50K/100K/150K; Direct Qualified 25K/50K/100K/150K; Alpha Daily 50K. Evaluation prices are monthly until pass; Direct and Alpha Daily are one-time. Standard/Zero activation and reset fees are taken from the exact challenge records; Advanced and Direct publish no activation fee in the inspected catalog, so activation_fee omitted. Standard no-consistency and Zero no-DLL variants use exact final-price API totals with their add-on selected. All plans use EOD trailing MLL, stopping at starting balance. USD dd_usd/dll_usd omitted where only percentage fields were published; Alpha Daily explicitly publishes $1,750 max loss. target_pct is exact arithmetic from official profit_target_1 and starting_balance fields. Active code-based offers ALPHA40 (Zero) and ALPHA50 (Standard, Direct, Advanced) are not written to discount_pct; OPS 002 Alpha Daily currently shows $230.30 against Normally $329, with no percentage shown, so entry_price remains $329 and the discount is described here. Alpha Daily is currently available; OPS 001 is explicitly sold out and not listed. Tools: Cloud Chrome/Browser Use for rendered official pages and checkout; curl only to read the official checkout JavaScript and public backend API after rendered checkout remained Loading plans; GitHub connector for tasks, README and delivery. No verifier.json read. Limitations: platform-specific price differences were not exposed in the public catalog; exact platform selector names are summarized using the task's official platform label. Method recovery completed via homepage checkout, checkout JavaScript/API, Alpha Daily page, and official FAQ/resources.",
+  "notes": "Started and finished UTC 2026-12-09T16:07:53.136Z. Known programs: 69; programs written: 69; programs with verified entry_price: 42. Cloud browser test succeeded but Apex official homepage returned Cloudflare “Just a moment / Performing security verification”; no bypass attempted. Official web-page opening/search fallback used after browser block; official Apex pricing selectors for EOD and Intraday, Standard and No Activation Fee, sizes 25K/50K/100K/150K were attempted. Legacy product tabs/pages covered Tradovate, Rithmic and WealthCharts, sizes 25K/50K/100K/150K/250K/300K. New Standard prices and activation fees were verified from exact official picker pages. No Activation Fee pricing for sizes other than 25K EOD was not exposed in the readable official fallback output, so entry_price is omitted for those rows. Instant 50K Sim Funding rows were visible in the official catalog/status material, but exact public list price and rules were not exposed in the readable fallback output, so fields are omitted. Coupon prices shown on official pages are coupon-dependent and were not entered as discount_pct. Source conflict recorded: homepage says legacy accounts are no longer available for new purchases while the same current homepage and legacy-products page advertise them as back for a limited time; current promotional product page treated as the current catalog. Instant Funding task type was mapped to allowed type Direct because tasks.json uses type 'Instant Funding' but allowed.type only includes Evaluation/Direct. No Firecrawl used because official web opening/search fallback exposed enough confirmed values and Firecrawl was not needed. No TinyFish or automation-management tools used.",
   "discontinued": [],
-  "site_url": "https://alpha-futures.com/",
+  "site_url": "https://apextraderfunding.com/",
   "programs": [
     {
-      "row_id": 91,
-      "category": "futures",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "dd_type": "EOD",
-      "entry_price": 349,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Plan challenge 25K Qualified: price $349.00; max_loss 4%; max_daily_loss 2%",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $1,500 on starting_balance $25,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 92,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "dd_type": "EOD",
-      "entry_price": 519,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Plan challenge 50K Qualified: price $519.00; max_loss 4%; max_daily_loss 2%",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $3,000 on starting_balance $50,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 93,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "dd_type": "EOD",
-      "entry_price": 689,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Plan challenge 100K Qualified: price $689.00; max_loss 3%; max_daily_loss 2%",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $6,000 on starting_balance $100,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 94,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "dd_type": "EOD",
-      "entry_price": 859,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Plan challenge 150K Qualified: price $859.00; max_loss 3%; max_daily_loss 2%",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $9,000 on starting_balance $150,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 82,
-      "category": "futures",
+      "row_id": 419,
+      "category": "Futures Prop",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 25K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod",
       "dd_type": "EOD",
-      "entry_price": 89,
-      "activation_fee": 399,
-      "reset_fee": 79,
-      "monthly_fee": 89,
+      "dd_usd": 1000,
       "target_pct": 6,
-      "split_pct": 90,
+      "split_pct": 100,
+      "dll_usd": 500,
+      "activation_fee": 0,
       "evidence": {
-        "entry_price": {
-          "quote": "Zero Plan 25K Evaluation: price $89.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Zero Plan 25K Evaluation: price $89.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $399.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $79.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
         "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $1,500 on starting_balance $25,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 83,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 169,
-      "activation_fee": 499,
-      "reset_fee": 149,
-      "monthly_fee": 169,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Zero Plan 50K Evaluation: price $169.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Zero Plan 50K Evaluation: price $169.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $499.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $149.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $3,000 on starting_balance $50,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 84,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 279,
-      "activation_fee": 799,
-      "reset_fee": 249,
-      "monthly_fee": 279,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Zero Plan 100K Evaluation: price $279.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Zero Plan 100K Evaluation: price $279.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $799.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $249.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $6,000 on starting_balance $100,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 85,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 129,
-      "activation_fee": 599,
-      "reset_fee": 109,
-      "monthly_fee": 129,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Plan 50K Evaluation: price $129.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Standard Plan 50K Evaluation: price $129.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $599.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $109.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $3,000 on starting_balance $50,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 86,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 239,
-      "activation_fee": 799,
-      "reset_fee": 199,
-      "monthly_fee": 239,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Plan 100K Evaluation: price $239.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Standard Plan 100K Evaluation: price $239.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $799.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $199.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $6,000 on starting_balance $100,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 87,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 349,
-      "activation_fee": 999,
-      "reset_fee": 289,
-      "monthly_fee": 349,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard Plan 150K Evaluation: price $349.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Standard Plan 150K Evaluation: price $349.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $999.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $289.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $9,000 on starting_balance $150,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 88,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Advanced Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 209,
-      "reset_fee": 189,
-      "monthly_fee": 209,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Advanced Plan 50K Evaluation: price $209.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Advanced Plan 50K Evaluation: price $209.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $189.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3.5% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $4,000 on starting_balance $50,000 (exact ratio 8%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 89,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Advanced Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 349,
-      "reset_fee": 319,
-      "monthly_fee": 349,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Advanced Plan 100K Evaluation: price $349.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Advanced Plan 100K Evaluation: price $349.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $319.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3.5% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $8,000 on starting_balance $100,000 (exact ratio 8%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 90,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Advanced Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 489,
-      "reset_fee": 449,
-      "monthly_fee": 489,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Advanced Plan 150K Evaluation: price $489.00; price is monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "Advanced Plan 150K Evaluation: price $489.00; evaluations bill monthly until pass",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $449.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3.5% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $12,000 on starting_balance $150,000 (exact ratio 8%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 699,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
-      "dd_type": "EOD",
-      "entry_price": 109,
-      "activation_fee": 399,
-      "reset_fee": 79,
-      "monthly_fee": 109,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "final-price API for 89.00 base plus add-on \"No DLL\" $20.00: final_price $109.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "No DLL add-on is included in the monthly evaluation total: final_price $109.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $399.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $79.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance; add-on \"No DLL\" removes the daily loss limit",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $1,500 on starting_balance $25,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 701,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
-      "dd_type": "EOD",
-      "entry_price": 209,
-      "activation_fee": 499,
-      "reset_fee": 149,
-      "monthly_fee": 209,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "final-price API for 169.00 base plus add-on \"No DLL\" $40.00: final_price $209.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "No DLL add-on is included in the monthly evaluation total: final_price $209.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $499.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $149.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance; add-on \"No DLL\" removes the daily loss limit",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $3,000 on starting_balance $50,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 697,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
-      "dd_type": "EOD",
-      "entry_price": 339,
-      "activation_fee": 799,
-      "reset_fee": 249,
-      "monthly_fee": 339,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "final-price API for 279.00 base plus add-on \"No DLL\" $60.00: final_price $339.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "No DLL add-on is included in the monthly evaluation total: final_price $339.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $799.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $249.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance; add-on \"No DLL\" removes the daily loss limit",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $6,000 on starting_balance $100,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 700,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation (No Consistency Rule)",
-      "dd_type": "EOD",
-      "entry_price": 199,
-      "activation_fee": 599,
-      "reset_fee": 109,
-      "monthly_fee": 199,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "final-price API for 129.00 base plus add-on \"No Consistency in Qualified\" $70.00: final_price $199.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "No Consistency in Qualified add-on is included in the monthly evaluation total: final_price $199.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $599.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $109.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 4% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $3,000 on starting_balance $50,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 696,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation (No Consistency Rule)",
-      "dd_type": "EOD",
-      "entry_price": 329,
-      "activation_fee": 799,
-      "reset_fee": 199,
-      "monthly_fee": 329,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "final-price API for 239.00 base plus add-on \"No Consistency in Qualified\" $90.00: final_price $329.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "No Consistency in Qualified add-on is included in the monthly evaluation total: final_price $329.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $799.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $199.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $6,000 on starting_balance $100,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "row_id": 698,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation (No Consistency Rule)",
-      "dd_type": "EOD",
-      "entry_price": 459,
-      "activation_fee": 999,
-      "reset_fee": 289,
-      "monthly_fee": 459,
-      "target_pct": 6,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "final-price API for 349.00 base plus add-on \"No Consistency in Qualified\" $110.00: final_price $459.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "monthly_fee": {
-          "quote": "No Consistency in Qualified add-on is included in the monthly evaluation total: final_price $459.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "activation_fee": {
-          "quote": "qa_reset_price $999.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "reset_fee": {
-          "quote": "reset_price $289.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "max_loss 3% with the plan's end-of-day trailing Maximum Loss Limit; it stops trailing at the starting balance",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "profit_target_1 $9,000 on starting_balance $150,000 (exact ratio 6%)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "profit_share 90.00",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        }
-      },
-      "source_url": "https://alpha-futures.com/"
-    },
-    {
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Alpha Daily",
-      "dd_type": "EOD",
-      "entry_price": 329,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "OPS 002: $230.30, Normally $329, one-time fee; a 50K evaluation",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "dd_type": {
-          "quote": "Max loss 3.5% end of day ($1,750); Daily Loss Guard None",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "target_pct": {
-          "quote": "Profit target 8% ($4,000)",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
-        },
-        "split_pct": {
-          "quote": "90% split",
-          "url": "https://backend.alpha-futures.com/v2/accounts/plans/"
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
         },
         "dd_usd": {
-          "quote": "Max loss 3.5% end of day ($1,750)",
-          "url": "https://alpha-futures.com/ops-002"
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
         }
-      },
-      "dd_usd": 1750,
-      "source_url": "https://alpha-futures.com/ops-002"
+      }
+    },
+    {
+      "row_id": 42,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 25K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 500,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 420,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 25K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 500,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 414,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 25K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 500,
+      "entry_price": 490,
+      "activation_fee": 109,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$490.00",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $109",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 38,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 25K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 500,
+      "entry_price": 490,
+      "activation_fee": 109,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$490.00",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $109",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 415,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 25K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 500,
+      "entry_price": 490,
+      "activation_fee": 109,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$490.00",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $109",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 459,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 25K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 34,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 25K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 460,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 25K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 454,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 25K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 167,
+      "activation_fee": 89,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$167.00",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $89",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 30,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 25K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 167,
+      "activation_fee": 89,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$167.00",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $89",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 455,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 25K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 167,
+      "activation_fee": 89,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $1,000",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$167.00",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $89",
+          "url": "https://apextraderfunding.com/?picker_balance=25k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 58,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 25K",
+      "dd_type": "Dynamic",
+      "dd_usd": 1500,
+      "entry_price": 177,
+      "monthly_fee": 177,
+      "activation_fee": 99,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$177/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$177/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $99",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 46,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 25K",
+      "dd_type": "Dynamic",
+      "dd_usd": 1500,
+      "entry_price": 227,
+      "monthly_fee": 227,
+      "activation_fee": 99,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$227/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$227/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $99",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 52,
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 25K",
+      "dd_type": "Dynamic",
+      "dd_usd": 1500,
+      "entry_price": 177,
+      "monthly_fee": 177,
+      "activation_fee": 99,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$177/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$177/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $99",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 429,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 50K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1000,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 43,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 50K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1000,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 430,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 50K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1000,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 424,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 50K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1000,
+      "entry_price": 590,
+      "activation_fee": 129,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$590.00",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $129",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 39,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 50K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1000,
+      "entry_price": 590,
+      "activation_fee": 129,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$590.00",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $129",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 425,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 50K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1000,
+      "entry_price": 590,
+      "activation_fee": 129,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$590.00",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $129",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 469,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 50K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 35,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 50K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 470,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 50K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 464,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 50K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 249,
+      "activation_fee": 99,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$249.00",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $99",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 31,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 50K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 249,
+      "activation_fee": 99,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$249.00",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $99",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 465,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 50K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 249,
+      "activation_fee": 99,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $2,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$249.00",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $99",
+          "url": "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 59,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 50K",
+      "dd_type": "Dynamic",
+      "dd_usd": 2500,
+      "entry_price": 197,
+      "monthly_fee": 197,
+      "activation_fee": 125,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$197/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$197/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $125",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $2,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $2,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 47,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 50K",
+      "dd_type": "Dynamic",
+      "dd_usd": 2500,
+      "entry_price": 247,
+      "monthly_fee": 247,
+      "activation_fee": 130,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$247/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$247/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $130",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $2,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $2,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 53,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 50K",
+      "dd_type": "Dynamic",
+      "dd_usd": 2500,
+      "entry_price": 197,
+      "monthly_fee": 197,
+      "activation_fee": 125,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$197/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$197/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $125",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $2,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $2,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 513,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Rithmic",
+      "variant_name": "Instant Rithmic 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "evidence": {}
+    },
+    {
+      "row_id": 512,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Tradovate",
+      "variant_name": "Instant Tradovate 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "evidence": {}
+    },
+    {
+      "row_id": 514,
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "WealthCharts",
+      "variant_name": "Instant WealthCharts 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "evidence": {}
+    },
+    {
+      "row_id": 439,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 100K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1500,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 44,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 100K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1500,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 440,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 100K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1500,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 434,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 100K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1500,
+      "entry_price": 1190,
+      "activation_fee": 139,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$1190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $139",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 40,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 100K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1500,
+      "entry_price": 1190,
+      "activation_fee": 139,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$1190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $139",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 435,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 100K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 1500,
+      "entry_price": 1190,
+      "activation_fee": 139,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$1190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $139",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 479,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 100K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 36,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 100K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 480,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 100K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 474,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 100K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 790,
+      "activation_fee": 129,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$790.00",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $129",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 32,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 100K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 790,
+      "activation_fee": 129,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$790.00",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $129",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 475,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 100K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 790,
+      "activation_fee": 129,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $3,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$790.00",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $129",
+          "url": "https://apextraderfunding.com/?picker_balance=100k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 60,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 100K",
+      "dd_type": "Dynamic",
+      "dd_usd": 3000,
+      "entry_price": 397,
+      "monthly_fee": 397,
+      "activation_fee": 150,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$397/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$397/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $150",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 48,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 100K",
+      "dd_type": "Dynamic",
+      "dd_usd": 3000,
+      "entry_price": 447,
+      "monthly_fee": 447,
+      "activation_fee": 149,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$447/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$447/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $149",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 54,
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 100K",
+      "dd_type": "Dynamic",
+      "dd_usd": 3000,
+      "entry_price": 397,
+      "monthly_fee": 397,
+      "activation_fee": 150,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$397/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$397/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $150",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $3,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 449,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 150K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 2000,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 45,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 150K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 2000,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 450,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 150K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 2000,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 444,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 150K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 2000,
+      "entry_price": 2190,
+      "activation_fee": 159,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$2190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $159",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 41,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 150K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 2000,
+      "entry_price": 2190,
+      "activation_fee": 159,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$2190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $159",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 445,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 150K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod",
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "dll_usd": 2000,
+      "entry_price": 2190,
+      "activation_fee": 159,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type End Of Day",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+        },
+        "entry_price": {
+          "quote": "$2190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $159",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=trail-eod"
+        }
+      }
+    },
+    {
+      "row_id": 489,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 150K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 37,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 150K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 490,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 150K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "activation_fee": 0,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee FREE",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=nofee&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 484,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 150K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 1190,
+      "activation_fee": 149,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$1190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $149",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 33,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 150K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 1190,
+      "activation_fee": 149,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$1190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $149",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 485,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 150K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail",
+      "dd_type": "Intraday",
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "split_pct": 100,
+      "entry_price": 1190,
+      "activation_fee": 149,
+      "evidence": {
+        "dd_type": {
+          "quote": "Drawdown Type Intraday Trail",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown $4,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "split_pct": {
+          "quote": "Payout Split None - 100%",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "entry_price": {
+          "quote": "$1190.00",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        },
+        "activation_fee": {
+          "quote": "One-Time Activation Fee $149",
+          "url": "https://apextraderfunding.com/?picker_balance=150k&picker_fee=standard&picker_type=intraday-trail"
+        }
+      }
+    },
+    {
+      "row_id": 61,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 150K",
+      "dd_type": "Dynamic",
+      "dd_usd": 5000,
+      "entry_price": 597,
+      "monthly_fee": 597,
+      "activation_fee": 179,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$597/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$597/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $179",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $5,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $5,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 49,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 150K",
+      "dd_type": "Dynamic",
+      "dd_usd": 5000,
+      "entry_price": 647,
+      "monthly_fee": 647,
+      "activation_fee": 179,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$647/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$647/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $179",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $5,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $5,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 55,
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 150K",
+      "dd_type": "Dynamic",
+      "dd_usd": 5000,
+      "entry_price": 597,
+      "monthly_fee": 597,
+      "activation_fee": 179,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$597/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$597/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $179",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $5,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $5,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 62,
+      "category": "Futures Prop",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 250K",
+      "dd_type": "Dynamic",
+      "dd_usd": 6500,
+      "entry_price": 697,
+      "monthly_fee": 697,
+      "activation_fee": 189,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$697/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$697/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $189",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $6,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $6,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $15,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 50,
+      "category": "Futures Prop",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 250K",
+      "dd_type": "Dynamic",
+      "dd_usd": 6500,
+      "entry_price": 747,
+      "monthly_fee": 747,
+      "activation_fee": 189,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$747/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$747/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $189",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $6,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $6,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $15,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 56,
+      "category": "Futures Prop",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 250K",
+      "dd_type": "Dynamic",
+      "dd_usd": 6500,
+      "entry_price": 697,
+      "monthly_fee": 697,
+      "activation_fee": 189,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "$697/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$697/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $189",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $6,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $6,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $15,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 63,
+      "category": "Futures Prop",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 300K",
+      "dd_type": "Dynamic",
+      "dd_usd": 7500,
+      "entry_price": 797,
+      "monthly_fee": 797,
+      "activation_fee": 199,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$797/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$797/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $199",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $7,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $7,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $20,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 51,
+      "category": "Futures Prop",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 300K",
+      "dd_type": "Dynamic",
+      "dd_usd": 7500,
+      "entry_price": 847,
+      "monthly_fee": 847,
+      "activation_fee": 199,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$847/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$847/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $199",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $7,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $7,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $20,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
+    },
+    {
+      "row_id": 57,
+      "category": "Futures Prop",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 300K",
+      "dd_type": "Dynamic",
+      "dd_usd": 7500,
+      "entry_price": 797,
+      "monthly_fee": 797,
+      "activation_fee": 199,
+      "source_url": "https://apextraderfunding.com/legacy-products/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$797/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "monthly_fee": {
+          "quote": "$797/Month",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "activation_fee": {
+          "quote": "PA Fee $199",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_type": {
+          "quote": "Trailing Threshold $7,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "dd_usd": {
+          "quote": "Trailing Threshold $7,500",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $20,000",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      }
     }
   ],
   "news": [
     {
       "category": "prop_trading",
-      "title": "OPS 002 Alpha Daily is open",
-      "body": "Alpha Futures has opened OPS 002 Alpha Daily, a limited 50K one-step evaluation with a one-time fee, end-of-day drawdown and daily performance-fee requests once Qualified.",
-      "source_url": "https://alpha-futures.com/ops-002"
+      "title": "Legacy Accounts Are Back For a Limited Time",
+      "body": "Apex Trader Funding’s current Legacy Products page advertises legacy evaluation accounts across six balance tiers and three platforms for a limited time.",
+      "source_url": "https://apextraderfunding.com/legacy-products/"
     },
     {
       "category": "prop_trading",
-      "title": "Alpha Futures and Tradecopia: Trade With Alpha, Copy Beyond Alpha",
-      "body": "Alpha Futures announced an integration with Tradecopia, a separate trade-copying product. The announcement says Alpha Futures accounts can act as lead accounts for copying to other eligible prop firm accounts.",
-      "source_url": "https://alpha-futures.com/posts/alpha-futures-tradecopia-integration-2026"
+      "title": "New EOD and Intraday Evaluation Products",
+      "body": "Apex’s current product selector offers EOD Trail and Intraday Trail evaluations in 25K, 50K, 100K and 150K sizes, with Standard and No Activation Fee variants.",
+      "source_url": "https://apextraderfunding.com/"
     },
     {
       "category": "prop_trading",
-      "title": "Alpha Futures payout update: five business days or less",
-      "body": "Alpha Futures states that approved Standard payouts are currently paid within five business days or less.",
-      "source_url": "https://alpha-futures.com/posts/alpha-futures-payout-update-five-business-days-or-less"
+      "title": "$50K Instant Sim Funding Offer",
+      "body": "Apex’s current homepage promotes a limited-time $50K Instant Sim Funding offer that skips the evaluation step.",
+      "source_url": "https://apextraderfunding.com/"
     }
   ]
 }
