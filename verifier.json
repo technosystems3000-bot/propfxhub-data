@@ -1,825 +1,1694 @@
 {
   "role": "verifier",
-  "run_id": "20261209T163914-bitfunded",
-  "finished_at": "2026-12-09T17:27:33.658Z",
-  "status": "partial",
-  "notes": "started_at: 2026-12-09T16:39:14Z; finished_at: 2026-12-09T17:27:33.658Z. Known programs: 24; programs written: 24; programs with verified entry_price: 24. Browser test succeeded: Chrome opened the official BitFunded homepage and rendered the public catalog shell; the public challenge link redirected to the official trader.bitfunded.com sign-in page, so no login was used. Official-domain web search was then used for recovery and returned the company's own homepage, terms, FAQ, comparison article, and official GitBook guide with current prices/rules. Catalog verified: 2-Step, 1-Step, 1-Step Express across 5K/10K/15K/25K/50K/100K/150K; Instant Funding across 2.5K/5K/10K. Current official homepage/guide prices: 1-Step $99/$149/$199/$299/$499/$999/$1,399; Express $39/$49/$74/$124/$249/$499/$649; 2-Step $79/$99/$149/$249/$399/$799/$1,099; Instant $129/$249/$449. Static drawdown was reported where the official comparison article explicitly describes starting-balance calculation. Unresolved/omitted fields: 2-Step target and loss fields are stage-specific (8% then 5%; 10% then 8%) and cannot fit one scalar row without inventing a choice; Express target conflicts across official pages (3% in the current comparison article versus 9% in the FAQ), so target_pct is omitted; Instant daily-loss percentage conflicts across official homepage/FAQ/comparison sources (5%, 4%, and 3%), so dll_usd is omitted. Official FAQ also states 5 minimum trading days while the current homepage catalog shows 0; this conflict is noted and no minimum-days field exists in schema. Coupon/discount: no automatic discount was confirmed; no discount_pct written. Tools: GitHub connector for fresh tasks.json, README.md, existing verifier SHA, delivery and read-back; ChatGPT cloud Chrome/Browser Use for official homepage and official portal; official-domain web search for recovery; no Firecrawl because Browser Use succeeded; no searcher.json opened; no automation/scheduling tools called. Remaining limitation: public price/rule pages are partly rendered by the official site and the portal requires sign-in; all written values are from public official pages/search-indexed official content with exact official URLs.",
+  "run_id": "20261209T173422-breakout",
+  "finished_at": "2026-12-09T18:27:47.156Z",
+  "status": "ok",
+  "notes": "started_at: 2026-12-09T17:34:22Z; finished_at: 2026-12-09T18:27:47.156Z. Known programs: 33; programs written: 33; programs with verified entry_price: 33. Browser test succeeded: Chrome opened and rendered Breakout's official homepage and pricing page. Browser Use read the homepage pricing selectors ($5K, $10K, $25K, $50K, $100K, $200K) and every visible plan card; the separate /pricing/ page was also read with all six size tabs. Official-domain web search was used for the current official Program Rules page and official terms/agreement references; no Firecrawl because the cloud browser succeeded. Current catalog: 1-Step Classic ($5K-$100K only), 1-Step Pro ($5K-$200K), and 1-Step Turbo ($5K-$200K), each with standard 80/20 and a 90/10 checkout upgrade where offered. The current pricing page states one-time USD fees, no subscriptions/recurring charges, no resets, and no activation charge after passing. Rules page explicitly publishes static max drawdown amounts and 3% maximum daily loss for 1-Step accounts; dll_usd is exact arithmetic from the published 3% and account size. No automatic discount was shown; 90/10 is an upgrade price, not discount_pct. No discontinued known rows. Recovery: every known row was matched to the current pricing matrix; 200K Classic was displayed as not available and has no known row. A legacy/older official checkout/rules surface exposes 2-Step products, but the current live pricing page lists only the three 1-Step families, so 2-Step was not added as a currently sold product. Pages/surfaces reviewed: homepage, /pricing/, /how-it-works/ search result, official /program-rules/, official FAQ link visible in the site, terms/agreement links visible in the footer; no purchase was completed and no login used. Restrictions noted on official pages: no consistency rule, no minimum trading days, no time limit, news and overnight/weekend trading allowed, on-demand payouts with $50 minimum after split. Tools used by family: Browser Use for all three 1-Step families and all selectors; official-domain search for rules and current catalog cross-check. No searcher.json opened; no automation/scheduling tools called.",
   "discontinued": [],
-  "site_url": "https://www.bitfunded.com/",
+  "site_url": "https://www.breakoutprop.com/",
   "programs": [
     {
-      "row_id": 529,
+      "row_id": 306,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "One Step Evaluation 5,000 USDT Price $99",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "1-Step Classic $45",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$5,000 | $500 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$5,000 | $500 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 99,
+      "entry_price": 45,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 300,
-      "dll_usd": 200,
+      "dll_usd": 150,
       "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 528,
+      "row_id": 306,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "1-Step Express 5,000 USDT price $39",
-          "url": "https://www.bitfunded.com/"
+          "quote": "Upgrade to 90/10 split: $45",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$5,000 | $500 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$5,000 | $500 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 39,
+      "entry_price": 45,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "target_pct": 10,
+      "split_pct": 90
+    },
+    {
+      "row_id": 311,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Pro $33",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$5,000 | $600 | $250 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$5,000 | $600 | $250 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 33,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 317,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Turbo $20",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$5,000 | $450 | $150 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$5,000 | $450 | $150 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 20,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 150,
       "dll_usd": 150,
+      "target_pct": 9,
       "split_pct": 80
     },
     {
-      "row_id": 404,
+      "row_id": 317,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge (8%/5% targets, USDT-denominated)",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Steps Evaluation 5,000 USDT Price $79",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "Upgrade to 90/10 split: $20",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$5,000 | $450 | $150 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$5,000 | $450 | $150 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 79,
-      "split_pct": 80
+      "entry_price": 20,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 150,
+      "dll_usd": 150,
+      "target_pct": 9,
+      "split_pct": 90
     },
     {
-      "row_id": 517,
+      "row_id": 307,
       "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "One Step Evaluation 10,000 USDT Price $149",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "1-Step Classic $85",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$10,000 | $1,000 | $600 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$10,000 | $1,000 | $600 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 149,
+      "entry_price": 85,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 600,
-      "dll_usd": 400,
+      "dll_usd": 300,
       "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 516,
+      "row_id": 307,
       "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "1-Step Express 10,000 USDT price $49",
-          "url": "https://www.bitfunded.com/"
+          "quote": "Upgrade to 90/10 split: $85",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$10,000 | $1,000 | $600 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$10,000 | $1,000 | $600 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 49,
+      "entry_price": 85,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 10,
+      "split_pct": 90
+    },
+    {
+      "row_id": 312,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Pro $65",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$10,000 | $1,200 | $500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$10,000 | $1,200 | $500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 65,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 312,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Upgrade to 90/10 split: $65",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$10,000 | $1,200 | $500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$10,000 | $1,200 | $500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 65,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "target_pct": 12,
+      "split_pct": 90
+    },
+    {
+      "row_id": 318,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Turbo $40",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$10,000 | $900 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$10,000 | $900 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 40,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 300,
       "dll_usd": 300,
+      "target_pct": 9,
       "split_pct": 80
     },
     {
-      "row_id": 405,
+      "row_id": 318,
       "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Steps Evaluation 10,000 USDT Price $99",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "Upgrade to 90/10 split: $40",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        }
-      },
-      "entry_price": 99,
-      "split_pct": 80
-    },
-    {
-      "row_id": 521,
-      "category": "crypto",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "One Step Evaluation 15,000 USDT Price $199",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
-        },
-        "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$10,000 | $900 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$10,000 | $900 | $300 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 199,
-      "dd_usd": 900,
-      "dll_usd": 600,
-      "target_pct": 10,
-      "split_pct": 80
+      "entry_price": 40,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 300,
+      "dll_usd": 300,
+      "target_pct": 9,
+      "split_pct": 90
     },
     {
-      "row_id": 520,
-      "category": "crypto",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "1-Step Express 15,000 USDT price $74",
-          "url": "https://www.bitfunded.com/"
-        },
-        "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        }
-      },
-      "entry_price": 74,
-      "dd_usd": 450,
-      "dll_usd": 450,
-      "split_pct": 80
-    },
-    {
-      "row_id": 406,
-      "category": "crypto",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Steps Evaluation 15,000 USDT Price $149",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
-        },
-        "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        }
-      },
-      "entry_price": 149,
-      "split_pct": 80
-    },
-    {
-      "row_id": 526,
+      "row_id": 308,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "One Step Evaluation 25,000 USDT Price $299",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "1-Step Classic $215",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$25,000 | $2,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$25,000 | $2,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 299,
+      "entry_price": 215,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 1500,
-      "dll_usd": 1000,
+      "dll_usd": 750,
       "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 525,
+      "row_id": 308,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "1-Step Express 25,000 USDT price $124",
-          "url": "https://www.bitfunded.com/"
+          "quote": "Upgrade to 90/10 split: $215",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$25,000 | $2,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$25,000 | $2,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 124,
+      "entry_price": 215,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 1500,
+      "dll_usd": 750,
+      "target_pct": 10,
+      "split_pct": 90
+    },
+    {
+      "row_id": 313,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Pro $150",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$25,000 | $3,000 | $1,250 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$25,000 | $3,000 | $1,250 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 150,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 313,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Upgrade to 90/10 split: $150",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$25,000 | $3,000 | $1,250 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$25,000 | $3,000 | $1,250 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 150,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "target_pct": 12,
+      "split_pct": 90
+    },
+    {
+      "row_id": 319,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Turbo $95",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$25,000 | $2,250 | $750 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$25,000 | $2,250 | $750 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 95,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 750,
       "dll_usd": 750,
+      "target_pct": 9,
       "split_pct": 80
     },
     {
-      "row_id": 407,
+      "row_id": 319,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Steps Evaluation 25,000 USDT Price $249",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "Upgrade to 90/10 split: $95",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$25,000 | $2,250 | $750 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$25,000 | $2,250 | $750 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 249,
-      "split_pct": 80
+      "entry_price": 95,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 750,
+      "dll_usd": 750,
+      "target_pct": 9,
+      "split_pct": 90
     },
     {
-      "row_id": 531,
+      "row_id": 309,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "One Step Evaluation 50,000 USDT Price $499",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "1-Step Classic $400",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$50,000 | $5,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$50,000 | $5,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 499,
+      "entry_price": 400,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 3000,
-      "dll_usd": 2000,
+      "dll_usd": 1500,
       "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 530,
+      "row_id": 309,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "1-Step Express 50,000 USDT price $249",
-          "url": "https://www.bitfunded.com/"
+          "quote": "Upgrade to 90/10 split: $400",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$50,000 | $5,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$50,000 | $5,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 249,
+      "entry_price": 400,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 10,
+      "split_pct": 90
+    },
+    {
+      "row_id": 314,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Pro $280",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$50,000 | $6,000 | $2,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$50,000 | $6,000 | $2,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 280,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 314,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Upgrade to 90/10 split: $280",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$50,000 | $6,000 | $2,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$50,000 | $6,000 | $2,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 280,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "target_pct": 12,
+      "split_pct": 90
+    },
+    {
+      "row_id": 320,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Turbo $180",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$50,000 | $4,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$50,000 | $4,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 180,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 1500,
       "dll_usd": 1500,
+      "target_pct": 9,
       "split_pct": 80
     },
     {
-      "row_id": 408,
+      "row_id": 320,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Steps Evaluation 50,000 USDT Price $399",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "Upgrade to 90/10 split: $180",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$50,000 | $4,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$50,000 | $4,500 | $1,500 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 399,
-      "split_pct": 80
+      "entry_price": 180,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 1500,
+      "dll_usd": 1500,
+      "target_pct": 9,
+      "split_pct": 90
     },
     {
-      "row_id": 519,
+      "row_id": 310,
       "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "One Step Evaluation 100,000 USDT Price $999",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "1-Step Classic $800",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$100,000 | $10,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$100,000 | $10,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 999,
+      "entry_price": 800,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 6000,
-      "dll_usd": 4000,
+      "dll_usd": 3000,
       "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 518,
+      "row_id": 310,
       "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "1-Step Express 100,000 USDT price $499",
-          "url": "https://www.bitfunded.com/"
+          "quote": "Upgrade to 90/10 split: $800",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 6% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$100,000 | $10,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$100,000 | $10,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 10%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 499,
+      "entry_price": 800,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 6000,
+      "dll_usd": 3000,
+      "target_pct": 10,
+      "split_pct": 90
+    },
+    {
+      "row_id": 315,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Pro $545",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$100,000 | $12,000 | $5,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$100,000 | $12,000 | $5,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 545,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "target_pct": 12,
+      "split_pct": 80
+    },
+    {
+      "row_id": 315,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Upgrade to 90/10 split: $545",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$100,000 | $12,000 | $5,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$100,000 | $12,000 | $5,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 545,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "target_pct": 12,
+      "split_pct": 90
+    },
+    {
+      "row_id": 321,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Turbo $330",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$100,000 | $9,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$100,000 | $9,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 330,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 3000,
       "dll_usd": 3000,
+      "target_pct": 9,
       "split_pct": 80
     },
     {
-      "row_id": 409,
+      "row_id": 321,
       "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Steps Evaluation 100,000 USDT Price $799",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "Upgrade to 90/10 split: $330",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        }
-      },
-      "entry_price": 799,
-      "split_pct": 80
-    },
-    {
-      "row_id": 523,
-      "category": "crypto",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "One Step Evaluation 150,000 USDT Price $1,399",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
-        },
-        "dd_type": {
-          "quote": "Max Loss is calculated from the starting balance (static drawdown).",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step: max loss 6%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$100,000 | $9,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step: max daily loss 4%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$100,000 | $9,000 | $3,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "target_pct": {
-          "quote": "1-Step: profit target 10%",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 1399,
-      "dd_usd": 9000,
-      "dll_usd": 6000,
-      "target_pct": 10,
-      "split_pct": 80
+      "entry_price": 330,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 3000,
+      "dll_usd": 3000,
+      "target_pct": 9,
+      "split_pct": 90
     },
     {
-      "row_id": 522,
+      "row_id": 316,
       "category": "crypto",
-      "size": 150000,
+      "size": 200000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "1-Step Express 150,000 USDT price $649",
-          "url": "https://www.bitfunded.com/"
+          "quote": "1-Step Pro $1090",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "1-Step Express uses static drawdown calculated from the starting account balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "1-Step Express: 3% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$200,000 | $24,000 | $10,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
         },
         "dll_usd": {
-          "quote": "1-Step Express: 3% daily drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$200,000 | $24,000 | $10,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 649,
-      "dd_usd": 4500,
-      "dll_usd": 4500,
+      "entry_price": 1090,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 10000,
+      "dll_usd": 6000,
+      "target_pct": 12,
       "split_pct": 80
     },
     {
-      "row_id": 410,
+      "row_id": 316,
       "category": "crypto",
-      "size": 150000,
+      "size": 200000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Steps Evaluation 150,000 USDT Price $1,099",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-type"
+          "quote": "Upgrade to 90/10 split: $1090",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "2-Step max loss 10% (Stage 1) / 8% (Stage 2); limits are static from the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 5% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$200,000 | $24,000 | $10,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$200,000 | $24,000 | $10,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Evaluation-based formats start traders at an 80/20 split.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 1099,
+      "entry_price": 1090,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 10000,
+      "dll_usd": 6000,
+      "target_pct": 12,
+      "split_pct": 90
+    },
+    {
+      "row_id": 322,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "1-Step Turbo $660",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_usd": {
+          "quote": "$200,000 | $18,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$200,000 | $18,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "one-time, 80/20 split",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 660,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 6000,
+      "dll_usd": 6000,
+      "target_pct": 9,
       "split_pct": 80
     },
     {
-      "row_id": 524,
+      "row_id": 322,
       "category": "crypto",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
       "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
         "entry_price": {
-          "quote": "Instant Funding 2,500 USDT price $129",
-          "url": "https://www.bitfunded.com/"
+          "quote": "Upgrade to 90/10 split: $660",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "There are no subscriptions, recurring charges, or hidden fees.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_type": {
-          "quote": "Instant accounts use a static method, with limits set against the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Max drawdown 3% static",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "dd_usd": {
-          "quote": "Instant: 6% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "$200,000 | $18,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "dll_usd": {
+          "quote": "$200,000 | $18,000 | $6,000 | 3%",
+          "url": "https://www.breakoutprop.com/program-rules/"
+        },
+        "target_pct": {
+          "quote": "Profit target 9%",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Instant accounts run on a fixed 60% share.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
+          "quote": "Upgrade to 90/10 split",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       },
-      "entry_price": 129,
-      "dd_usd": 150,
-      "split_pct": 60
-    },
-    {
-      "row_id": 527,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding 5,000 USDT price $249",
-          "url": "https://www.bitfunded.com/"
-        },
-        "dd_type": {
-          "quote": "Instant accounts use a static method, with limits set against the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "dd_usd": {
-          "quote": "Instant: 6% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "split_pct": {
-          "quote": "Instant accounts run on a fixed 60% share.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        }
-      },
-      "entry_price": 249,
-      "dd_usd": 300,
-      "split_pct": 60
-    },
-    {
-      "row_id": 515,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "dd_type": "Static",
-      "source_url": "https://www.bitfunded.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding 10,000 USDT price $449",
-          "url": "https://www.bitfunded.com/"
-        },
-        "dd_type": {
-          "quote": "Instant accounts use a static method, with limits set against the starting balance.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "dd_usd": {
-          "quote": "Instant: 6% max drawdown",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        },
-        "split_pct": {
-          "quote": "Instant accounts run on a fixed 60% share.",
-          "url": "https://www.bitfunded.com/how-to-choose-the-right-prop-trading-challenge-2-step-vs-1-step-vs-1-step-express-vs-instant-accounts/"
-        }
-      },
-      "entry_price": 449,
-      "dd_usd": 600,
-      "split_pct": 60
+      "entry_price": 660,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 6000,
+      "dll_usd": 6000,
+      "target_pct": 9,
+      "split_pct": 90
     }
   ]
 }
