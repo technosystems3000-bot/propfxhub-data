@@ -1,1054 +1,856 @@
 {
   "role": "searcher",
-  "run_id": "20261209T193438-e8-markets",
-  "finished_at": "2026-12-09T21:01:49.179Z",
+  "run_id": "20261209T213949-ftmo",
+  "finished_at": "2026-12-09T22:07:07.324Z",
   "status": "partial",
-  "notes": "Known programs: 58; programs written: 58; verified entry_price: 42. Browser Use succeeded: Chrome opened the live e8markets.com configurator. All visible selectors were read: Classic Markets and Perpetual markets; E8 One, E8 Pro and E8 Classic; all visible account sizes for each family; E8 Classic daily-drawdown selector was switched to No limit. Live page values recorded from exact configuration URLs, using regular/list prices shown beside the discounted checkout prices. Coupon E8BF was not entered as discount_pct because it requires a code. E8 Classic live selector showed a conflict with the generic page label/help text: the selected live configuration displayed 5% max/static drawdown for $50K while the generic header/help describes a 4% floor; live exact configuration was given priority and the conflict is recorded here. E8 Classic normal/no-daily prices and E8 One/E8 Pro prices were captured from the live configurator; some rule dollar values are only recorded for the selected $100K/$50K configuration rather than copied across sizes. E8 Signature and E8 Zero known rows remain unresolved for exact live purchase prices after the recovery loop. No discontinued rows listed. Tools: Browser Use first, official web search, GitHub connector. Firecrawl not used because Browser Use succeeded; no paid or automation-management tools used. Active code: E8BF, displayed by the official configurator; excluded from discount_pct. Remaining limitations: exact E8 Signature/E8 Zero checkout prices and any additional selector-dependent variants require a separately verifiable live configuration.",
+  "notes": "Known programs: 25; programs written: 25; verified entry_price: 15 CFD rows. Browser Use succeeded with Chrome. Read official FTMO homepage, 1-Step Challenge, 2-Step Challenge, Instant Account, Futures overview and Trading Platforms pages; opened pricing family tabs and account-size selectors visible on each page. CFD prices are official EUR pricing blocks; the $100K 1-Step page shows an active 20% special deal with €399 sale against €499 list, so entry_price is €499 and discount_pct is 20. The $100K 2-Step card shows €439 against €540; list price €540 recorded, with no explicit discount percentage on that page. Futures live configurator redirected to FTMO SSO login, so Growth/Pro monthly prices and rules were taken from the public official Futures pricing blocks; recurring values are recorded as monthly_fee, not entry_price. Known futures rows retain the exact task metadata; the public page does not expose a compatible platform name, and the task-provided platform strings are preserved. No discontinued rows listed. Active promotion: homepage/banner says 20% Off Special deal on $100K 1-Step Challenge. Tools used: Browser Use first; GitHub connector for assignment and delivery. Firecrawl/web search not used because Browser Use exposed the required official pages. Remaining limitation: exact futures checkout configuration and platform selector require sign-in; no verifier data read.",
   "discontinued": [],
-  "site_url": "https://e8markets.com/",
+  "site_url": "https://ftmo.com/en/",
   "programs": [
     {
-      "row_id": 576,
+      "row_id": 133,
       "category": "forex",
-      "size": 2000,
+      "size": 10000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 29,
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
       "evidence": {
         "entry_price": {
-          "quote": "15% OFF $2K $29",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
+          "quote": "€79",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_usd": {
-          "quote": "$2,500 Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
+        "target_pct": {
+          "quote": "Profit Target 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 100,
-      "dll_usd": 40,
-      "target_pct": 8
-    },
-    {
-      "row_id": 575,
-      "category": "forex",
-      "size": 2000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "15% OFF $2K $36",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_type": {
-          "quote": "only the 4% static drawdown applies",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "dd_usd": {
-          "quote": "No Daily Limit",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
-        "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
+        "split_pct": {
+          "quote": "Reward 90%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         }
       },
-      "dd_type": "Static",
-      "dd_usd": 100,
-      "target_pct": 8,
-      "entry_price": 36
+      "entry_price": 79,
+      "target_pct": 10,
+      "dll_usd": 300,
+      "dd_usd": 1000,
+      "split_pct": 90
     },
     {
-      "row_id": 583,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 59,
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "15% OFF $5K $59",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_usd": {
-          "quote": "$2,500 Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 100,
-      "target_pct": 8
-    },
-    {
-      "row_id": 582,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "15% OFF $5K $69",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_type": {
-          "quote": "only the 4% static drawdown applies",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_usd": {
-          "quote": "No Daily Limit",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "target_pct": 8,
-      "entry_price": 69
-    },
-    {
-      "row_id": 241,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 48,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $5K $48",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 261,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 48,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $5K $48",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 249,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$5K $32",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 32
-    },
-    {
-      "row_id": 269,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $5K $28",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 28
-    },
-    {
-      "row_id": 573,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 119,
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "15% OFF $10K $119",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_usd": {
-          "quote": "$2,500 Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 200,
-      "target_pct": 8
-    },
-    {
-      "row_id": 572,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "15% OFF $10K $129",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_type": {
-          "quote": "only the 4% static drawdown applies",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_usd": {
-          "quote": "No Daily Limit",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 8,
-      "entry_price": 129
-    },
-    {
-      "row_id": 242,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 88,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $10K $88",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 262,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 88,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $10K $88",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 250,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$10K $68",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 68
-    },
-    {
-      "row_id": 270,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $10K $59",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 59
-    },
-    {
-      "row_id": 579,
+      "row_id": 134,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 229,
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
       "evidence": {
         "entry_price": {
-          "quote": "15% OFF $25K $229",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_usd": {
-          "quote": "$2,500 Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
+          "quote": "€199",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         },
         "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
+          "quote": "Profit Target 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward 90%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
         }
       },
-      "dd_type": "Static",
-      "dd_usd": 1250,
+      "entry_price": 199,
+      "target_pct": 10,
+      "dll_usd": 750,
+      "dd_usd": 2500,
+      "split_pct": 90
+    },
+    {
+      "row_id": 135,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€319",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward 90%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        }
+      },
+      "entry_price": 319,
+      "target_pct": 10,
+      "dll_usd": 1500,
+      "dd_usd": 5000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 136,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€399 €499",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward 90%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "discount_pct": {
+          "quote": "20% Off Special deal on $100K 1-Step Challenge",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        }
+      },
+      "entry_price": 499,
+      "target_pct": 10,
+      "dll_usd": 3000,
+      "dd_usd": 10000,
+      "split_pct": 90,
+      "discount_pct": 20
+    },
+    {
+      "row_id": 137,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "source_url": "https://ftmo.com/en/1-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€999",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward 90%",
+          "url": "https://ftmo.com/en/1-step-challenge/"
+        }
+      },
+      "entry_price": 999,
+      "target_pct": 10,
+      "dll_usd": 6000,
+      "dd_usd": 20000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 128,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€89",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target 10% + 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward Up to 90%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      },
+      "entry_price": 89,
+      "target_pct": 10,
       "dll_usd": 500,
-      "target_pct": 8
+      "dd_usd": 1000,
+      "split_pct": 90
     },
     {
-      "row_id": 578,
+      "row_id": 129,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
       "evidence": {
         "entry_price": {
-          "quote": "15% OFF $25K $319",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_type": {
-          "quote": "only the 4% static drawdown applies",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_usd": {
-          "quote": "No Daily Limit",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
+          "quote": "€250",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         },
         "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
+          "quote": "Profit Target 10% + 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward Up to 90%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         }
       },
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "target_pct": 8,
-      "entry_price": 319
+      "entry_price": 250,
+      "target_pct": 10,
+      "dll_usd": 1250,
+      "dd_usd": 2500,
+      "split_pct": 90
     },
     {
-      "row_id": 243,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 188,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $25K $188",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 263,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 188,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $25K $188",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 251,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$25K $148",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 148
-    },
-    {
-      "row_id": 271,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $25K $138",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 138
-    },
-    {
-      "row_id": 257,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 589,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 580,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX"
-    },
-    {
-      "row_id": 581,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter"
-    },
-    {
-      "row_id": 585,
+      "row_id": 130,
       "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 449,
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
       "evidence": {
         "entry_price": {
-          "quote": "15% OFF $50K $449",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dd_usd": {
-          "quote": "$2,500 Static Drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
-        },
-        "dll_usd": {
-          "quote": "2% Daily drawdown",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
+          "quote": "€345",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         },
         "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=2#accounts"
+          "quote": "Profit Target 10% + 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward Up to 90%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
         }
       },
-      "dd_type": "Static",
+      "entry_price": 345,
+      "target_pct": 10,
+      "dll_usd": 2500,
+      "dd_usd": 5000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 131,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€439 €540",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target 10% + 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward Up to 90%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      },
+      "entry_price": 540,
+      "target_pct": 10,
+      "dll_usd": 5000,
+      "dd_usd": 10000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 132,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "source_url": "https://ftmo.com/en/2-step-challenge/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€1,080",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "target_pct": {
+          "quote": "Profit Target 10% + 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 5%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        },
+        "split_pct": {
+          "quote": "Reward Up to 90%",
+          "url": "https://ftmo.com/en/2-step-challenge/"
+        }
+      },
+      "entry_price": 1080,
+      "target_pct": 10,
+      "dll_usd": 10000,
+      "dd_usd": 20000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 591,
+      "category": "forex",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€169",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "Rewards 90%",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "entry_price": 169,
+      "dd_usd": 500,
+      "dll_usd": 150,
+      "split_pct": 90
+    },
+    {
+      "row_id": 138,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€339",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "Rewards 90%",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "entry_price": 339,
+      "dd_usd": 1000,
+      "dll_usd": 300,
+      "split_pct": 90
+    },
+    {
+      "row_id": 139,
+      "category": "forex",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€749",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "Rewards 90%",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "entry_price": 749,
       "dd_usd": 2500,
+      "dll_usd": 750,
+      "split_pct": 90
+    },
+    {
+      "row_id": 140,
+      "category": "forex",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€1,499",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "Rewards 90%",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "entry_price": 1499,
+      "dd_usd": 5000,
+      "dll_usd": 1500,
+      "split_pct": 90
+    },
+    {
+      "row_id": 141,
+      "category": "forex",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "source_url": "https://ftmo.com/en/instant-account/",
+      "evidence": {
+        "entry_price": {
+          "quote": "€2,999",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 10%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "dll_usd": {
+          "quote": "Max Daily Loss 3%",
+          "url": "https://ftmo.com/en/instant-account/"
+        },
+        "split_pct": {
+          "quote": "Rewards 90%",
+          "url": "https://ftmo.com/en/instant-account/"
+        }
+      },
+      "entry_price": 2999,
+      "dd_usd": 10000,
+      "dll_usd": 3000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 413,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "",
+      "variant_name": "Growth",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$119 /mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $2000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $1000 Soft · Sim–Funded Only",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 119,
+      "target_pct": 6,
+      "dd_usd": 2000,
       "dll_usd": 1000,
-      "target_pct": 8
+      "split_pct": 90
     },
     {
-      "row_id": 584,
-      "category": "forex",
+      "row_id": 143,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "source_url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "15% OFF $50K $629",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_type": {
-          "quote": "only the 4% static drawdown applies",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        },
-        "dd_usd": {
-          "quote": "No Daily Limit",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
+        "monthly_fee": {
+          "quote": "$119 /mo",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "Profit Target $4,000",
-          "url": "https://e8markets.com/?a=PP&market=perpetual&b=50&dr=5&p=80&view=cards&ddr=0#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "target_pct": 8,
-      "entry_price": 629
-    },
-    {
-      "row_id": 244,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 288,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $50K $288",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 264,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 288,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $50K $288",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 252,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$50K $228",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 228
-    },
-    {
-      "row_id": 272,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $50K $218",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 218
-    },
-    {
-      "row_id": 258,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 590,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 586,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX"
-    },
-    {
-      "row_id": 277,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter"
-    },
-    {
-      "row_id": 245,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 488,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $100K $488",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 265,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 488,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $100K $488",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 253,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$100K $488",
-          "url": "https://e8markets.com/e8-pro"
-        },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/e8-pro"
+          "quote": "Profit Target $3000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "Static Drawdown $6,000",
-          "url": "https://e8markets.com/e8-pro"
+          "quote": "Max Drawdown (EoD) $2000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dll_usd": {
-          "quote": "Daily drawdown $2,500",
-          "url": "https://e8markets.com/e8-pro"
+          "quote": "Daily Loss $1000 Soft · Sim–Funded Only",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://e8markets.com/e8-pro"
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "dd_type": "Static",
-      "entry_price": 488,
-      "dd_usd": 6000,
-      "dll_usd": 2500,
-      "target_pct": 6
+      "monthly_fee": 119,
+      "target_pct": 6,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "split_pct": 90
     },
     {
-      "row_id": 273,
-      "category": "crypto",
-      "size": 100000,
+      "row_id": 144,
+      "category": "futures",
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $100K $468",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
+        "monthly_fee": {
+          "quote": "$139 /mo",
+          "url": "https://ftmo.com/en/futures/"
         },
-        "dd_type": {
-          "quote": "Static Drawdown",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
+        "target_pct": {
+          "quote": "Profit Target $3000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "Static Drawdown $6,000",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Max Drawdown (EoD) $3000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dll_usd": {
-          "quote": "Daily drawdown $2,500",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Daily Loss $1000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 139,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 412,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "",
+      "variant_name": "Growth",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$169 /mo",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
+          "quote": "Profit Target $6000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $3000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $2000 Soft · Sim–Funded Only",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
       },
-      "dd_type": "Static",
-      "entry_price": 468,
+      "monthly_fee": 169,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 145,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$169 /mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $3000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $2000 Soft · Sim–Funded Only",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 169,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 146,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$199 /mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $4500",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $1500 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 199,
+      "target_pct": 6,
+      "dd_usd": 4500,
+      "dll_usd": 1500,
+      "split_pct": 90
+    },
+    {
+      "row_id": 411,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "",
+      "variant_name": "Growth",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$229 /mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $4500",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $3000 Soft · Sim–Funded Only",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 229,
+      "target_pct": 6,
+      "dd_usd": 4500,
+      "dll_usd": 3000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 147,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$229 /mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $4500",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $3000 Soft · Sim–Funded Only",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 229,
+      "target_pct": 6,
+      "dd_usd": 4500,
+      "dll_usd": 3000,
+      "split_pct": 90
+    },
+    {
+      "row_id": 148,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "monthly_fee": {
+          "quote": "$269 /mo",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Max Drawdown (EoD) $6000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss $2000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Payout ratio of 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      },
+      "monthly_fee": 269,
+      "target_pct": 6,
       "dd_usd": 6000,
-      "dll_usd": 2500,
-      "target_pct": 6
-    },
-    {
-      "row_id": 259,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 587,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 574,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX"
-    },
-    {
-      "row_id": 278,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter"
-    },
-    {
-      "row_id": 260,
-      "category": "forex",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 588,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature"
-    },
-    {
-      "row_id": 279,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter"
-    },
-    {
-      "row_id": 246,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 798,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $200K $798",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 266,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 798,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $200K $798",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 254,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$200K $998",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 998
-    },
-    {
-      "row_id": 274,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $200K $949",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 949
-    },
-    {
-      "row_id": 577,
-      "category": "futures",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX"
-    },
-    {
-      "row_id": 247,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 1598,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $400K $1598",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 267,
-      "category": "crypto",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 1598,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $400K $1598",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 255,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$400K $2098",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 2098
-    },
-    {
-      "row_id": 275,
-      "category": "crypto",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $400K $1999",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 1999
-    },
-    {
-      "row_id": 248,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 1998,
-      "source_url": "https://e8markets.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "35% OFF $500K $1998",
-          "url": "https://e8markets.com/"
-        }
-      }
-    },
-    {
-      "row_id": 268,
-      "category": "crypto",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 1998,
-      "source_url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $500K $1998",
-          "url": "https://e8markets.com/?a=P1&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      }
-    },
-    {
-      "row_id": 256,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "source_url": "https://e8markets.com/e8-pro",
-      "evidence": {
-        "entry_price": {
-          "quote": "$500K $2598",
-          "url": "https://e8markets.com/e8-pro"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 2598
-    },
-    {
-      "row_id": 276,
-      "category": "crypto",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "source_url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "53% OFF $500K $2469",
-          "url": "https://e8markets.com/?a=PV&market=perpetual&b=100&dr=6&p=80&view=cards#accounts"
-        }
-      },
-      "dd_type": "Static",
-      "entry_price": 2469
+      "dll_usd": 2000,
+      "split_pct": 90
     }
   ],
-  "news": [
-    {
-      "category": "prop_trading",
-      "title": "E8 Markets Publishes Five SimFi Product Families",
-      "body": "E8 Markets' official overview describes E8 Classic, E8 Zero, E8 One, E8 Signature and E8 Pro as current single-phase challenge products with different drawdown, consistency and payout structures.",
-      "source_url": "https://help.e8markets.com/en/articles/13106558-all-product-overviews-e8-one-vs-e8-zero-vs-e8-pro-vs-e8-signature-vs-e8-classic"
-    },
-    {
-      "category": "prop_trading",
-      "title": "E8 Classic Returns as a One-Phase Challenge",
-      "body": "The official E8 Classic page describes an 8% target, a fixed 4% loss floor and daily payout requests, with a selectable daily-drawdown option.",
-      "source_url": "https://e8markets.com/e8-classic/"
-    }
-  ]
+  "news": []
 }
