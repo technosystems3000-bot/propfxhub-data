@@ -1,606 +1,1105 @@
 {
   "role": "searcher",
-  "run_id": "20261209T010740-lucid-trading",
-  "finished_at": "2026-12-09T01:16:00Z",
+  "run_id": "20261209T021749-myfundedfutures",
+  "finished_at": "2026-12-09T03:12:00Z",
   "status": "partial",
-  "notes": "Known programs: 16; programs written: 16; verified entry_price: 8 (all Pro and Direct sizes). Official cloud Chrome/Browser Use succeeded. Official pages checked: lucidtrading.com homepage pricing tabs Pro, Flex, Daily and Direct for all four sizes; official supported-platforms FAQ; Daily 25K Sign Up registration page as a checkout/configurator recovery attempt. Pro list prices: $116/$180/$272/$365 one-time; Direct list prices: $329/$515/$700/$836 one-time. Daily and Flex show 'Get final price at checkout' on all four sizes; recovery attempt opened the official registration page, which requires account creation and exposed no product price, so entry_price is omitted for rows 120-127. Current official page advertises coupon VAULT and shows coupon-adjusted Pro prices; coupon discount is not written to discount_pct because it requires a code. Daily/Flex default drawdown selector observed as EOD; alternate Intraday selector is exposed on Daily. Platforms were copied from the official FAQ and apply to all Lucid account types. No discontinued programs or qualifying official news items found. Official sources only; no Firecrawl/fallback methods used. Started_at: 2026-12-09T01:07:40Z; finished_at: 2026-12-09T01:16:00Z.",
+  "notes": "Known programs: 12; programs written: 23 (16 base catalog configurations plus 7 selector variants); verified entry_price: 23. Official cloud Chrome/Browser Use succeeded. Catalog pages checked: Signature, Rapid, Rapid EOD, Builder and Pro; checkout/configurator pages opened for every listed size and selector. Exact checkout list prices were used for entry_price, not discounted promo text. Active coupon: CLUB — page banner says save 40% on any plan with code CLUB and new users get 50% off their first eval; coupon requires a code, so discount_pct is omitted. Builder page headline currently says $25K & $50K although its official checkout exposes 100K and 150K cards, matching known rows. Pro plan link id=48 rendered Rapid; exact Pro checkout id=135 used. Rapid rules table states EOD for evaluation while the page also describes intraday trailing funded drawdown; EOD was used from the exact rules table. Signature plan-page prices conflicted with exact checkout; checkout values used. Signature Tradovate Prop adds a separate +$15 platform fee, not included in entry_price. No discontinued programs or qualifying official news items found. Tools used: CUA cloud browser for rendered pages, tabs, selectors and checkouts; GitHub connector for task/schema delivery. Firecrawl and fallback methods were not used because the cloud browser succeeded. Remaining limitation: only the directly verified Builder 50K $1,500 selector variant was added; other possible alternate-risk selectors were not reported.",
   "discontinued": [],
-  "site_url": "https://lucidtrading.com/",
+  "site_url": "https://myfundedfutures.com/",
   "programs": [
     {
-      "row_id": 112,
+      "row_id": 95,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "dd_type": "EOD",
+      "entry_price": 105,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/builder",
       "evidence": {
         "entry_price": {
-          "quote": "ONE TIME FEE $116",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "One-time payment: $105",
+          "url": "https://myfundedfutures.com/challenge?id=84"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $81",
-          "url": "https://lucidtrading.com/#plans"
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $1,000",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $1000",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dll_usd": {
           "quote": "Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/#plans"
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "target_pct": {
-          "quote": "Profit Target $1,250",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Profit Target $1,500",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=84"
         }
       },
-      "entry_price": 116,
-      "reset_fee": 81,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5
+      "notes": "Builder checkout default: $2,000 Max Loss selector; plan page headline currently emphasizes $25K and $50K while checkout exposes the 100K and 150K cards."
     },
     {
-      "row_id": 116,
-      "category": "futures",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "entry_price": {
-          "quote": "$329 / One Time Payment",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $1,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "entry_price": 329,
-      "dd_type": "EOD",
-      "dd_usd": 1000
-    },
-    {
-      "row_id": 124,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "dd_type": {
-          "quote": "Drawdown In Eval: EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $1,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,250",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5
-    },
-    {
-      "row_id": 120,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $1,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,250",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5
-    },
-    {
-      "row_id": 113,
+      "row_id": 96,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "dd_type": "EOD",
+      "entry_price": 153,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/builder",
       "evidence": {
         "entry_price": {
-          "quote": "ONE TIME FEE $180",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "One-time payment: $153",
+          "url": "https://myfundedfutures.com/challenge?id=84"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $126",
-          "url": "https://lucidtrading.com/#plans"
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2,000",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $2000",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "target_pct": {
           "quote": "Profit Target $3,000",
-          "url": "https://lucidtrading.com/#plans"
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=84"
         }
       },
-      "entry_price": 180,
-      "reset_fee": 126,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 6
+      "notes": "Builder checkout default: $2,000 Max Loss selector; plan page headline currently emphasizes $25K and $50K while checkout exposes the 100K and 150K cards."
     },
     {
-      "row_id": 117,
+      "row_id": 97,
       "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "source_url": "https://lucidtrading.com/#plans",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "dd_type": "EOD",
+      "entry_price": 282,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "dll_usd": 1750,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/builder",
       "evidence": {
         "entry_price": {
-          "quote": "$515 / One Time Payment",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "One-time payment: $282",
+          "url": "https://myfundedfutures.com/challenge?id=84"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Max Loss $3000",
+          "url": "https://myfundedfutures.com/plans/builder"
         },
         "dll_usd": {
-          "quote": "DLL (Below Initial Trail) $1,200",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Daily Loss Limit $1750",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=84"
         }
       },
-      "entry_price": 515,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1200
+      "notes": "Builder checkout default: $2,000 Max Loss selector; plan page headline currently emphasizes $25K and $50K while checkout exposes the 100K and 150K cards."
     },
     {
-      "row_id": 125,
+      "row_id": 98,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "dd_type": "EOD",
+      "entry_price": 398,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "dll_usd": 2500,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/builder",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $398",
+          "url": "https://myfundedfutures.com/challenge?id=84"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $4500",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2500",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=84"
+        }
+      },
+      "notes": "Builder checkout default: $2,000 Max Loss selector; plan page headline currently emphasizes $25K and $50K while checkout exposes the 100K and 150K cards."
+    },
+    {
+      "row_id": 99,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "dd_type": "EOD",
+      "entry_price": 145,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $145",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $1000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        }
+      },
+      "notes": "Rapid rules table states EOD; the same page also describes an intraday trailing funded-account mechanism, so the exact product table was preferred."
+    },
+    {
+      "row_id": 100,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "dd_type": "EOD",
+      "entry_price": 209,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
       "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $209",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
         "dd_type": {
-          "quote": "Drawdown In Eval: EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $2000",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "target_pct": {
           "quote": "Profit Target $3,000",
-          "url": "https://lucidtrading.com/#plans"
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=70"
         }
       },
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 6
+      "notes": "Rapid rules table states EOD; the same page also describes an intraday trailing funded-account mechanism, so the exact product table was preferred."
     },
     {
-      "row_id": 121,
+      "row_id": 101,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "dd_type": "EOD",
+      "entry_price": 356,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $356",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $3000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        }
+      },
+      "notes": "Rapid rules table states EOD; the same page also describes an intraday trailing funded-account mechanism, so the exact product table was preferred."
+    },
+    {
+      "row_id": 102,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "dd_type": "EOD",
+      "entry_price": 463,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $463",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $4500",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=70"
+        }
+      },
+      "notes": "Rapid rules table states EOD; the same page also describes an intraday trailing funded-account mechanism, so the exact product table was preferred."
+    },
+    {
+      "row_id": 106,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "dd_type": "EOD",
+      "entry_price": 265,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/pro",
       "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $265",
+          "url": "https://myfundedfutures.com/challenge?id=135"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/pro"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $2000",
+          "url": "https://myfundedfutures.com/plans/pro"
         },
         "target_pct": {
           "quote": "Profit Target $3,000",
-          "url": "https://lucidtrading.com/#plans"
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/pro"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=135"
         }
       },
+      "notes": "The plan-page link id=48 rendered Rapid; exact Pro checkout id=135 was used for list prices."
+    },
+    {
+      "row_id": 107,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
       "dd_type": "EOD",
+      "entry_price": 401,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $401",
+          "url": "https://myfundedfutures.com/challenge?id=135"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $3000",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6,000",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=135"
+        }
+      },
+      "notes": "The plan-page link id=48 rendered Rapid; exact Pro checkout id=135 was used for list prices."
+    },
+    {
+      "row_id": 108,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "dd_type": "EOD",
+      "entry_price": 557,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $557",
+          "url": "https://myfundedfutures.com/challenge?id=135"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $4500",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9,000",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=135"
+        }
+      },
+      "notes": "The plan-page link id=48 rendered Rapid; exact Pro checkout id=135 was used for list prices."
+    },
+    {
+      "row_id": 103,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD",
+      "dd_type": "EOD",
+      "entry_price": 275,
+      "activation_fee": 0,
       "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 6
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid-eod",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $275",
+          "url": "https://myfundedfutures.com/challenge?id=93"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $2000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=93"
+        }
+      },
+      "notes": "Rapid EOD has 30% evaluation consistency and four minimum trading days."
     },
     {
-      "row_id": 114,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD",
+      "dd_type": "EOD",
+      "entry_price": 145,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid-eod",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $145",
+          "url": "https://myfundedfutures.com/challenge?id=93"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $1000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=93"
+        }
+      },
+      "notes": "Newly discovered 25K Rapid EOD configuration."
+    },
+    {
+      "category": "futures",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "dd_type": "Static",
+      "entry_price": 125,
+      "activation_fee": 0,
+      "dd_usd": 250,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/signature",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $125",
+          "url": "https://myfundedfutures.com/challenge?id=139"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "dd_type": {
+          "quote": "Static MLL",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $250",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "target_pct": {
+          "quote": "Profit Target $500",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "platform": {
+          "quote": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+          "url": "https://myfundedfutures.com/challenge?id=139"
+        }
+      },
+      "notes": "Signature checkout shows static MLL and no activation fee; Quantower is marked unavailable for Signature. Tradovate platform fee is separate from the $125 list subtotal."
+    },
+    {
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "dd_type": "Static",
+      "entry_price": 248,
+      "activation_fee": 0,
+      "dd_usd": 500,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/signature",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $248",
+          "url": "https://myfundedfutures.com/challenge?id=139"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "dd_type": {
+          "quote": "Static MLL",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $500",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,000",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "platform": {
+          "quote": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+          "url": "https://myfundedfutures.com/challenge?id=139"
+        }
+      },
+      "notes": "Signature checkout shows static MLL and no activation fee; Quantower is marked unavailable for Signature. Tradovate platform fee is separate from the $248 list subtotal."
+    },
+    {
+      "category": "futures",
+      "size": 20000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "dd_type": "Static",
+      "entry_price": 482,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/signature",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $482",
+          "url": "https://myfundedfutures.com/challenge?id=139"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "dd_type": {
+          "quote": "Static MLL",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $1000",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "target_pct": {
+          "quote": "Profit Target $2,000",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/signature"
+        },
+        "platform": {
+          "quote": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+          "url": "https://myfundedfutures.com/challenge?id=139"
+        }
+      },
+      "notes": "Signature checkout shows static MLL and no activation fee; Quantower is marked unavailable for Signature. Tradovate platform fee is separate from the $482 list subtotal."
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid ($1,000 DLL add-on)",
+      "dd_type": "EOD",
+      "entry_price": 75,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $75"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $1000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower"
+        }
+      },
+      "notes": "Selector variant opened in official checkout; add-on text: $1,000 daily loss limit in eval & sim funded; EOD max loss in eval."
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid ($1,000 DLL add-on)",
+      "dd_type": "EOD",
+      "entry_price": 150,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $150"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $2000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower"
+        }
+      },
+      "notes": "Selector variant opened in official checkout; add-on text: $1,000 daily loss limit in eval & sim funded; EOD max loss in eval."
+    },
+    {
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid ($1,000 DLL add-on)",
+      "dd_type": "EOD",
+      "entry_price": 178,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
       "evidence": {
         "entry_price": {
-          "quote": "ONE TIME FEE $272",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "One-time payment: $178"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $190",
-          "url": "https://lucidtrading.com/#plans"
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $3,000",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $3000",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "target_pct": {
           "quote": "Profit Target $6,000",
-          "url": "https://lucidtrading.com/#plans"
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower"
         }
       },
-      "entry_price": 272,
-      "reset_fee": 190,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 6
+      "notes": "Selector variant opened in official checkout; add-on text: $1,000 daily loss limit in eval & sim funded; EOD max loss in eval."
     },
     {
-      "row_id": 118,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "entry_price": {
-          "quote": "$700 / One Time Payment",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $3,500",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        },
-        "dll_usd": {
-          "quote": "DLL (Below Initial Trail) $2,100",
-          "url": "https://lucidtrading.com/#plans"
-        }
-      },
-      "entry_price": 700,
-      "dd_type": "EOD",
-      "dd_usd": 3500,
-      "dll_usd": 2100
-    },
-    {
-      "row_id": 126,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "dd_type": {
-          "quote": "Drawdown In Eval: EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $3,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 6
-    },
-    {
-      "row_id": 122,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $3,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 6
-    },
-    {
-      "row_id": 115,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid ($1,000 DLL add-on)",
+      "dd_type": "EOD",
+      "entry_price": 231.5,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid",
       "evidence": {
         "entry_price": {
-          "quote": "ONE TIME FEE $365",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "One-time payment: $231.5"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $255",
-          "url": "https://lucidtrading.com/#plans"
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $4,500",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $4500",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "target_pct": {
           "quote": "Profit Target $9,000",
-          "url": "https://lucidtrading.com/#plans"
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower"
         }
       },
-      "entry_price": 365,
-      "reset_fee": 255,
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 6
+      "notes": "Selector variant opened in official checkout; add-on text: $1,000 daily loss limit in eval & sim funded; EOD max loss in eval."
     },
     {
-      "row_id": 119,
       "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "source_url": "https://lucidtrading.com/#plans",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD ($1,000 DLL add-on)",
+      "dd_type": "EOD",
+      "entry_price": 72.5,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid-eod",
       "evidence": {
         "entry_price": {
-          "quote": "$836 / One Time Payment",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "One-time payment: $72.5",
+          "url": "https://myfundedfutures.com/challenge?id=251"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $5,000",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Max Loss $1000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "dll_usd": {
-          "quote": "DLL (Below Initial Trail) $3,000",
-          "url": "https://lucidtrading.com/#plans"
-        }
-      },
-      "entry_price": 836,
-      "dd_type": "EOD",
-      "dd_usd": 5000,
-      "dll_usd": 3000
-    },
-    {
-      "row_id": 127,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
-      "evidence": {
-        "dd_type": {
-          "quote": "Drawdown In Eval: EOD",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $4,500",
-          "url": "https://lucidtrading.com/#plans"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Profit Target $1,500",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=251"
         }
       },
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 6
+      "notes": "Selector variant opened in official checkout; add-on text: $1,000 Daily Loss Limit in eval & sim funded; EOD max loss applies at both stages."
     },
     {
-      "row_id": 123,
       "category": "futures",
-      "size": 150000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "source_url": "https://lucidtrading.com/#plans",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD ($1,000 DLL add-on)",
+      "dd_type": "EOD",
+      "entry_price": 200,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://myfundedfutures.com/plans/rapid-eod",
       "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $200",
+          "url": "https://myfundedfutures.com/challenge?id=251"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $4,500",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Max Loss $2000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://lucidtrading.com/#plans"
+          "quote": "Profit Target $3,000",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "split_pct": {
+          "quote": "90% profit split",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
         },
         "platform": {
-          "quote": "All listed platforms work with all Lucid account types. CQG: NinjaTrader, Tradovate, TradingView. Rithmic: Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. No monthly fees.",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=251"
         }
       },
+      "notes": "Selector variant opened in official checkout; add-on text: $1,000 Daily Loss Limit in eval & sim funded; EOD max loss applies at both stages."
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder ($1,500 Max Loss)",
       "dd_type": "EOD",
-      "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 6
+      "entry_price": 125,
+      "activation_fee": 0,
+      "dd_usd": 1500,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 80,
+      "source_url": "https://myfundedfutures.com/plans/builder",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-time payment: $125",
+          "url": "https://myfundedfutures.com/challenge?id=85"
+        },
+        "activation_fee": {
+          "quote": "$0 activation fee",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "dd_type": {
+          "quote": "Drawdown Model EOD Trailing",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "dd_usd": {
+          "quote": "Max Loss $1500",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1000",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "split_pct": {
+          "quote": "80% profit split",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "platform": {
+          "quote": "Tradovate Prop includes NinjaTrader Prop and TradingView; Hyperprop; Quantower",
+          "url": "https://myfundedfutures.com/challenge?id=85"
+        }
+      },
+      "notes": "Alternate Builder selector opened in official checkout; only the 50K $1,500 Max Loss option was directly verified."
     }
   ],
   "news": []
