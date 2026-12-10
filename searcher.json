@@ -1,758 +1,1384 @@
 {
   "role": "searcher",
-  "run_id": "20261209T232000-fundednext",
-  "finished_at": "2026-12-10T00:00:00Z",
+  "run_id": "20261210T011511-fundingpips",
+  "finished_at": "2026-12-10T02:08:29.625Z",
   "status": "partial",
-  "notes": "Known programs: 34; programs written: 33; verified entry_price: 33. Current catalog audited on official FundedNext CFD and Futures pricing pages. CFD families opened: Stellar Instant (2K/5K/10K/20K), Stellar Lite (5K/10K/25K/50K/100K/200K), Stellar 1-Step (6K/15K/25K/50K/100K; 200K selector not exposed), Stellar 2-Step (6K/15K/25K/50K/100K/200K). Futures families opened: Direct Funded (50K/100K/150K), Flex Challenge (50K/100K/150K), Rapid Pro (25K/50K/100K), Rapid Daily (25K/50K/100K). Entry prices use the official list/crossed price where the page showed a coupon discount; coupon discounts were not placed in discount_pct. Active coupon offers: DSTR for Stellar families, DINS for Stellar Instant, FNDIRECT for Direct Funded, FNFLEX for Flex Challenge, RAPID for Rapid products. No activation or monthly fees were shown on the audited current pages; reset fees were recorded only where explicitly shown for the selected futures configuration. Rule values were recorded for the selected configuration of each family and were not copied to other sizes. Row 220 (Stellar 1-Step 200K) remains unresolved: the current page exposed no 200K selector and no exact purchasable configuration was verified, so it was not marked discontinued. Official legal/footer text identifies GrowthNext – F.Z.E. (Reg. No. 28831), Ajman Free Zone, UAE; FundedNext Ltd operates simulated trading. Browser Use with Chrome succeeded and was used for catalog, selectors and rendered cross-checks. Firecrawl and web search were not used because Browser Use exposed the required official pages. Remaining limitation: no suitable official announcement item was retrieved for news; current rules for non-selected sizes were not generalized without exact size evidence.",
+  "notes": "Known programs: 34; programs written with verified prices: 28 known rows plus 10 explicit alternate-DLL configurations. Current official catalog pages opened: 2 Step Standard, 2 Step Pro, 2 Step Flex, 1 Step Flex, 1 Step Labs001 and Zero, plus the homepage pricing selector. All displayed account-size selectors were opened for the current families. Current prices are one-time USD prices shown on the official product pages; the active homepage promotion is 'Christmas Came Early! Get 20% OFF all accounts with code XMAS20', so no discount_pct was recorded because the discount requires a coupon. 1 Step Lite rows 599, 601, 596 and 2 Step Lite rows 600, 602, 597 were not displayed in the current official product catalog after checking the homepage selector and every current product page; they are left unresolved rather than marked discontinued. Page-default DLL options used: 2 Step Standard 5% and 1 Step Flex 2%; explicit alternate 3% DLL rows were added without row_id. Default reward splits recorded: Standard 80% bi-weekly, Pro 80% weekly, Flex 80% bi-weekly, 1 Step Flex 80% bi-weekly, Labs001 85% daily, Zero 95% bi-weekly; the pages also expose higher/on-demand alternatives and these remain in notes. Labs001 explicitly shows no activation fee ($0). The site states MT5 in the task metadata; product pages describe 3 platforms but do not name them in the rendered rule block, so MT5 is preserved exactly from tasks.json. Legal evidence on the official footer: FundingPips Corp, Comoros Union, company number HY01223081; registered address also shown in IFZA Business Park, Dubai, UAE; the site states all accounts are simulated/demo accounts. Browser Use with Chrome succeeded and was used first; Firecrawl and web search were not used because the browser rendered all required official selectors and product pages. Remaining limitation: Lite variants are absent from the current catalog and no suitable separate official blog announcement was needed beyond the active homepage promotion.",
   "discontinued": [],
-  "site_url": "https://fundednext.com/",
+  "site_url": "https://fundingpips.com/",
   "programs": [
     {
-      "row_id": 227,
+      "row_id": 300,
       "category": "forex",
-      "size": 2000,
+      "size": 5000,
       "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "source_url": "https://fundednext.com/usa/cfds",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "Stellar Instant 2K list price $59.99",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "Zero: Account size $5K Price $60",
+          "url": "https://fundingpips.com/zero"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Limit $120",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
         },
         "split_pct": {
-          "quote": "Reward Share Up to 80%",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Trailing",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "entry_price": 59.99,
-      "dd_type": "Dynamic",
-      "dd_usd": 120,
+      "entry_price": 60,
+      "dd_usd": 750,
+      "dll_usd": 250,
+      "split_pct": 95
+    },
+    {
+      "row_id": 280,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $5K Price $74",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 74,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 600,
+      "dll_usd": 100,
       "split_pct": 80
     },
     {
-      "row_id": 228,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar Instant 5K list price $149.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 149.99,
-      "dd_type": "Dynamic"
-    },
-    {
-      "row_id": 221,
+      "row_id": 290,
       "category": "forex",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "source_url": "https://fundednext.com/usa/cfds",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "source_url": "https://fundingpips.com/2-step-flex",
       "evidence": {
         "entry_price": {
-          "quote": "Stellar Lite 5K list price $32.99",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $200",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dd_usd": {
-          "quote": "Maximum Loss Limit $400",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "split_pct": {
-          "quote": "Reward Share 80%",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "reset_fee": {
-          "quote": "Reset Applicable Yes",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Static",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 32.99,
-      "dd_type": "Static",
-      "dll_usd": 200,
-      "dd_usd": 400,
-      "split_pct": 80,
-      "reset_fee": 0
-    },
-    {
-      "row_id": 215,
-      "category": "forex",
-      "size": 6000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 1-Step 6K list price $55.99",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss $180",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dd_usd": {
-          "quote": "Max Loss $360",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "split_pct": {
-          "quote": "Reward Share Up to 95%",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "2 Step Flex: Account size $5K Price $35",
+          "url": "https://fundingpips.com/2-step-flex"
         },
         "target_pct": {
-          "quote": "Profit Target $600 (10%)",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dd_type": {
-          "quote": "Maximum Loss Limit $360",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 55.99,
-      "dll_usd": 180,
-      "dd_usd": 360,
-      "split_pct": 95,
-      "target_pct": 10
-    },
-    {
-      "row_id": 209,
-      "category": "forex",
-      "size": 6000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 2-Step 6K list price $49.99",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit 5% / $300",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Limit 10% / $600",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
         },
         "split_pct": {
-          "quote": "Funded Reward Share 80%",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "target_pct": {
-          "quote": "Phase 1 Profit Target 8%",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "reset_fee": {
-          "quote": "Reset Applicable Yes",
-          "url": "https://fundednext.com/usa/cfds"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Static",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
         }
       },
-      "entry_price": 49.99,
+      "entry_price": 35,
       "dd_type": "Static",
-      "dll_usd": 300,
+      "target_pct": 10,
       "dd_usd": 600,
-      "split_pct": 80,
-      "target_pct": 8,
-      "reset_fee": 0
+      "dll_usd": 200,
+      "split_pct": 80
     },
     {
-      "row_id": 229,
+      "row_id": 295,
       "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar Instant 10K list price $299.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 299.99,
-      "dd_type": "Dynamic"
-    },
-    {
-      "row_id": 222,
-      "category": "forex",
-      "size": 10000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "source_url": "https://fundednext.com/usa/cfds",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "source_url": "https://fundingpips.com/2-step-pro",
       "evidence": {
         "entry_price": {
-          "quote": "Stellar Lite 10K list price $59.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 59.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 216,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 1-Step 15K list price $119.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 119.99
-    },
-    {
-      "row_id": 210,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 2-Step 15K list price $109.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 109.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 230,
-      "category": "forex",
-      "size": 20000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Instant",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar Instant 20K list price $599.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 599.99,
-      "dd_type": "Dynamic"
-    },
-    {
-      "row_id": 235,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Daily",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Rapid Daily 25K list price $125.99",
-          "url": "https://fundednext.com/futures"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit (EOD) $1,000",
-          "url": "https://fundednext.com/futures"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Reward Share 90%",
-          "url": "https://fundednext.com/futures"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $72.99",
-          "url": "https://fundednext.com/futures"
+          "quote": "2 Step Pro: Account size $5K Price $29",
+          "url": "https://fundingpips.com/2-step-pro"
         },
         "target_pct": {
-          "quote": "Profit Target $1,500 on $25K",
-          "url": "https://fundednext.com/futures"
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "split_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
         }
       },
-      "entry_price": 125.99,
-      "dd_type": "EOD",
+      "entry_price": 29,
+      "dd_type": "Static",
+      "target_pct": 6,
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "split_pct": 80
+    },
+    {
+      "row_id": 285,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $5K Price $39",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 39,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "split_pct": 80
+    },
+    {
+      "row_id": 301,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "source_url": "https://fundingpips.com/zero",
+      "evidence": {
+        "entry_price": {
+          "quote": "Zero: Account size $10K Price $88",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        }
+      },
+      "entry_price": 88,
+      "dd_usd": 1500,
+      "dll_usd": 500,
+      "split_pct": 95
+    },
+    {
+      "row_id": 281,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $10K Price $111",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 111,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 1200,
+      "dll_usd": 200,
+      "split_pct": 80
+    },
+    {
+      "row_id": 291,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Flex: Account size $10K Price $64",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "entry_price": 64,
+      "dd_type": "Static",
+      "target_pct": 10,
+      "dd_usd": 1200,
+      "dll_usd": 400,
+      "split_pct": 80
+    },
+    {
+      "row_id": 296,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "source_url": "https://fundingpips.com/2-step-pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Pro: Account size $10K Price $55",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "target_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "split_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        }
+      },
+      "entry_price": 55,
+      "dd_type": "Static",
+      "target_pct": 6,
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "split_pct": 80
+    },
+    {
+      "row_id": 286,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $10K Price $72",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 72,
+      "dd_type": "Static",
+      "target_pct": 8,
       "dd_usd": 1000,
       "dll_usd": 500,
-      "split_pct": 90,
-      "reset_fee": 72.99,
-      "target_pct": 6
+      "split_pct": 80
     },
     {
-      "row_id": 234,
-      "category": "futures",
+      "row_id": 302,
+      "category": "forex",
       "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Pro",
-      "source_url": "https://fundednext.com/futures",
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "source_url": "https://fundingpips.com/zero",
       "evidence": {
         "entry_price": {
-          "quote": "Rapid Pro 25K list price $125.99",
-          "url": "https://fundednext.com/futures"
+          "quote": "Zero: Account size $25K Price $188",
+          "url": "https://fundingpips.com/zero"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit (EOD) $1,000",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Reward Share 90%",
-          "url": "https://fundednext.com/futures"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $72.99",
-          "url": "https://fundednext.com/futures"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,500 on $25K",
-          "url": "https://fundednext.com/futures"
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit None",
-          "url": "https://fundednext.com/futures"
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
         }
       },
-      "entry_price": 125.99,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "split_pct": 90,
-      "reset_fee": 72.99,
+      "entry_price": 188,
+      "dd_usd": 3750,
+      "dll_usd": 1250,
+      "split_pct": 95
+    },
+    {
+      "row_id": 282,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $25K Price $255",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 255,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 3000,
+      "dll_usd": 500,
+      "split_pct": 80
+    },
+    {
+      "row_id": 292,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Flex: Account size $25K Price $175",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "entry_price": 175,
+      "dd_type": "Static",
+      "target_pct": 10,
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "split_pct": 80
+    },
+    {
+      "row_id": 297,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "source_url": "https://fundingpips.com/2-step-pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Pro: Account size $25K Price $145",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "target_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "split_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        }
+      },
+      "entry_price": 145,
+      "dd_type": "Static",
       "target_pct": 6,
-      "dll_usd": 0
-    },
-    {
-      "row_id": 217,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 1-Step 25K list price $199.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 199.99
-    },
-    {
-      "row_id": 211,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 2-Step 25K list price $189.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 189.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 223,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar Lite 25K list price $139.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 139.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 240,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Direct Funded",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded 50K list price $284.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 284.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 231,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Flex Challenge",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Flex Challenge 50K list price $141.99",
-          "url": "https://fundednext.com/futures"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit (EOD) $1,500",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Reward Share 95%",
-          "url": "https://fundednext.com/futures"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $82.99",
-          "url": "https://fundednext.com/futures"
-        },
-        "target_pct": {
-          "quote": "Profit Target $2,500 on $50K",
-          "url": "https://fundednext.com/futures"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit None",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 141.99,
-      "dd_type": "EOD",
       "dd_usd": 1500,
-      "split_pct": 95,
-      "reset_fee": 82.99,
-      "target_pct": 5,
-      "dll_usd": 0
+      "dll_usd": 750,
+      "split_pct": 80
     },
     {
-      "row_id": 237,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Daily",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Rapid Daily 50K list price $299.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 299.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 236,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Pro",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Rapid Pro 50K list price $299.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 299.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 218,
+      "row_id": 287,
       "category": "forex",
-      "size": 50000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "source_url": "https://fundingpips.com/2-step-standard",
       "evidence": {
         "entry_price": {
-          "quote": "Stellar 1-Step 50K list price $309.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 309.99
-    },
-    {
-      "row_id": 212,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 2-Step 50K list price $269.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 269.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 224,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar Lite 50K list price $229.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 229.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 592,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "NinjaTrader / Tradovate / TradingView",
-      "variant_name": "Direct Funded",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded 100K list price $584.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 584.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 232,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Flex Challenge",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Flex Challenge 100K list price $273.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 273.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 239,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Daily",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Rapid Daily 100K list price $483.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 483.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 238,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Rapid Pro",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Rapid Pro 100K list price $483.99",
-          "url": "https://fundednext.com/futures"
-        }
-      },
-      "entry_price": 483.99,
-      "dd_type": "EOD"
-    },
-    {
-      "row_id": 219,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 1-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 1-Step 100K list price $549.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 549.99
-    },
-    {
-      "row_id": 213,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar 2-Step 100K list price $529.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 529.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 225,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "source_url": "https://fundednext.com/usa/cfds",
-      "evidence": {
-        "entry_price": {
-          "quote": "Stellar Lite 100K list price $399.99",
-          "url": "https://fundednext.com/usa/cfds"
-        }
-      },
-      "entry_price": 399.99,
-      "dd_type": "Static"
-    },
-    {
-      "row_id": 593,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "NinjaTrader / Tradovate / TradingView",
-      "variant_name": "Direct Funded",
-      "source_url": "https://fundednext.com/futures",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded 150K list price $754.99",
-          "url": "https://fundednext.com/futures"
-        },
-        "dd_usd": {
-          "quote": "Max Loss $5,000",
-          "url": "https://fundednext.com/futures"
-        },
-        "dll_usd": {
-          "quote": "DLL $3,000",
-          "url": "https://fundednext.com/futures"
-        },
-        "split_pct": {
-          "quote": "Reward Share 90%",
-          "url": "https://fundednext.com/futures"
+          "quote": "2 Step Standard: Account size $25K Price $195",
+          "url": "https://fundingpips.com/2-step-standard"
         },
         "target_pct": {
-          "quote": "No Profit Target",
-          "url": "https://fundednext.com/futures"
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
         },
-        "dd_type": {
-          "quote": "Drawdown Mode EOD Trailing",
-          "url": "https://fundednext.com/futures"
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
         }
       },
-      "entry_price": 754.99,
-      "dd_type": "EOD",
+      "entry_price": 195,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "split_pct": 80
+    },
+    {
+      "row_id": 303,
+      "category": "forex",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "source_url": "https://fundingpips.com/zero",
+      "evidence": {
+        "entry_price": {
+          "quote": "Zero: Account size $50K Price $244",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        }
+      },
+      "entry_price": 244,
+      "dd_usd": 7500,
+      "dll_usd": 2500,
+      "split_pct": 95
+    },
+    {
+      "row_id": 283,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $50K Price $353",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 353,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 6000,
+      "dll_usd": 1000,
+      "split_pct": 80
+    },
+    {
+      "row_id": 293,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Flex: Account size $50K Price $299",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "entry_price": 299,
+      "dd_type": "Static",
+      "target_pct": 10,
+      "dd_usd": 6000,
+      "dll_usd": 2000,
+      "split_pct": 80
+    },
+    {
+      "row_id": 298,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "source_url": "https://fundingpips.com/2-step-pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Pro: Account size $50K Price $249",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "target_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "split_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        }
+      },
+      "entry_price": 249,
+      "dd_type": "Static",
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "split_pct": 80
+    },
+    {
+      "row_id": 288,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $50K Price $349",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 349,
+      "dd_type": "Static",
+      "target_pct": 8,
       "dd_usd": 5000,
+      "dll_usd": 2500,
+      "split_pct": 80
+    },
+    {
+      "row_id": 304,
+      "category": "forex",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "source_url": "https://fundingpips.com/zero",
+      "evidence": {
+        "entry_price": {
+          "quote": "Zero: Account size $100K Price $444",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        }
+      },
+      "entry_price": 444,
+      "dd_usd": 15000,
+      "dll_usd": 5000,
+      "split_pct": 95
+    },
+    {
+      "row_id": 284,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $100K Price $666",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 666,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 12000,
+      "dll_usd": 2000,
+      "split_pct": 80
+    },
+    {
+      "row_id": 595,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Labs001",
+      "source_url": "https://fundingpips.com/1-step-labs001",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Labs001: Account size $100K Price $99",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "target_pct": {
+          "quote": "Profit target 5%, Max daily loss 1%, Trailing EOD max loss 3%, Daily reward split 85%",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "dd_usd": {
+          "quote": "Profit target 5%, Max daily loss 1%, Trailing EOD max loss 3%, Daily reward split 85%",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "dll_usd": {
+          "quote": "Profit target 5%, Max daily loss 1%, Trailing EOD max loss 3%, Daily reward split 85%",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "split_pct": {
+          "quote": "Profit target 5%, Max daily loss 1%, Trailing EOD max loss 3%, Daily reward split 85%",
+          "url": "https://fundingpips.com/1-step-labs001"
+        },
+        "activation_fee": {
+          "quote": "no activation fee; Activation fee $0",
+          "url": "https://fundingpips.com/1-step-labs001"
+        }
+      },
+      "entry_price": 99,
+      "dd_type": "EOD",
+      "target_pct": 5,
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "split_pct": 85,
+      "activation_fee": 0
+    },
+    {
+      "row_id": 294,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Flex",
+      "source_url": "https://fundingpips.com/2-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Flex: Account size $100K Price $555",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "target_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        },
+        "split_pct": {
+          "quote": "Phase 1 10%, Phase 2 8%, Max Loss (Static) 12%, Daily Loss 4%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-flex"
+        }
+      },
+      "entry_price": 555,
+      "dd_type": "Static",
+      "target_pct": 10,
+      "dd_usd": 12000,
+      "dll_usd": 4000,
+      "split_pct": 80
+    },
+    {
+      "row_id": 299,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "source_url": "https://fundingpips.com/2-step-pro",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Pro: Account size $100K Price $466",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "target_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "split_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        }
+      },
+      "entry_price": 466,
+      "dd_type": "Static",
+      "target_pct": 6,
+      "dd_usd": 6000,
       "dll_usd": 3000,
-      "split_pct": 90,
-      "target_pct": 0
+      "split_pct": 80
     },
     {
-      "row_id": 233,
-      "category": "futures",
-      "size": 150000,
+      "row_id": 289,
+      "category": "forex",
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate",
-      "variant_name": "Flex Challenge",
-      "source_url": "https://fundednext.com/futures",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard",
+      "source_url": "https://fundingpips.com/2-step-standard",
       "evidence": {
         "entry_price": {
-          "quote": "Flex Challenge 150K list price $490.99",
-          "url": "https://fundednext.com/futures"
+          "quote": "2 Step Standard: Account size $100K Price $652",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
         }
       },
-      "entry_price": 490.99,
-      "dd_type": "EOD"
+      "entry_price": 652,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "split_pct": 80
     },
     {
-      "row_id": 214,
+      "row_id": 305,
+      "category": "forex",
+      "size": 200000,
+      "type": "Direct",
+      "platform": "MT5",
+      "variant_name": "Zero",
+      "source_url": "https://fundingpips.com/zero",
+      "evidence": {
+        "entry_price": {
+          "quote": "Zero: Account size $200K Price $888",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dd_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "dll_usd": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        },
+        "split_pct": {
+          "quote": "Max Loss 15%, Daily Drawdown 5%, Biweekly 95%",
+          "url": "https://fundingpips.com/zero"
+        }
+      },
+      "entry_price": 888,
+      "dd_usd": 30000,
+      "dll_usd": 10000,
+      "split_pct": 95
+    },
+    {
+      "row_id": 598,
       "category": "forex",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar 2-Step",
-      "source_url": "https://fundednext.com/usa/cfds",
+      "platform": "MT5",
+      "variant_name": "2 Step Pro",
+      "source_url": "https://fundingpips.com/2-step-pro",
       "evidence": {
         "entry_price": {
-          "quote": "Stellar 2-Step 200K list price $1049.99",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "2 Step Pro: Account size $200K Price $919",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "target_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "dll_usd": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
+        },
+        "split_pct": {
+          "quote": "Phase 1 6%, Phase 2 6%, Max Loss (Static) 6%, Daily Loss 3%, Weekly 80%",
+          "url": "https://fundingpips.com/2-step-pro"
         }
       },
-      "entry_price": 1049.99,
-      "dd_type": "Static"
+      "entry_price": 919,
+      "dd_type": "Static",
+      "target_pct": 6,
+      "dd_usd": 12000,
+      "dll_usd": 6000,
+      "split_pct": 80
     },
     {
-      "row_id": 226,
       "category": "forex",
-      "size": 200000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / Match-Trader",
-      "variant_name": "Stellar Lite",
-      "source_url": "https://fundednext.com/usa/cfds",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex (3% DLL)",
+      "source_url": "https://fundingpips.com/1-step-flex",
       "evidence": {
         "entry_price": {
-          "quote": "Stellar Lite 200K list price $798.99",
-          "url": "https://fundednext.com/usa/cfds"
+          "quote": "1 Step Flex: Account size $5K Price $74",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily drawdown selector 3% (alternative to the page-default 2%)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
         }
       },
-      "entry_price": 798.99,
-      "dd_type": "Static"
+      "entry_price": 74,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 600,
+      "dll_usd": 150,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard (3% DLL)",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $5K Price $39",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss selector 3% (alternative to the page-default 5%)",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 39,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 500,
+      "dll_usd": 150,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex (3% DLL)",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $10K Price $111",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily drawdown selector 3% (alternative to the page-default 2%)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 111,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 1200,
+      "dll_usd": 300,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard (3% DLL)",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $10K Price $72",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss selector 3% (alternative to the page-default 5%)",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 72,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 1000,
+      "dll_usd": 300,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex (3% DLL)",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $25K Price $255",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily drawdown selector 3% (alternative to the page-default 2%)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 255,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 3000,
+      "dll_usd": 750,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard (3% DLL)",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $25K Price $195",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss selector 3% (alternative to the page-default 5%)",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 195,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 2500,
+      "dll_usd": 750,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex (3% DLL)",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $50K Price $353",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily drawdown selector 3% (alternative to the page-default 2%)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 353,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 6000,
+      "dll_usd": 1500,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard (3% DLL)",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $50K Price $349",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss selector 3% (alternative to the page-default 5%)",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 349,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 5000,
+      "dll_usd": 1500,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "1 Step Flex (3% DLL)",
+      "source_url": "https://fundingpips.com/1-step-flex",
+      "evidence": {
+        "entry_price": {
+          "quote": "1 Step Flex: Account size $100K Price $666",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "target_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dd_usd": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "dll_usd": {
+          "quote": "Daily drawdown selector 3% (alternative to the page-default 2%)",
+          "url": "https://fundingpips.com/1-step-flex"
+        },
+        "split_pct": {
+          "quote": "Profit target 12%, Max drawdown 12% (static), Daily drawdown 2%, Biweekly 80%",
+          "url": "https://fundingpips.com/1-step-flex"
+        }
+      },
+      "entry_price": 666,
+      "dd_type": "Static",
+      "target_pct": 12,
+      "dd_usd": 12000,
+      "dll_usd": 3000,
+      "split_pct": 80
+    },
+    {
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5",
+      "variant_name": "2 Step Standard (3% DLL)",
+      "source_url": "https://fundingpips.com/2-step-standard",
+      "evidence": {
+        "entry_price": {
+          "quote": "2 Step Standard: Account size $100K Price $652",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "target_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dd_usd": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss selector 3% (alternative to the page-default 5%)",
+          "url": "https://fundingpips.com/2-step-standard"
+        },
+        "split_pct": {
+          "quote": "Phase 1 8%, Phase 2 5%, Max Loss (Static) 10%, Daily Loss 5%, Bi-weekly 80%",
+          "url": "https://fundingpips.com/2-step-standard"
+        }
+      },
+      "entry_price": 652,
+      "dd_type": "Static",
+      "target_pct": 8,
+      "dd_usd": 10000,
+      "dll_usd": 3000,
+      "split_pct": 80
     }
   ],
-  "news": []
+  "news": [
+    {
+      "category": "prop_trading",
+      "title": "Christmas Came Early: 20% Off All Accounts",
+      "body": "FundingPips currently advertises 20% off all accounts with coupon code XMAS20 on its official homepage.",
+      "source_url": "https://fundingpips.com/"
+    }
+  ]
 }
