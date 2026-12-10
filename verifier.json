@@ -1,595 +1,694 @@
 {
   "role": "verifier",
-  "run_id": "20261210T051547-lucid-trading",
-  "finished_at": "2026-12-10T05:24:06.528Z",
+  "run_id": "20261210T060555-myfundedfutures",
+  "finished_at": "2026-12-10T06:28:21.500Z",
   "status": "partial",
   "notes": [
-    "Fresh tasks.json was read at the start and again immediately before delivery. Company: Lucid Trading; run_id 20261210T051547-lucid-trading; kind: prop.",
-    "Known programs: 16. Programs written: 16. Programs with verified entry_price: 12. All known row_ids were accounted for; no additional currently sold size or family was found beyond Pro, Flex, Daily and Direct at 25K/50K/100K/150K.",
-    "Browser Use cloud Chrome test succeeded (cua.getState()). Official homepage and the linked official FAQ were opened; all four pricing tabs/selectors were read: Pro, Flex, Daily, Direct. The homepage displayed the current catalog and platform marquee.",
-    "Platforms shown on the official homepage include NinjaTrader, Tradovate, Tradesea, Rithmic, MotiveWave and QuantTower; the task's exact platform strings were preserved.",
-    "Entry prices use the displayed list/one-time price. The homepage shows coupon code VAULT and discounted checkout prices, but coupon prices were excluded from entry_price and discount_pct was omitted because the discount requires a code.",
-    "Flex cards show `Get final price at checkout` without a numeric public price. A second attempt via the official Sign Up flow reached the registration page without exposing a price; no account was created and no purchase was attempted. Flex entry_price is therefore omitted.",
-    "Daily evaluation selector was read with EOD as the default and Intraday as the alternative; reported dd_type is the default EOD. The funded Daily selector displayed Intraday, which was not copied to the evaluation rows.",
-    "Direct 25K explicitly displays DLL (Below Initial Trail) NONE, so dll_usd was omitted for that row; numeric Direct DLL values were recorded for 50K, 100K and 150K. Split percentage was not exposed in the exact plan cards, so it was omitted.",
-    "No activation fee, funded account activation fee, or monthly subscription fee was numerically exposed for these exact cards; no such fields were invented. No source conflicts and no discontinued programs identified.",
+    "Fresh tasks.json was read at the start and again immediately before delivery. Company: MyFundedFutures; run_id 20261210T060555-myfundedfutures; kind: prop.",
+    "Known programs: 13. Programs written: 16; 13 known rows plus 3 newly discovered current configurations (Signature 10K, Signature 20K, Rapid EOD 25K). All current families visible on the official challenge catalog were checked: Signature, Builder, Rapid, Rapid EOD and Pro.",
+    "Browser Use cloud Chrome test succeeded (cua.getState()). Official homepage and challenge configurator were opened. Every visible plan family, account-size selector, platform selector and Trading Rules panel used in this result was read directly.",
+    "Official platform controls displayed Tradovate Prop (recommended; +$15 for Signature), NinjaTrader Prop, TradingView, Hyperprop and Quantower; Fintevo was marked COMING SOON and was not reported. Known platform strings were preserved exactly.",
+    "Entry prices are the displayed base one-time plan payments. Signature checkout explicitly showed subtotal $125/$233/$467 plus a $15 Tradovate platform fee, so Signature entry_price records the base payment and the platform surcharge is documented in notes/evidence. Prices with code CLUB or other promotions were not placed in discount_pct because a coupon is required.",
+    "Signature: $250/$500/$1,000 static Max Loss Limits, no daily loss limit, no consistency rule, $0 activation; Signature 10K and 20K were added as current catalog configurations.",
+    "Builder: EOD drawdown, targets $1.5K/$3K/$6K/$9K, max losses $1K/$2K/$3K/$4.5K, daily loss limits $600/$1K/$1.75K/$2.5K, 80% split. Rapid: EOD evaluation drawdown, no daily loss limit, targets $1.5K/$3K/$6K/$9K, max losses $1K/$2K/$3K/$4.5K, 90% split. Rapid EOD: EOD drawdown and daily loss limits $500/$1K for 25K/50K. Pro: EOD drawdown, no daily loss limit, 80% split.",
+    "No activation fee or recurring fee was added where the official rules displayed a blank recurring fee and $0 activation. No discontinued programs identified. No source conflicts.",
     "Tools used: Browser Use cloud Chrome for catalog, selectors and official pages; GitHub connector for tasks/README/result delivery. Firecrawl, web search, third-party sites, login, purchase and searcher.json were not used. No higher-priority tool was unavailable.",
-    "Unresolved: Flex row_ids 120, 121, 122, 123 entry_price; the official page did not expose a numeric price after two documented attempts. Remaining limitation: split_pct is not exposed in the exact plan cards.",
-    "started_at: 2026-12-10T05:15:47Z; finished_at: 2026-12-10T05:24:06.528Z"
+    "Remaining limitations: the exact current page did not expose a uniform split for Signature in the visible rules, so split_pct was omitted for Signature. No other unresolved known row remained.",
+    "started_at: 2026-12-10T06:05:55Z; finished_at: 2026-12-10T06:28:21.500Z"
   ],
   "discontinued": [],
-  "site_url": "https://lucidtrading.com/",
+  "site_url": "https://myfundedfutures.com/",
   "programs": [
     {
-      "row_id": 116,
+      "row_id": 704,
       "category": "futures",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "entry_price": 329,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K DIRECT ... One Time Payment $329",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $1000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 124,
-      "category": "futures",
-      "size": 25000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "entry_price": 86,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "reset_fee": 60,
-      "source_url": "https://lucidtrading.com/",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "entry_price": 125,
+      "dd_type": "Static",
+      "dd_usd": 250,
+      "target_pct": 10,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "25K DAILY EVAL ... ONE TIME FEE $86",
-          "url": "https://lucidtrading.com/"
+          "quote": "Signature 5K: Subtotal $125; Platform fee +$15; Total $140.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown In Eval EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Signature 5K: $250 static Max Loss Limit (never trails).",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $1000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
+          "quote": "Signature 5K: Max Loss Limit $250 · Static.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $1,250 for 25K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 5K Signature Plan: Profit Target $500 (exact arithmetic for 10%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $60",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "Signature plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 120,
+      "row_id": 95,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "entry_price": 105,
       "dd_type": "EOD",
       "dd_usd": 1000,
       "dll_usd": 600,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "target_pct": 6,
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
+        "entry_price": {
+          "quote": "25K Builder Plan: one-time payment $105.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Builder Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $1000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Builder Plan: Max Drawdown $1000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Builder Plan: Daily Loss Limit $600.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $1,250 for 25K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Builder Plan: Profit Target $1500 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 25K Builder Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Builder plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 112,
+      "row_id": 99,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "entry_price": 116,
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "entry_price": 145,
       "dd_type": "EOD",
       "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "reset_fee": 81,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K PRO EVAL ... ONE TIME FEE $116",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $1000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $1,250 for 25K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $81",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 117,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "entry_price": 515,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K DIRECT ... One Time Payment $515",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $2000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "DLL (Below Initial Trail) $1,200",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 125,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "entry_price": 122,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1200,
       "target_pct": 6,
-      "reset_fee": 85,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 90,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "50K DAILY EVAL ... ONE TIME FEE $122",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K Rapid Plan: one-time payment $145.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown In Eval EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Rapid Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Rapid Plan: Max Drawdown $1000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $3,000 for 50K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 25K Rapid Plan: Profit Target $1500 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $85",
-          "url": "https://lucidtrading.com/"
+        "split_pct": {
+          "quote": "Trading Rules of 25K Rapid Plan: Profit Split 90%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Rapid plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 121,
+      "row_id": 96,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "entry_price": 153,
       "dd_type": "EOD",
       "dd_usd": 2000,
-      "dll_usd": 1200,
+      "dll_usd": 1000,
       "target_pct": 6,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
+        "entry_price": {
+          "quote": "50K Builder Plan: one-time payment $153.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Builder Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Builder Plan: Max Drawdown $2000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Builder Plan: Daily Loss Limit $1000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $3,000 for 50K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Builder Plan: Profit Target $3000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 50K Builder Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Builder plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 113,
+      "row_id": 106,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "entry_price": 180,
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "entry_price": 265,
       "dd_type": "EOD",
       "dd_usd": 2000,
-      "dll_usd": 1200,
       "target_pct": 6,
-      "reset_fee": 126,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "50K PRO EVAL ... ONE TIME FEE $180",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K Pro Plan: one-time payment $265.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Pro Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $2000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Pro Plan: Max Drawdown $2000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $3,000 for 50K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Pro Plan: Profit Target $3000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $126",
-          "url": "https://lucidtrading.com/"
+        "split_pct": {
+          "quote": "Trading Rules of 50K Pro Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Pro plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 118,
+      "row_id": 100,
       "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "entry_price": 700,
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "entry_price": 209,
       "dd_type": "EOD",
-      "dd_usd": 3500,
-      "dll_usd": 2100,
-      "source_url": "https://lucidtrading.com/",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "100K DIRECT ... One Time Payment $700",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K Rapid Plan: one-time payment $209.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Rapid Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $3500",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Rapid Plan: Max Drawdown $2000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "dll_usd": {
-          "quote": "DLL (Below Initial Trail) $2,100",
-          "url": "https://lucidtrading.com/"
+        "target_pct": {
+          "quote": "Trading Rules of 50K Rapid Plan: Profit Target $3000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 50K Rapid Plan: Profit Split 90%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Rapid plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 126,
+      "row_id": 103,
       "category": "futures",
-      "size": 100000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD",
       "entry_price": 200,
       "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1800,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
       "target_pct": 6,
-      "reset_fee": 140,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 90,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "100K DAILY EVAL ... ONE TIME FEE $200",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K Rapid EOD Plan: one-time payment $200.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown In Eval EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Rapid EOD Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $3000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Rapid EOD Plan: Max Drawdown $2000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
+          "quote": "Rapid EOD 50K: $1000 Daily Loss Limit in eval & sim funded.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $6,000 for 100K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 50K Rapid EOD Plan: Profit Target $3000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $140",
-          "url": "https://lucidtrading.com/"
+        "split_pct": {
+          "quote": "Trading Rules of 50K Rapid EOD Plan: Profit Split 90%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Rapid EOD plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 122,
+      "row_id": 97,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "entry_price": 282,
       "dd_type": "EOD",
       "dd_usd": 3000,
-      "dll_usd": 1800,
+      "dll_usd": 1750,
       "target_pct": 6,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
+        "entry_price": {
+          "quote": "100K Builder Plan: one-time payment $282.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Builder Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $3000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Builder Plan: Max Drawdown $3000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Builder Plan: Daily Loss Limit $1750.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $6,000 for 100K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Builder Plan: Profit Target $6000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 100K Builder Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Builder plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 114,
+      "row_id": 107,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "entry_price": 272,
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "entry_price": 401,
       "dd_type": "EOD",
       "dd_usd": 3000,
-      "dll_usd": 1800,
       "target_pct": 6,
-      "reset_fee": 190,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "100K PRO EVAL ... ONE TIME FEE $272",
-          "url": "https://lucidtrading.com/"
+          "quote": "100K Pro Plan: one-time payment $401.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Pro Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $3000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Pro Plan: Max Drawdown $3000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $6,000 for 100K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Pro Plan: Profit Target $6000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $190",
-          "url": "https://lucidtrading.com/"
+        "split_pct": {
+          "quote": "Trading Rules of 100K Pro Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Pro plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 119,
+      "row_id": 101,
       "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "entry_price": 836,
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "entry_price": 356,
       "dd_type": "EOD",
-      "dd_usd": 5000,
-      "dll_usd": 3000,
-      "source_url": "https://lucidtrading.com/",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "150K DIRECT ... One Time Payment $836",
-          "url": "https://lucidtrading.com/"
+          "quote": "100K Rapid Plan: one-time payment $356.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Rapid Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $5000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 100K Rapid Plan: Max Drawdown $3000.",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "dll_usd": {
-          "quote": "DLL (Below Initial Trail) $3,000",
-          "url": "https://lucidtrading.com/"
+        "target_pct": {
+          "quote": "Trading Rules of 100K Rapid Plan: Profit Target $6000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 100K Rapid Plan: Profit Split 90%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Rapid plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 127,
+      "row_id": 98,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "entry_price": 286,
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "entry_price": 398,
       "dd_type": "EOD",
       "dd_usd": 4500,
-      "dll_usd": 2700,
+      "dll_usd": 2500,
       "target_pct": 6,
-      "reset_fee": 200,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "150K DAILY EVAL ... ONE TIME FEE $286",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K Builder Plan: one-time payment $398.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown In Eval EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Builder Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $4500",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Builder Plan: Max Drawdown $4500.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Builder Plan: Daily Loss Limit $2500.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $9,000 for 150K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Builder Plan: Profit Target $9000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $200",
-          "url": "https://lucidtrading.com/"
+        "split_pct": {
+          "quote": "Trading Rules of 150K Builder Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Builder plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 123,
+      "row_id": 108,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "entry_price": 557,
       "dd_type": "EOD",
       "dd_usd": 4500,
-      "dll_usd": 2700,
       "target_pct": 6,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 80,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
+        "entry_price": {
+          "quote": "150K Pro Plan: one-time payment $557.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Pro Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $4500",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Pro Plan: Max Drawdown $4500.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $9,000 for 150K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Pro Plan: Profit Target $9000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 150K Pro Plan: Profit Split 80%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Pro plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
     },
     {
-      "row_id": 115,
+      "row_id": 102,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "entry_price": 365,
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "entry_price": 463,
       "dd_type": "EOD",
       "dd_usd": 4500,
-      "dll_usd": 2700,
       "target_pct": 6,
-      "reset_fee": 255,
-      "source_url": "https://lucidtrading.com/",
+      "split_pct": 90,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
       "evidence": {
         "entry_price": {
-          "quote": "150K PRO EVAL ... ONE TIME FEE $365",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K Rapid Plan: one-time payment $463.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_type": {
-          "quote": "Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Rapid Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $4500",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Rapid Plan: Max Drawdown $4500.",
+          "url": "https://myfundedfutures.com/challenge"
         },
         "target_pct": {
-          "quote": "Profit Target $9,000 for 150K (exact arithmetic)",
-          "url": "https://lucidtrading.com/"
+          "quote": "Trading Rules of 150K Rapid Plan: Profit Target $9000 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
         },
-        "reset_fee": {
-          "quote": "Reset Fee $255",
-          "url": "https://lucidtrading.com/"
+        "split_pct": {
+          "quote": "Trading Rules of 150K Rapid Plan: Profit Split 90%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Rapid plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
         }
       }
+    },
+    {
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "entry_price": 233,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "target_pct": 10,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
+      "evidence": {
+        "entry_price": {
+          "quote": "Signature 10K: Subtotal $233; Platform fee +$15; Total $248.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dd_type": {
+          "quote": "Signature 10K: $500 static Max Loss Limit (never trails).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dd_usd": {
+          "quote": "Signature 10K: Max Loss Limit $500 · Static.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "target_pct": {
+          "quote": "Trading Rules of 10K Signature Plan: Profit Target $1000 (exact arithmetic for 10%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Signature plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
+        }
+      },
+      "notes": "Newly discovered current configuration; Signature uses Tradovate Prop (+$15 platform fee) or Hyperprop. entry_price records the base plan payment before the explicitly displayed Tradovate fee."
+    },
+    {
+      "category": "futures",
+      "size": 20000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "entry_price": 467,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "target_pct": 10,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
+      "evidence": {
+        "entry_price": {
+          "quote": "Signature 20K: Subtotal $467; Platform fee +$15; Total $482.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dd_type": {
+          "quote": "Signature 20K: $1000 static Max Loss Limit (never trails).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dd_usd": {
+          "quote": "Signature 20K: Max Loss Limit $1000 · Static.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "target_pct": {
+          "quote": "Trading Rules of 20K Signature Plan: Profit Target $2000 (exact arithmetic for 10%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Signature plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
+        }
+      },
+      "notes": "Newly discovered current configuration; Signature uses Tradovate Prop (+$15 platform fee) or Hyperprop. entry_price records the base plan payment before the explicitly displayed Tradovate fee."
+    },
+    {
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD",
+      "entry_price": 145,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "activation_fee": 0,
+      "source_url": "https://myfundedfutures.com/challenge",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Rapid EOD Plan: one-time payment $145.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dd_type": {
+          "quote": "Trading Rules of 25K Rapid EOD Plan: Drawdown Mode EOD.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dd_usd": {
+          "quote": "Trading Rules of 25K Rapid EOD Plan: Max Drawdown $1000.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "dll_usd": {
+          "quote": "Rapid EOD 25K: $500 Daily Loss Limit in eval & sim funded.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "target_pct": {
+          "quote": "Trading Rules of 25K Rapid EOD Plan: Profit Target $1500 (exact arithmetic for 6%).",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "split_pct": {
+          "quote": "Trading Rules of 25K Rapid EOD Plan: Profit Split 90%.",
+          "url": "https://myfundedfutures.com/challenge"
+        },
+        "activation_fee": {
+          "quote": "Rapid EOD plan: $0 activation fee.",
+          "url": "https://myfundedfutures.com/challenge"
+        }
+      },
+      "notes": "Newly discovered current configuration; Signature uses Tradovate Prop (+$15 platform fee) or Hyperprop. entry_price records the base plan payment before the explicitly displayed Tradovate fee."
     }
   ]
 }
