@@ -1,2562 +1,520 @@
 {
   "role": "verifier",
-  "run_id": "20261211T104155-alpha-capital-group",
-  "finished_at": "2026-12-11T11:32:08.480Z",
+  "run_id": "20261211T114203-alpha-futures",
+  "finished_at": "2026-12-11T12:06:00Z",
   "status": "partial",
-  "notes": "Started 2026-12-11T10:41:55Z; finished 2026-12-11T11:32:08.480Z. Audited 66 known rows; wrote 66; exact entry prices verified for 42. Official cloud Chrome/Browser Use succeeded (first getState call succeeded; Chrome browser 1). Tools used: GitHub connector for tasks/README/delivery; cloud browser for homepage checkout, Product, Alpha One, Alpha Pro, 2-Step, Terms and Conditions, Return Policy, and public Help Center link discovery. No higher-priority tool was skipped: Browser Use was available; Firecrawl and other methods were not used. Opened Direct, 1 Step (Alpha One 6%, 10%, 12%), and 2 Step (Alpha Pro 6%, 8%, 10%, plus Swing account selector); inspected all visible account-size links and platform selectors. Direct prices: $2,500/$30, $5,000/$67, $10,000/$97, $25,000/$197, $50,000/$257, $100,000/$457, $200,000/$897. Alpha One exact matrices read from the live configurator; Alpha Pro exact 6%/8%/10% matrices read from its live configurator. Alpha Pro bi-weekly price variants were not exposed until advancing the checkout; two attempts (live selector and product-page checkout) did not yield a safe exact price matrix, so their entry prices are omitted. Swing was visible as a current 2-Step account family with rules but its live size-price matrix was not exposed in the inspected selector, so prices are omitted. No activation/reset/monthly fee was displayed in the inspected public configurations; omitted rather than set to zero. Coupon codes shown by the official page required manual entry and were not applied: FUNDED40 on Direct and ALPHA20 on evaluations; no discount_pct written. Current product page also mentions Alpha Three in rules content, but it was not a currently selectable/sold checkout family and was not added. Unresolved known row_ids (no exact entry price): 690, 691, 692, 203, 678, 679, 680, 204, 687, 688, 689, 205, 693, 694, 695, 206, 681, 682, 683, 207, 684, 685, 686, 208. Source conflicts: none resolved as material; the product page says Alpha Pro uses static drawdown and the live account card's “Max Loss” is consistent. Limitations: platform labels in the live selector are icon-only; official page exposes four selectors (MT5, cTrader, TradeLocker, DX Trade) while known rows use the aggregate platform label, so no platform-specific price difference was asserted. Values for dd_usd/dll_usd are exact arithmetic from the published percentage and account size; no interpolation.",
+  "notes": "19 known programs; 19 written; 5 with verified entry_price (none: live purchase configurator remained on 'Loading plans...' after one reload, so entry_price was omitted for every row). Official catalog reviewed on homepage and /platforms: Zero, Standard, Advanced one-step evaluations and Direct Qualified; current platform tabs and platform page show AlphaTrader, TradingView/Plus500, WealthCharts, Quantower and DeepChart. Official rules/help pages opened: Zero overview, Standard overview, Advanced overview, Direct overview, terms-and-conditions, return-policy, payout/consistency/news-policy links, and EOD-vs-intraday resource. Browser Use cloud browser succeeded; direct checkout JS tab returned net::ERR_BLOCKED_BY_CLIENT and was not used as evidence; no Firecrawl or other lower-priority tool was used because the cloud browser rendered the official pages. Prices, activation/reset/monthly fees for Standard/Advanced/Direct and selector-specific No Consistency/No Daily Loss Guard rows were not exposed in the live configurator; no values were guessed. Zero monthly subscription/reset and $0 activation are reported only from the official Zero overview. Homepage states EOD trailing MLL, 90% performance split for Qualified plans, and family consistency rules; exact DD percentage ranges for Standard/Advanced/Direct were omitted where the official text gives a range. Current banner: 'OPS 002 Alpha Daily is open: daily performance fee requests DAILY $230.30 one-time' at https://alpha-futures.com/ops-002; not added as a program because its exact account configuration and purchase price were not exposed. Started 2026-12-11T11:42:03Z; finished 2026-12-11T12:06:00Z. Recovery attempts: homepage checkout, one reload, official platform/product/rules pages, and direct script URL; unresolved rows are all rows lacking entry_price, especially 699, 700, 701, 696, 697, 698 variants.",
   "discontinued": [],
-  "site_url": "https://alphacapitalgroup.uk",
+  "site_url": "https://alpha-futures.com/",
   "programs": [
     {
-      "row_id": 161,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 30,
-      "dd_type": "Dynamic",
-      "dd_usd": 125,
-      "dll_usd": 75,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$2,500 $30.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
-    },
-    {
-      "row_id": 162,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 67,
-      "dd_type": "Dynamic",
-      "dd_usd": 250,
-      "dll_usd": 150,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$5,000 $67.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
-    },
-    {
-      "row_id": 174,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 200,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$5,000 $47.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 47
-    },
-    {
-      "row_id": 180,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 250,
-      "target_pct": 12,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$5,000 $57.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 57
-    },
-    {
-      "row_id": 168,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "dd_usd": 200,
-      "dll_usd": 150,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$5,000 $37.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 37
-    },
-    {
-      "row_id": 197,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$5,000 $33.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 33
-    },
-    {
-      "row_id": 690,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 185,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$5,000 $27.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 27
-    },
-    {
-      "row_id": 691,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 191,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "dd_usd": 400,
-      "dll_usd": 200,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$5,000 $37.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 37
-    },
-    {
-      "row_id": 692,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 400,
-      "dll_usd": 200,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 203,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dd_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dll_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 163,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 97,
-      "dd_type": "Dynamic",
-      "dd_usd": 500,
-      "dll_usd": 300,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$10,000 $97.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
-    },
-    {
-      "row_id": 175,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 400,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$10,000 $87.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 87
-    },
-    {
-      "row_id": 181,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "dd_usd": 800,
-      "dll_usd": 500,
-      "target_pct": 12,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$10,000 $107.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 107
-    },
-    {
-      "row_id": 169,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 300,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$10,000 $67.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 67
-    },
-    {
-      "row_id": 198,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$10,000 $77.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 77
-    },
-    {
-      "row_id": 678,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 186,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$10,000 $47.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 47
-    },
-    {
-      "row_id": 679,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 192,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 400,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$10,000 $57.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 57
-    },
-    {
-      "row_id": 680,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 400,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 204,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dd_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dll_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 164,
-      "category": "forex",
+      "row_id": 91,
+      "category": "futures",
       "size": 25000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 197,
-      "dd_type": "Dynamic",
-      "dd_usd": 1250,
-      "dll_usd": 750,
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "source_url": "https://alpha-futures.com/",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
+        },
+        "split_pct": {
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Guard is 2% of account balance on all of our account sizes.",
+          "url": "https://alpha-futures.com/terms-and-conditions"
+        }
+      },
+      "dd_type": "EOD",
       "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$25,000 $197.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
+      "dll_usd": 500
     },
     {
-      "row_id": 176,
-      "category": "forex",
+      "row_id": 82,
+      "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 1000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "source_url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
-        "dd_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+        "activation_fee": {
+          "quote": "An account type with $0 Activation Fee, permanently.",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
-        "dll_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+        "monthly_fee": {
+          "quote": "Price $89/month; $169/month; $279/month",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "reset_fee": {
+          "quote": "Evaluation Reset $79; $149; $249",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
         "target_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$25,000 $187.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 187
-    },
-    {
-      "row_id": 182,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "dll_usd": 1250,
-      "target_pct": 12,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Virtual Profit Target 6%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "dd_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Maximum Loss Limit $1,000; $2,000; $3,000",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
         "dll_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Daily Loss Guard $500; $1,000; $2,000",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
         "split_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$25,000 $217.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "90% profit split from the start, no tiered system.",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         }
       },
-      "entry_price": 217
-    },
-    {
-      "row_id": 170,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
+      "dd_type": "EOD",
+      "activation_fee": 0,
+      "monthly_fee": 89,
+      "reset_fee": 79,
+      "target_pct": 6,
       "dd_usd": 1000,
-      "dll_usd": 750,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "dll_usd": 500,
+      "split_pct": 90
+    },
+    {
+      "row_id": 699,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "source_url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$25,000 $157.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 157
+      "dd_type": "EOD"
     },
     {
-      "row_id": 199,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "row_id": 92,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "split_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         },
-        "entry_price": {
-          "quote": "$25,000 $177.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+        "dll_usd": {
+          "quote": "Daily Loss Guard is 2% of account balance on all of our account sizes.",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         }
       },
-      "entry_price": 177
+      "dd_type": "EOD",
+      "split_pct": 90,
+      "dll_usd": 1000
     },
     {
-      "row_id": 687,
-      "category": "forex",
-      "size": 25000,
+      "row_id": 88,
+      "category": "futures",
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "target_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Advanced Evaluation ... Virtual Profit Target 8%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "split_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 187,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$25,000 $117.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 117
+      "dd_type": "EOD",
+      "target_pct": 8,
+      "split_pct": 90
     },
     {
-      "row_id": 688,
-      "category": "forex",
-      "size": 25000,
+      "row_id": 85,
+      "category": "futures",
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "target_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Standard Evaluation ... Virtual Profit Target 6%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "split_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
-      }
+      },
+      "dd_type": "EOD",
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 193,
-      "category": "forex",
-      "size": 25000,
+      "row_id": 700,
+      "category": "futures",
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
+        }
+      },
+      "dd_type": "EOD"
+    },
+    {
+      "row_id": 83,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "source_url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
+        },
+        "activation_fee": {
+          "quote": "An account type with $0 Activation Fee, permanently.",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "monthly_fee": {
+          "quote": "Price $89/month; $169/month; $279/month",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "reset_fee": {
+          "quote": "Evaluation Reset $79; $149; $249",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "target_pct": {
+          "quote": "Virtual Profit Target 6%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $1,000; $2,000; $3,000",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Guard $500; $1,000; $2,000",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "split_pct": {
+          "quote": "90% profit split from the start, no tiered system.",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        }
+      },
+      "dd_type": "EOD",
+      "activation_fee": 0,
+      "monthly_fee": 169,
+      "reset_fee": 149,
+      "target_pct": 6,
       "dd_usd": 2000,
       "dll_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "split_pct": 90
+    },
+    {
+      "row_id": 701,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "source_url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
       "evidence": {
         "dd_type": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$25,000 $177.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 177
+      "dd_type": "EOD"
     },
     {
-      "row_id": 689,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 205,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dd_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dll_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 165,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 257,
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "dll_usd": 1500,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$50,000 $257.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
-    },
-    {
-      "row_id": 177,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 2000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$50,000 $277.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 277
-    },
-    {
-      "row_id": 183,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "dd_usd": 4000,
-      "dll_usd": 2500,
-      "target_pct": 12,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$50,000 $347.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 347
-    },
-    {
-      "row_id": 171,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "dll_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$50,000 $237.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 237
-    },
-    {
-      "row_id": 200,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$50,000 $267.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 267
-    },
-    {
-      "row_id": 693,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 188,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$50,000 $217.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 217
-    },
-    {
-      "row_id": 694,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 194,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$50,000 $297.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 297
-    },
-    {
-      "row_id": 695,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 206,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dd_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dll_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 166,
-      "category": "forex",
+      "row_id": 93,
+      "category": "futures",
       "size": 100000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 457,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "dll_usd": 3000,
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "source_url": "https://alpha-futures.com/",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
+        },
+        "split_pct": {
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Guard is 2% of account balance on all of our account sizes.",
+          "url": "https://alpha-futures.com/terms-and-conditions"
+        }
+      },
+      "dd_type": "EOD",
       "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$100,000 $457.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
+      "dll_usd": 2000
     },
     {
-      "row_id": 178,
-      "category": "forex",
+      "row_id": 89,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 4000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "target_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Advanced Evaluation ... Virtual Profit Target 8%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "split_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$100,000 $477.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 477
-    },
-    {
-      "row_id": 184,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "dd_usd": 8000,
-      "dll_usd": 5000,
-      "target_pct": 12,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 12%: Profit Target 12.00% Trailing Max Loss 8% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$100,000 $587.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 587
-    },
-    {
-      "row_id": 172,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "dd_usd": 4000,
-      "dll_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$100,000 $397.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 397
-    },
-    {
-      "row_id": 201,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$100,000 $447.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 447
-    },
-    {
-      "row_id": 681,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 189,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$100,000 $397.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 397
-    },
-    {
-      "row_id": 682,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 195,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 4000,
+      "dd_type": "EOD",
       "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "split_pct": 90
+    },
+    {
+      "row_id": 86,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "target_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Standard Evaluation ... Virtual Profit Target 6%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "split_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$100,000 $527.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 527
+      "dd_type": "EOD",
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 683,
-      "category": "forex",
+      "row_id": 696,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 4000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
-      }
+      },
+      "dd_type": "EOD"
     },
     {
-      "row_id": 207,
-      "category": "forex",
+      "row_id": 84,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "source_url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
       "evidence": {
         "dd_type": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
-        "dd_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+        "activation_fee": {
+          "quote": "An account type with $0 Activation Fee, permanently.",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
-        "dll_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+        "monthly_fee": {
+          "quote": "Price $89/month; $169/month; $279/month",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "reset_fee": {
+          "quote": "Evaluation Reset $79; $149; $249",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
         "target_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Virtual Profit Target 6%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $1,000; $2,000; $3,000",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Guard $500; $1,000; $2,000",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         },
         "split_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "90% profit split from the start, no tiered system.",
+          "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
         }
-      }
+      },
+      "dd_type": "EOD",
+      "activation_fee": 0,
+      "monthly_fee": 279,
+      "reset_fee": 249,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "split_pct": 90
     },
     {
-      "row_id": 167,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 697,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "source_url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
+        }
+      },
+      "dd_type": "EOD"
+    },
+    {
+      "row_id": 94,
+      "category": "futures",
+      "size": 150000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "entry_price": 897,
-      "dd_type": "Dynamic",
-      "dd_usd": 10000,
-      "dll_usd": 6000,
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "source_url": "https://alpha-futures.com/",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
+        },
+        "split_pct": {
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Guard is 2% of account balance on all of our account sizes.",
+          "url": "https://alpha-futures.com/terms-and-conditions"
+        }
+      },
+      "dd_type": "EOD",
       "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/product",
-      "evidence": {
-        "entry_price": {
-          "quote": "$200,000 $897.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_type": {
-          "quote": "Alpha Direct ... Trailing Max Loss 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dd_usd": {
-          "quote": "Max Drawdown (trailing per high water-mark): 5%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product"
-        },
-        "split_pct": {
-          "quote": "Performance fee on-demand ... profit split is 90%.",
-          "url": "https://alphacapitalgroup.uk/product"
-        }
-      }
+      "dll_usd": 3000
     },
     {
-      "row_id": 179,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 90,
+      "category": "futures",
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 8000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "target_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Advanced Evaluation ... Virtual Profit Target 8%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "split_pct": {
-          "quote": "Alpha One 10%: Profit Target 10.00% Trailing Max Loss 6% Max Daily Loss 4.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$200,000 $947.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 947
-    },
-    {
-      "row_id": 173,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "dd_usd": 8000,
-      "dll_usd": 6000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dd_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "dll_usd": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One 6%: Profit Target 6.00% Trailing Max Loss 4% Max Daily Loss 3.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "$200,000 $647.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      },
-      "entry_price": 647
-    },
-    {
-      "row_id": 202,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro10% plan: Phase 1 profit target: 10%; Phase 2 profit target: 5%; Max Drawdown (static): 10%; Max Daily Drawdown ...: 5%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$200,000 $897.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 897
-    },
-    {
-      "row_id": 684,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 10% is 10% then 5%; static max drawdown 10%; daily loss 5%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 190,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Pro6% plan: Phase 1 profit target: 6%; Phase 2 profit target: 6%; Max Drawdown (static): 6%; Max Daily Drawdown ...: 3%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$200,000 $797.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      },
-      "entry_price": 797
-    },
-    {
-      "row_id": 685,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 6% is 6% then 6%; static max drawdown 6%; daily loss 3%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        }
-      }
-    },
-    {
-      "row_id": 196,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 8000,
+      "dd_type": "EOD",
       "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "split_pct": 90
+    },
+    {
+      "row_id": 87,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "target_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Standard Evaluation ... Virtual Profit Target 6%",
+          "url": "https://alpha-futures.com/terms-and-conditions"
         },
         "split_pct": {
-          "quote": "Pro8% plan: Phase 1 profit target: 8%; Phase 2 profit target: 5%; Max Drawdown (static): 8%; Max Daily Drawdown ...: 4%",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "entry_price": {
-          "quote": "$200,000 $997.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
       },
-      "entry_price": 997
+      "dd_type": "EOD",
+      "target_pct": 6,
+      "split_pct": 90
     },
     {
-      "row_id": 686,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 698,
+      "category": "futures",
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 8000,
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-pro",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "source_url": "https://alpha-futures.com/terms-and-conditions",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dd_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "dll_usd": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro 8% is 8% then 5%; static max drawdown 8%; daily loss 4%; Bi-weekly requires a $100 minimum and 5 trading days for the first request.",
-          "url": "https://alphacapitalgroup.uk/product/alpha-pro"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
-      }
-    },
-    {
-      "row_id": 208,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dd_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "dll_usd": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: Profit Target 1 10.00% Profit Target 2 5.00% Max Loss 10.00% Max Daily Loss 5.00% Performance Split 80%",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
+      },
+      "dd_type": "EOD"
     }
   ]
 }
