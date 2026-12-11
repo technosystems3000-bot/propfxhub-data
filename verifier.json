@@ -1,941 +1,1363 @@
 {
   "role": "verifier",
-  "run_id": "20261211T173755-ftmo",
-  "finished_at": "2026-12-11T18:05:00Z",
+  "run_id": "20261211T183803-fundednext",
+  "finished_at": "2026-12-11T19:05:00Z",
   "status": "partial",
-  "notes": "Started 2026-12-11T17:37:55Z; finished 2026-12-11T18:05:00Z UTC. Total known programs: 25; programs written: 22; entry prices verified: 21. Cloud Chrome Browser Use succeeded on the first test call and was used first; no Firecrawl, web search, TinyFish, paid tools, login, or searcher.json. Official FTMO homepage, 1-Step Challenge pricing, Trading Objectives, Futures overview and Futures Trading Objectives & Rules were opened. CFD tabs/selectors: homepage 2-Step and currency controls; 1-Step pricing and all 10K/25K/50K/100K/200K cards; Instant pricing and all 5K/10K/25K/50K/100K cards. Futures selectors: Growth/Pro and 50K/100K/150K; rules selectors Growth/Pro and all sizes. 1-Step 100K automatic 20% offer is shown; coupon-based offers were not applied. The rendered CFD fee currency was EUR even with the USD control selected, so numeric entry prices preserve the displayed values and currency limitation is recorded here. 2-Step 100K showed €439 current and €540 crossed/list; entry_price uses the crossed/list value per instruction. 1-Step 200K and Instant values were read from the exact pricing cards. 1-Step Max Loss is official end-of-day trailing, mapped to allowed Dynamic; 2-Step is static; Instant is intraday balance-based trailing. Futures Growth/Pro pricing is monthly subscription pricing, with no activation fee shown; futures rules explicitly show EOD Trailing and size-specific fees/limits. Known rows 411, 412, 413 (Growth with blank platform) remain unresolved because the current page exposes Growth but does not expose a blank-platform configuration; two selector/page-source attempts were made and no exact blank-platform row could be established. Row 142 (Instant 200K) has no entry_price because the current Instant pricing tab and its page data expose only 5K/10K/25K/50K/100K; the pricing tab and source-data attempt were both made. Current platform-specific Growth/Pro rows 143-148 are written. No source conflicts remained unresolved for written values; current 1-Step page's Best Day Rule 50% is superseded by the rules-page consistency update for orders on/after 12 Oct 2026 and is not written as a field. Remaining limitation: FTMO's displayed CFD currency is EUR, and no explicit USD conversion was made.",
+  "notes": "Started 2026-12-11T18:38:03Z; finished 2026-12-11T19:05:00Z UTC. Total known programs: 34; programs written: 34; entry prices verified: 34. Cloud Chrome Browser Use succeeded on the first test call and was used first. No Firecrawl, web search, TinyFish, paid tools, login, or searcher.json. Official pages audited: https://fundednext.com/usa/cfds (Stellar 2-Step, 1-Step, Lite, Instant; every displayed size selector), https://fundednext.com/futures (Flex, Rapid Pro, Rapid Daily, Direct; every displayed size selector), and their rendered rule panels. Coupon-based offers were not applied to discount_pct: CFD codes DSTR and the displayed family promotions; Futures codes FNFLEX, RAPID and FNDIRECT. Entry prices use the displayed crossed/list price where a current promotional price was shown. CFD current page rendered Match-Trader as the platform while known rows identify the broader MT4/MT5/cTrader/Match-Trader platform set; this platform-source discrepancy remains a limitation. Futures Direct 100K/150K known rows include TradingView, while the rendered page explicitly showed NinjaTrader and Tradovate; this discrepancy is recorded rather than silently corrected. No discontinued rows listed. Written families: Stellar 2-Step (Phase 1 target 8%, Phase 2 5%), Stellar 1-Step (10%), Stellar Lite (Phase 1 8%, Phase 2 4%), Stellar Instant (no target; trailing drawdown), Flex, Rapid Pro, Rapid Daily and Direct. Fields omitted where the site did not publish an exact fee or a daily loss limit.",
   "discontinued": [],
-  "site_url": "https://ftmo.com/en/",
+  "site_url": "https://fundednext.com/",
   "programs": [
     {
-      "row_id": 591,
+      "row_id": 209,
       "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Instant Account",
-      "entry_price": 169,
-      "dd_type": "Intraday",
-      "dd_usd": 500,
-      "dll_usd": 150,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/#pricing-instant",
-      "evidence": {
-        "entry_price": {
-          "quote": "5K €169",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        },
-        "dd_type": {
-          "quote": "an intraday, balance-based trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "3% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "split_pct": {
-          "quote": "Rewards 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        }
-      }
-    },
-    {
-      "row_id": 138,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Instant Account",
-      "entry_price": 339,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "dll_usd": 300,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/#pricing-instant",
-      "evidence": {
-        "entry_price": {
-          "quote": "10K €339",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        },
-        "dd_type": {
-          "quote": "an intraday, balance-based trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "3% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "split_pct": {
-          "quote": "Rewards 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        }
-      }
-    },
-    {
-      "row_id": 139,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Instant Account",
-      "entry_price": 749,
-      "dd_type": "Intraday",
-      "dd_usd": 2500,
-      "dll_usd": 750,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/#pricing-instant",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K €749",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        },
-        "dd_type": {
-          "quote": "an intraday, balance-based trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "3% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "split_pct": {
-          "quote": "Rewards 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        }
-      }
-    },
-    {
-      "row_id": 140,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Instant Account",
-      "entry_price": 1499,
-      "dd_type": "Intraday",
-      "dd_usd": 5000,
-      "dll_usd": 1500,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/#pricing-instant",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K €1499",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        },
-        "dd_type": {
-          "quote": "an intraday, balance-based trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "3% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "split_pct": {
-          "quote": "Rewards 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        }
-      }
-    },
-    {
-      "row_id": 141,
-      "category": "forex",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Instant Account",
-      "entry_price": 2999,
-      "dd_type": "Intraday",
-      "dd_usd": 10000,
-      "dll_usd": 3000,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/#pricing-instant",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K €2999",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        },
-        "dd_type": {
-          "quote": "an intraday, balance-based trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "3% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "split_pct": {
-          "quote": "Rewards 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        }
-      }
-    },
-    {
-      "row_id": 142,
-      "category": "forex",
-      "size": 200000,
-      "type": "Direct",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Instant Account",
-      "dd_type": "Intraday",
-      "dd_usd": 20000,
-      "dll_usd": 6000,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/#pricing-instant",
-      "evidence": {
-        "dd_type": {
-          "quote": "an intraday, balance-based trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "3% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "split_pct": {
-          "quote": "Rewards 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/#pricing-instant"
-        }
-      }
-    },
-    {
-      "row_id": 133,
-      "category": "forex",
-      "size": 10000,
+      "size": 6000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 1-Step",
-      "entry_price": 79,
-      "dd_type": "Dynamic",
-      "dd_usd": 1000,
-      "dll_usd": 300,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/",
-      "evidence": {
-        "entry_price": {
-          "quote": "10K €79",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "dd_type": {
-          "quote": "an end-of-day trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Loss 3%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 10%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "split_pct": {
-          "quote": "Reward 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 134,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 1-Step",
-      "entry_price": 199,
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "dll_usd": 750,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/",
-      "evidence": {
-        "entry_price": {
-          "quote": "25K €199",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "dd_type": {
-          "quote": "an end-of-day trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Loss 3%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 10%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "split_pct": {
-          "quote": "Reward 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 135,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 1-Step",
-      "entry_price": 319,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "dll_usd": 1500,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K €319",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "dd_type": {
-          "quote": "an end-of-day trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Loss 3%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 10%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "split_pct": {
-          "quote": "Reward 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 136,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 1-Step",
-      "entry_price": 499,
-      "discount_pct": 20,
-      "dd_type": "Dynamic",
-      "dd_usd": 10000,
-      "dll_usd": 3000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K €399 €499",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "discount_pct": {
-          "quote": "20% Off Special deal on $100K 1-Step Challenge",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "dd_type": {
-          "quote": "an end-of-day trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Loss 3%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 10%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "split_pct": {
-          "quote": "Reward 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 137,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 1-Step",
-      "entry_price": 999,
-      "dd_type": "Dynamic",
-      "dd_usd": 20000,
-      "dll_usd": 6000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/1-step-challenge/",
-      "evidence": {
-        "entry_price": {
-          "quote": "200K €999",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "dd_type": {
-          "quote": "an end-of-day trailing limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dd_usd": {
-          "quote": "10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
-        },
-        "dll_usd": {
-          "quote": "Max Daily Loss 3%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "target_pct": {
-          "quote": "Profit Target 10%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        },
-        "split_pct": {
-          "quote": "Reward 90%",
-          "url": "https://ftmo.com/en/1-step-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 128,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 2-Step",
-      "entry_price": 89,
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 2-Step",
+      "entry_price": 49.99,
       "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/",
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
       "evidence": {
         "entry_price": {
-          "quote": "10K €89",
-          "url": "https://ftmo.com/en/"
+          "quote": "6K $49.99 $34.99",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_type": {
-          "quote": "The Maximum Loss rule establishes a static limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Amount ... 10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Maximum Loss Limit $600",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dll_usd": {
-          "quote": "Max Daily Loss 5%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Daily Loss Limit $300",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "target_pct": {
-          "quote": "10% for the FTMO Challenge; 5% for the Verification",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Phase 1 Profit Target $480; Phase 2 Profit Target $300",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "split_pct": {
-          "quote": "Up to 90%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
         }
       }
     },
     {
-      "row_id": 129,
+      "row_id": 210,
+      "category": "forex",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 2-Step",
+      "entry_price": 109.99,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "dll_usd": 750,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "15K $109.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $1,500",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $750",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $1,200; Phase 2 Profit Target $750",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 211,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 2-Step",
-      "entry_price": 250,
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 2-Step",
+      "entry_price": 189.99,
       "dd_type": "Static",
       "dd_usd": 2500,
       "dll_usd": 1250,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/",
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
       "evidence": {
         "entry_price": {
-          "quote": "25K €250",
-          "url": "https://ftmo.com/en/"
+          "quote": "25K $189.99",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_type": {
-          "quote": "The Maximum Loss rule establishes a static limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Amount ... 10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Maximum Loss Limit $2,500",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dll_usd": {
-          "quote": "Max Daily Loss 5%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Daily Loss Limit $1,250",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "target_pct": {
-          "quote": "10% for the FTMO Challenge; 5% for the Verification",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Phase 1 Profit Target $2,000; Phase 2 Profit Target $1,250",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "split_pct": {
-          "quote": "Up to 90%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
         }
       }
     },
     {
-      "row_id": 130,
+      "row_id": 212,
       "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 2-Step",
-      "entry_price": 345,
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 2-Step",
+      "entry_price": 269.99,
       "dd_type": "Static",
       "dd_usd": 5000,
       "dll_usd": 2500,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/",
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
       "evidence": {
         "entry_price": {
-          "quote": "50K €345",
-          "url": "https://ftmo.com/en/"
+          "quote": "50K $269.99",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_type": {
-          "quote": "The Maximum Loss rule establishes a static limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Amount ... 10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Maximum Loss Limit $5,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dll_usd": {
-          "quote": "Max Daily Loss 5%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Daily Loss Limit $2,500",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "target_pct": {
-          "quote": "10% for the FTMO Challenge; 5% for the Verification",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Phase 1 Profit Target $4,000; Phase 2 Profit Target $2,500",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "split_pct": {
-          "quote": "Up to 90%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
         }
       }
     },
     {
-      "row_id": 131,
+      "row_id": 213,
       "category": "forex",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 2-Step",
-      "entry_price": 540,
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 2-Step",
+      "entry_price": 529.99,
       "dd_type": "Static",
       "dd_usd": 10000,
       "dll_usd": 5000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/",
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
       "evidence": {
         "entry_price": {
-          "quote": "100K €439 €540",
-          "url": "https://ftmo.com/en/"
+          "quote": "100K $529.99",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_type": {
-          "quote": "The Maximum Loss rule establishes a static limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Amount ... 10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Maximum Loss Limit $10,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dll_usd": {
-          "quote": "Max Daily Loss 5%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Daily Loss Limit $5,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "target_pct": {
-          "quote": "10% for the FTMO Challenge; 5% for the Verification",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Phase 1 Profit Target $8,000; Phase 2 Profit Target $5,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "split_pct": {
-          "quote": "Up to 90%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
         }
       }
     },
     {
-      "row_id": 132,
+      "row_id": 214,
       "category": "forex",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT4 / MT5 / cTrader / DXtrade",
-      "variant_name": "FTMO Challenge 2-Step",
-      "entry_price": 1080,
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 2-Step",
+      "entry_price": 1049.99,
       "dd_type": "Static",
       "dd_usd": 20000,
       "dll_usd": 10000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/",
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
       "evidence": {
         "entry_price": {
-          "quote": "200K €1080",
-          "url": "https://ftmo.com/en/"
+          "quote": "200K $1049.99",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_type": {
-          "quote": "The Maximum Loss rule establishes a static limit",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dd_usd": {
-          "quote": "Maximum Loss Amount ... 10% of the Initial Simulated Capital",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Maximum Loss Limit $20,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "dll_usd": {
-          "quote": "Max Daily Loss 5%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Daily Loss Limit $10,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "target_pct": {
-          "quote": "10% for the FTMO Challenge; 5% for the Verification",
-          "url": "https://ftmo.com/en/trading-objectives/"
+          "quote": "Phase 1 Profit Target $16,000; Phase 2 Profit Target $10,000",
+          "url": "https://fundednext.com/usa/cfds"
         },
         "split_pct": {
-          "quote": "Up to 90%",
-          "url": "https://ftmo.com/en/"
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
         }
       }
     },
     {
-      "row_id": 143,
+      "row_id": 215,
+      "category": "forex",
+      "size": 6000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 1-Step",
+      "entry_price": 55.99,
+      "dd_type": "Static",
+      "dd_usd": 360,
+      "dll_usd": 180,
+      "target_pct": 10,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "6K $55.99 $44.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $360",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $180",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Profit Target $600",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 95%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 216,
+      "category": "forex",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 1-Step",
+      "entry_price": 119.99,
+      "dd_type": "Static",
+      "dd_usd": 900,
+      "dll_usd": 450,
+      "target_pct": 10,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "15K $119.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $900",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $450",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 95%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 217,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 1-Step",
+      "entry_price": 199.99,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "dll_usd": 750,
+      "target_pct": 10,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K $199.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $1,500",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $750",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Profit Target $2,500",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 95%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 218,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 1-Step",
+      "entry_price": 309.99,
+      "dd_type": "Static",
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 10,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K $309.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $3,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,500",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Profit Target $5,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 95%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 219,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 1-Step",
+      "entry_price": 549.99,
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 3000,
+      "target_pct": 10,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K $549.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $6,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $3,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Profit Target $10,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 95%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 220,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar 1-Step",
+      "entry_price": 1049.99,
+      "dd_type": "Static",
+      "dd_usd": 12000,
+      "dll_usd": 6000,
+      "target_pct": 10,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "200K $1049.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $12,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $6,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Profit Target $20,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 95%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 221,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Lite",
+      "entry_price": 32.99,
+      "dd_type": "Static",
+      "dd_usd": 400,
+      "dll_usd": 200,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "5K $32.99 $29.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $400",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $200",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $400; Phase 2 Profit Target $200",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 222,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Lite",
+      "entry_price": 59.99,
+      "dd_type": "Static",
+      "dd_usd": 800,
+      "dll_usd": 400,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "10K $59.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $800",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $400",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $800; Phase 2 Profit Target $400",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 223,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Lite",
+      "entry_price": 139.99,
+      "dd_type": "Static",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K $139.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $2,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $2,000; Phase 2 Profit Target $1,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 224,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Lite",
+      "entry_price": 229.99,
+      "dd_type": "Static",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K $229.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $4,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $2,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $4,000; Phase 2 Profit Target $2,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 225,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Lite",
+      "entry_price": 399.99,
+      "dd_type": "Static",
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K $399.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $8,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $4,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $8,000; Phase 2 Profit Target $4,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 226,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Lite",
+      "entry_price": 798.99,
+      "dd_type": "Static",
+      "dd_usd": 16000,
+      "dll_usd": 8000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "200K $798.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $16,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $8,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "target_pct": {
+          "quote": "Phase 1 Profit Target $16,000; Phase 2 Profit Target $8,000",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 227,
+      "category": "forex",
+      "size": 2000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Instant",
+      "entry_price": 59.99,
+      "dd_type": "Dynamic",
+      "dd_usd": 120,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "2K $59.99 $35.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Trailing",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $120",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 228,
+      "category": "forex",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Instant",
+      "entry_price": 149.99,
+      "dd_type": "Dynamic",
+      "dd_usd": 300,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "5K $149.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Trailing",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $300",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 229,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Instant",
+      "entry_price": 299.99,
+      "dd_type": "Dynamic",
+      "dd_usd": 600,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "10K $299.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Trailing",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $600",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 230,
+      "category": "forex",
+      "size": 20000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / Match-Trader",
+      "variant_name": "Stellar Instant",
+      "entry_price": 599.99,
+      "dd_type": "Dynamic",
+      "dd_usd": 1200,
+      "split_pct": 80,
+      "source_url": "https://fundednext.com/usa/cfds",
+      "evidence": {
+        "entry_price": {
+          "quote": "20K $599.99",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Trailing",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $1,200",
+          "url": "https://fundednext.com/usa/cfds"
+        },
+        "split_pct": {
+          "quote": "Reward Share Up to 80%",
+          "url": "https://fundednext.com/usa/cfds"
+        }
+      }
+    },
+    {
+      "row_id": 231,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Topstep/Tradovate-style futures platforms",
-      "variant_name": "Growth Evaluation",
-      "entry_price": 119,
-      "monthly_fee": 119,
-      "reset_fee": 159,
-      "dd_type": "Dynamic",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Flex Challenge",
+      "entry_price": 141.99,
+      "reset_fee": 82.99,
+      "dd_type": "EOD",
+      "dd_usd": 1500,
+      "target_pct": 5,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $50K $141.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $82.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $1,500",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $2,500",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 95%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 232,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Flex Challenge",
+      "entry_price": 273.99,
+      "reset_fee": 157.99,
+      "dd_type": "EOD",
+      "dd_usd": 2500,
+      "target_pct": 5,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $100K $273.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $157.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $2,500",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $5,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 95%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 233,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Flex Challenge",
+      "entry_price": 490.99,
+      "reset_fee": 284.99,
+      "dd_type": "EOD",
+      "dd_usd": 4000,
+      "target_pct": 5.333333333333334,
+      "split_pct": 95,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $150K $490.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $284.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $4,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $8,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 95%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 234,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Rapid Pro",
+      "entry_price": 125.99,
+      "reset_fee": 72.99,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25K $125.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $72.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $1,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 236,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Rapid Pro",
+      "entry_price": 299.99,
+      "reset_fee": 172.99,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $50K $299.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $172.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $2,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 238,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Rapid Pro",
+      "entry_price": 483.99,
+      "reset_fee": 287.99,
+      "dd_type": "EOD",
+      "dd_usd": 2500,
+      "target_pct": 5,
+      "split_pct": 90,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $100K $483.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $287.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $2,500",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $5,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 235,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Rapid Daily",
+      "entry_price": 125.99,
+      "reset_fee": 72.99,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25K $125.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee $72.99",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Max Loss Limit (EOD) $1,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $500",
+          "url": "https://fundednext.com/futures"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1,500",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 237,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Rapid Daily",
+      "entry_price": 299.99,
+      "reset_fee": 177.99,
+      "dd_type": "EOD",
       "dd_usd": 2000,
       "dll_usd": 1000,
       "target_pct": 6,
       "split_pct": 90,
-      "source_url": "https://ftmo.com/en/futures/",
+      "source_url": "https://fundednext.com/futures",
       "evidence": {
         "entry_price": {
-          "quote": "Account size $50K $119/mo",
-          "url": "https://ftmo.com/en/futures/"
-        },
-        "monthly_fee": {
-          "quote": "Monthly Fee $119/month",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Account $50K $299.99 list price",
+          "url": "https://fundednext.com/futures"
         },
         "reset_fee": {
-          "quote": "Reset Fee $159",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Reset Fee $177.99",
+          "url": "https://fundednext.com/futures"
         },
         "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
         },
         "dd_usd": {
-          "quote": "EOD Trailing $2,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dll_usd": {
-          "quote": "Soft $1,000 on Sim-Funded",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "split_pct": {
-          "quote": "Payout Ratio 90/10",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        }
-      }
-    },
-    {
-      "row_id": 145,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Topstep/Tradovate-style futures platforms",
-      "variant_name": "Growth Evaluation",
-      "entry_price": 169,
-      "monthly_fee": 169,
-      "reset_fee": 159,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/futures/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account size $100K $169/mo",
-          "url": "https://ftmo.com/en/futures/"
-        },
-        "monthly_fee": {
-          "quote": "Monthly Fee $169/month",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $159",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dd_usd": {
-          "quote": "EOD Trailing $3,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dll_usd": {
-          "quote": "Soft $2,000 on Sim-Funded",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "split_pct": {
-          "quote": "Payout Ratio 90/10",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        }
-      }
-    },
-    {
-      "row_id": 147,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Topstep/Tradovate-style futures platforms",
-      "variant_name": "Growth Evaluation",
-      "entry_price": 229,
-      "monthly_fee": 229,
-      "reset_fee": 219,
-      "dd_type": "Dynamic",
-      "dd_usd": 4500,
-      "dll_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/futures/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account size $150K $229/mo",
-          "url": "https://ftmo.com/en/futures/"
-        },
-        "monthly_fee": {
-          "quote": "Monthly Fee $229/month",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $219",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dd_usd": {
-          "quote": "EOD Trailing $4,500",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dll_usd": {
-          "quote": "Soft $3,000 on Sim-Funded",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "split_pct": {
-          "quote": "Payout Ratio 90/10",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        }
-      }
-    },
-    {
-      "row_id": 144,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Topstep/Tradovate-style futures platforms",
-      "variant_name": "Pro Evaluation",
-      "entry_price": 139,
-      "monthly_fee": 139,
-      "reset_fee": 129,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://ftmo.com/en/futures/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account size $50K $139/mo",
-          "url": "https://ftmo.com/en/futures/"
-        },
-        "monthly_fee": {
-          "quote": "Monthly Fee $139/month",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $129",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "dd_usd": {
-          "quote": "EOD Trailing $3,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Max Loss Limit (EOD) $2,000",
+          "url": "https://fundednext.com/futures"
         },
         "dll_usd": {
           "quote": "Daily Loss Limit $1,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "url": "https://fundednext.com/futures"
         },
         "target_pct": {
           "quote": "Profit Target $3,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "url": "https://fundednext.com/futures"
         },
         "split_pct": {
-          "quote": "Payout Ratio 90/10",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
         }
       }
     },
     {
-      "row_id": 146,
+      "row_id": 239,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Topstep/Tradovate-style futures platforms",
-      "variant_name": "Pro Evaluation",
-      "entry_price": 199,
-      "monthly_fee": 199,
-      "reset_fee": 189,
-      "dd_type": "Dynamic",
-      "dd_usd": 4500,
-      "dll_usd": 1500,
-      "target_pct": 6,
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Rapid Daily",
+      "entry_price": 483.99,
+      "reset_fee": 287.99,
+      "dd_type": "EOD",
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "target_pct": 5,
       "split_pct": 90,
-      "source_url": "https://ftmo.com/en/futures/",
+      "source_url": "https://fundednext.com/futures",
       "evidence": {
         "entry_price": {
-          "quote": "Account size $100K $199/mo",
-          "url": "https://ftmo.com/en/futures/"
-        },
-        "monthly_fee": {
-          "quote": "Monthly Fee $199/month",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Account $100K $483.99 list price",
+          "url": "https://fundednext.com/futures"
         },
         "reset_fee": {
-          "quote": "Reset Fee $189",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Reset Fee $287.99",
+          "url": "https://fundednext.com/futures"
         },
         "dd_type": {
-          "quote": "EOD Trailing",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Max Loss Limit (EOD)",
+          "url": "https://fundednext.com/futures"
         },
         "dd_usd": {
-          "quote": "EOD Trailing $4,500",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Max Loss Limit (EOD) $2,500",
+          "url": "https://fundednext.com/futures"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit $1,500",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Daily Loss Limit $1,250",
+          "url": "https://fundednext.com/futures"
         },
         "target_pct": {
-          "quote": "Profit Target $6,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Profit Target $5,000",
+          "url": "https://fundednext.com/futures"
         },
         "split_pct": {
-          "quote": "Payout Ratio 90/10",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
         }
       }
     },
     {
-      "row_id": 148,
+      "row_id": 240,
       "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Topstep/Tradovate-style futures platforms",
-      "variant_name": "Pro Evaluation",
-      "entry_price": 269,
-      "monthly_fee": 269,
-      "reset_fee": 259,
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 2000,
-      "target_pct": 6,
+      "size": 50000,
+      "type": "Direct",
+      "platform": "NinjaTrader / Tradovate",
+      "variant_name": "Direct Funded",
+      "entry_price": 284.99,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
       "split_pct": 90,
-      "source_url": "https://ftmo.com/en/futures/",
+      "source_url": "https://fundednext.com/futures",
       "evidence": {
         "entry_price": {
-          "quote": "Account size $150K $269/mo",
-          "url": "https://ftmo.com/en/futures/"
-        },
-        "monthly_fee": {
-          "quote": "Monthly Fee $269/month",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "reset_fee": {
-          "quote": "Reset Fee $259",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Account $50K $284.99 list price",
+          "url": "https://fundednext.com/futures"
         },
         "dd_type": {
           "quote": "EOD Trailing",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "url": "https://fundednext.com/futures"
         },
         "dd_usd": {
-          "quote": "EOD Trailing $6,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Maximum Loss Limit $2,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $1,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 592,
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "NinjaTrader / Tradovate / TradingView",
+      "variant_name": "Direct Funded",
+      "entry_price": 584.99,
+      "dd_type": "EOD",
+      "dd_usd": 3500,
+      "dll_usd": 2000,
+      "split_pct": 90,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $100K $584.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "EOD Trailing",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $3,500",
+          "url": "https://fundednext.com/futures"
         },
         "dll_usd": {
           "quote": "Daily Loss Limit $2,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "url": "https://fundednext.com/futures"
         },
         "split_pct": {
-          "quote": "Payout Ratio 90/10",
-          "url": "https://ftmo.com/en/futures/trading-objectives-and-rules/"
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
+        }
+      }
+    },
+    {
+      "row_id": 593,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "NinjaTrader / Tradovate / TradingView",
+      "variant_name": "Direct Funded",
+      "entry_price": 754.99,
+      "dd_type": "EOD",
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 90,
+      "source_url": "https://fundednext.com/futures",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $150K $754.99 list price",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_type": {
+          "quote": "EOD Trailing",
+          "url": "https://fundednext.com/futures"
+        },
+        "dd_usd": {
+          "quote": "Maximum Loss Limit $5,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "dll_usd": {
+          "quote": "Daily Loss Limit $3,000",
+          "url": "https://fundednext.com/futures"
+        },
+        "split_pct": {
+          "quote": "Reward Share 90%",
+          "url": "https://fundednext.com/futures"
         }
       }
     }
