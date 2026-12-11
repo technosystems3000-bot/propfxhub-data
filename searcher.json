@@ -1,237 +1,881 @@
 {
   "role": "searcher",
-  "run_id": "20261211T041624-topstep",
-  "finished_at": "2026-12-11T04:30:00Z",
-  "status": "partial",
-  "notes": "Audited only current run/company from tasks.json. Catalog: permanent Challenges $500/$1.5K/$3K/$6K/$9K; Best Trading Combine $5K/$10K/$20K/$25K/$50K; Trading Combine $50K/$100K/$150K Standard and No Activation Fee paths; Topstep Labs permanent $25K Static, $50K Static MLL, $100K Static MLL, $150K Static MLL, $250K Freedom. Current Starter/Launchpad offers are eligibility-restricted to new/qualifying traders and were noted but not added as general catalog rows. Labs $1.5K/$3K/$6K known rows are discontinued: official Labs page says past drops are no longer on sale. Unresolved entry_price: row_id 3,4,5,6 (100K/150K Trading Combine prices not exposed on the product page/configurator; tried topstep-prop, no-activation-fee, dashboard register and official pricing table); row_id 8 and discovered Labs $25K/$50K (official Labs page shows the current products and rules but not a purchase-page price in the rendered public card; official help text was not used for entry_price under the strict source rule). Current coupon/promotion: official dashboard displays a referral offer for 50% off the next purchase; no code, dates or eligible program matrix was exposed, so it was not applied. Browser test: cua.getState succeeded; Chrome opened topstep.com and rendered homepage, Challenges, Topstep Prop, Labs, No Activation Fee and dashboard register. Browser used first; official embedded page JSON was used for Best Trading Combine; official web search was used only to locate official help/blog pages; shell curl/API inspection was attempted after the dashboard configurator rendered blank and API returned Unauthorized. Tools by family: Challenges and Best Trading Combine—cloud browser; Trading Combine—cloud browser plus official help-center pages; Labs—cloud browser plus official Labs/help-center pages. Recovery: exact product pages, selector/embedded data, dashboard/configurator, and official help pages were tried. Limitations: no login, no purchase, no email submission; no verifier.json read; no non-official sources used. Started_at: 2026-12-11T04:16:24Z UTC. Finished_at: 2026-12-11T04:30:00Z UTC.",
-  "discontinued": [
-    {
-      "row_id": 11,
-      "quote": "Past drops are no longer on sale; vote for the ones you want back.",
-      "url": "https://www.topstep.com/labs"
-    },
-    {
-      "row_id": 10,
-      "quote": "Past drops are no longer on sale; vote for the ones you want back.",
-      "url": "https://www.topstep.com/labs"
-    },
-    {
-      "row_id": 12,
-      "quote": "Past drops are no longer on sale; vote for the ones you want back.",
-      "url": "https://www.topstep.com/labs"
-    }
-  ],
-  "site_url": "https://www.topstep.com",
+  "run_id": "20261211T094145-tradeify",
+  "status": "ok",
+  "notes": "Audited only current run/company from tasks.json. Current catalog on official Tradeify pricing page: Growth Evaluation 25K/50K/100K/150K; Select Evaluation 25K/50K/100K/150K with 30%, 40%, and 50% consistency selectors plus Select 300K 40%; Lightning Funded 25K/50K/100K/150K; Inter Miami Tradovate 10K/25K/50K with Soft and No DLL selectors. Platform selectors opened: Tradeify Terminal (shown SOLD OUT), Tradovate, WealthCharts, and Rithmic / Tradesea; the assigned rows use the exact platform strings from tasks.json. Post-pass Funded cards are not separately listed as purchasable products. Separate linked brands Tradeify Perps and Tradeify FX were not included because this assignment is Tradeify futures. Known programs: 24; programs written: 27; programs with verified entry_price: 27. Unresolved: none for current listed configurations. Source conflicts: the official Help Center 300K article states $570, while the live official pricing page shows $525; live exact pricing page wins. The Miami Help Center has older/list variants that conflict with live pricing (for example 10K soft DLL $126 vs live $113); live exact pricing page wins. Growth 25K reset display shows $70 and a second $60 promotional figure; recorded list reset fee $70 and noted the ambiguity. Active coupon: code DEC gives 30% off, displayed on the official page as ending 31 December 2026, 11:59PM EST; coupon discount was not written to discount_pct because it requires a code. Tools: cloud Chrome/Browser Use first (getState succeeded; official site and all pricing selectors rendered); official Help Center pages for Growth, Select, Select 300K, Lightning, and Miami rules; GitHub connector for task/schema/delivery. No Firecrawl or other fallback was needed. No login, purchase, or form submission. No verifier.json read. Started_at: 2026-12-11T09:41:45Z UTC.",
+  "discontinued": [],
+  "site_url": "https://tradeify.co/",
   "programs": [
     {
-      "row_id": 671,
+      "row_id": 13,
       "category": "futures",
-      "size": 500,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep — $500 Challenge",
-      "dd_type": "Static",
-      "entry_price": 49,
-      "activation_fee": 0,
-      "dd_usd": 200,
-      "split_pct": 100,
-      "source_url": "https://www.topstep.com/challenges",
-      "evidence": {
-        "entry_price": {
-          "quote": "$500 Challenge: one-time fee $49; Fails at −$200; Pass at $500; Max contracts 1 Mini / 10 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "dd_type": {
-          "quote": "Maximum Loss Limit: Static. It doesn't trail.",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "dd_usd": {
-          "quote": "$500 Challenge: one-time fee $49; Fails at −$200; Pass at $500; Max contracts 1 Mini / 10 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "activation_fee": {
-          "quote": "Payout Round activation fee: Free",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "split_pct": {
-          "quote": "Keep 100 percent of their Challenge payout",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        }
-      }
-    },
-    {
-      "row_id": 703,
-      "category": "futures",
-      "size": 1500,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Challenge — $1.5K",
-      "dd_type": "Static",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "dd_type": "EOD",
       "entry_price": 99,
       "activation_fee": 0,
-      "dd_usd": 500,
-      "split_pct": 100,
-      "source_url": "https://www.topstep.com/challenges",
-      "evidence": {
-        "entry_price": {
-          "quote": "$1.5K Challenge: one-time fee $99; Fails at −$500; Pass at $1,500; Max contracts 2 Minis / 20 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "dd_type": {
-          "quote": "Maximum Loss Limit: Static. It doesn't trail.",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "dd_usd": {
-          "quote": "$1.5K Challenge: one-time fee $99; Fails at −$500; Pass at $1,500; Max contracts 2 Minis / 20 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "activation_fee": {
-          "quote": "Payout Round activation fee: Free",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "split_pct": {
-          "quote": "Keep 100 percent of their Challenge payout",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 3000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Challenge — $3K",
-      "dd_type": "Static",
-      "entry_price": 199,
-      "activation_fee": 0,
+      "reset_fee": 70,
       "dd_usd": 1000,
-      "split_pct": 100,
-      "source_url": "https://www.topstep.com/challenges",
+      "dll_usd": 600,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
       "evidence": {
         "entry_price": {
-          "quote": "$3K Challenge: one-time fee $199; Fails at −$1,000; Pass at $3,000; Max contracts 5 Minis / 50 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "dd_type": {
-          "quote": "Maximum Loss Limit: Static. It doesn't trail.",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "dd_usd": {
-          "quote": "$3K Challenge: one-time fee $199; Fails at −$1,000; Pass at $3,000; Max contracts 5 Minis / 50 Micros",
-          "url": "https://www.topstep.com/challenges"
+          "quote": "25K Growth Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit $600; Reset Fee $70; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
         },
         "activation_fee": {
-          "quote": "Payout Round activation fee: Free",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
+          "quote": "25K Growth Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit $600; Reset Fee $70; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
         },
-        "split_pct": {
-          "quote": "Keep 100 percent of their Challenge payout",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 6000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Challenge — $6K",
-      "dd_type": "Static",
-      "entry_price": 399,
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "split_pct": 100,
-      "source_url": "https://www.topstep.com/challenges",
-      "evidence": {
-        "entry_price": {
-          "quote": "$6K Challenge: one-time fee $399; Fails at −$2,000; Pass at $6,000; Max contracts 10 Minis / 100 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "dd_type": {
-          "quote": "Maximum Loss Limit: Static. It doesn't trail.",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
+        "reset_fee": {
+          "quote": "25K Growth Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit $600; Reset Fee $70; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
         },
         "dd_usd": {
-          "quote": "$6K Challenge: one-time fee $399; Fails at −$2,000; Pass at $6,000; Max contracts 10 Minis / 100 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "activation_fee": {
-          "quote": "Payout Round activation fee: Free",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "split_pct": {
-          "quote": "Keep 100 percent of their Challenge payout",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        }
-      }
-    },
-    {
-      "row_id": 672,
-      "category": "futures",
-      "size": 9000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep — $9K Challenge",
-      "dd_type": "Static",
-      "entry_price": 599,
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "split_pct": 100,
-      "source_url": "https://www.topstep.com/challenges",
-      "evidence": {
-        "entry_price": {
-          "quote": "$9K Challenge: one-time fee $599; Fails at −$3,000; Pass at $9,000; Max contracts 15 Minis / 150 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "dd_type": {
-          "quote": "Maximum Loss Limit: Static. It doesn't trail.",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "dd_usd": {
-          "quote": "$9K Challenge: one-time fee $599; Fails at −$3,000; Pass at $9,000; Max contracts 15 Minis / 150 Micros",
-          "url": "https://www.topstep.com/challenges"
-        },
-        "activation_fee": {
-          "quote": "Payout Round activation fee: Free",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        },
-        "split_pct": {
-          "quote": "Keep 100 percent of their Challenge payout",
-          "url": "https://help.topstep.com/en/articles/18466040-topstep-challenges"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "$5K Best Trading Combine",
-      "dd_type": "Static",
-      "entry_price": 79,
-      "dd_usd": 300,
-      "split_pct": 80,
-      "source_url": "https://www.topstep.com/topstep-prop",
-      "evidence": {
-        "entry_price": {
-          "quote": "$5K Best Trading Combine: price $79; Profit Target $600; Max Loss Limit $300 Static; Max contracts 3 mini / 30 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: $300 Static / $600 Static / $1,000 Static / $1,500 Static / $3,000 Static",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_usd": {
-          "quote": "$5K Best Trading Combine: price $79; Profit Target $600; Max Loss Limit $300 Static; Max contracts 3 mini / 30 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
+          "quote": "25K Growth Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit $600; Reset Fee $70; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
         },
         "dll_usd": {
-          "quote": "Daily Loss Limit: None",
-          "url": "https://www.topstep.com/topstep-prop"
+          "quote": "25K Growth Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit $600; Reset Fee $70; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "25K Growth Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit $600; Reset Fee $70; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 14,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 145,
+      "activation_fee": 0,
+      "reset_fee": 95,
+      "dd_usd": 2000,
+      "dll_usd": 1250,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Growth Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit $1,250; Reset Fee $95; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "50K Growth Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit $1,250; Reset Fee $95; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "50K Growth Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit $1,250; Reset Fee $95; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "50K Growth Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit $1,250; Reset Fee $95; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "50K Growth Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit $1,250; Reset Fee $95; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "50K Growth Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit $1,250; Reset Fee $95; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 15,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 255,
+      "activation_fee": 0,
+      "reset_fee": 169,
+      "dd_usd": 3500,
+      "dll_usd": 2500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Growth Evaluation: $255 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,500; Daily Loss Limit $2,500; Reset Fee $169; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "100K Growth Evaluation: $255 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,500; Daily Loss Limit $2,500; Reset Fee $169; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "100K Growth Evaluation: $255 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,500; Daily Loss Limit $2,500; Reset Fee $169; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "100K Growth Evaluation: $255 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,500; Daily Loss Limit $2,500; Reset Fee $169; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "100K Growth Evaluation: $255 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,500; Daily Loss Limit $2,500; Reset Fee $169; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "100K Growth Evaluation: $255 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,500; Daily Loss Limit $2,500; Reset Fee $169; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 16,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 369,
+      "activation_fee": 0,
+      "reset_fee": 229,
+      "dd_usd": 5000,
+      "dll_usd": 3750,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Growth Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $5,000; Daily Loss Limit $3,750; Reset Fee $229; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "150K Growth Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $5,000; Daily Loss Limit $3,750; Reset Fee $229; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "150K Growth Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $5,000; Daily Loss Limit $3,750; Reset Fee $229; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "150K Growth Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $5,000; Daily Loss Limit $3,750; Reset Fee $229; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "150K Growth Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $5,000; Daily Loss Limit $3,750; Reset Fee $229; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "150K Growth Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $5,000; Daily Loss Limit $3,750; Reset Fee $229; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 26,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "dd_type": "EOD",
+      "entry_price": 345,
+      "dd_usd": 1000,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Funded: $345 one time payment; Daily Loss Limit None; Max Drawdown (EOD) $1,000",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "25K Funded: $345 one time payment; Daily Loss Limit None; Max Drawdown (EOD) $1,000",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 27,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "dd_type": "EOD",
+      "entry_price": 492,
+      "dd_usd": 2000,
+      "dll_usd": 1250,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Funded: $492 one time payment; Daily Loss Limit $1,250; Max Drawdown (EOD) $2,000",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "50K Funded: $492 one time payment; Daily Loss Limit $1,250; Max Drawdown (EOD) $2,000",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "50K Funded: $492 one time payment; Daily Loss Limit $1,250; Max Drawdown (EOD) $2,000",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 28,
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "dd_type": "EOD",
+      "entry_price": 660,
+      "dd_usd": 3500,
+      "dll_usd": 2250,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Funded: $660 one time payment; Daily Loss Limit $2,250; Max Drawdown (EOD) $3,500",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "100K Funded: $660 one time payment; Daily Loss Limit $2,250; Max Drawdown (EOD) $3,500",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "100K Funded: $660 one time payment; Daily Loss Limit $2,250; Max Drawdown (EOD) $3,500",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 29,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "dd_type": "EOD",
+      "entry_price": 796,
+      "dd_usd": 5250,
+      "dll_usd": 3000,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Funded: $796 one time payment; Daily Loss Limit $3,000; Max Drawdown (EOD) $5,250",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "150K Funded: $796 one time payment; Daily Loss Limit $3,000; Max Drawdown (EOD) $5,250",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "150K Funded: $796 one time payment; Daily Loss Limit $3,000; Max Drawdown (EOD) $5,250",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 710,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 99,
+      "activation_fee": 0,
+      "reset_fee": 69,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $69; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $69; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "25K Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $69; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $69; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "25K Evaluation: $99 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $69; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 17,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 109,
+      "activation_fee": 0,
+      "reset_fee": 75,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation: $109 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $75; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation: $109 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $75; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "25K Evaluation: $109 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $75; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation: $109 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $75; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "25K Evaluation: $109 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $75; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 22,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "dd_type": "EOD",
+      "entry_price": 135,
+      "activation_fee": 0,
+      "reset_fee": 90,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation: $135 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $90; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation: $135 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $90; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "25K Evaluation: $135 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $90; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation: $135 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $90; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "25K Evaluation: $135 one time payment; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Reset Fee $90; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 711,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 145,
+      "activation_fee": 0,
+      "reset_fee": 105,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $105; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $105; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $105; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $105; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "50K Evaluation: $145 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $105; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 18,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 174,
+      "activation_fee": 0,
+      "reset_fee": 119,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation: $174 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $119; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation: $174 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $119; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation: $174 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $119; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation: $174 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $119; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "50K Evaluation: $174 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $119; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 23,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "dd_type": "EOD",
+      "entry_price": 216,
+      "activation_fee": 0,
+      "reset_fee": 152,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation: $216 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $152; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation: $216 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $152; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation: $216 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $152; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation: $216 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $152; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "50K Evaluation: $216 one time payment; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Reset Fee $152; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 708,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 229,
+      "activation_fee": 0,
+      "reset_fee": 164,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation: $229 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $164; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation: $229 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $164; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation: $229 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $164; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "100K Evaluation: $229 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $164; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "100K Evaluation: $229 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $164; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 19,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 265,
+      "activation_fee": 0,
+      "reset_fee": 169,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation: $265 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $169; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation: $265 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $169; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation: $265 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $169; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "100K Evaluation: $265 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $169; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "100K Evaluation: $265 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $169; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 24,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "dd_type": "EOD",
+      "entry_price": 329,
+      "activation_fee": 0,
+      "reset_fee": 230,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation: $329 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $230; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation: $329 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $230; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation: $329 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $230; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "100K Evaluation: $329 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $230; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "100K Evaluation: $329 one time payment; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Reset Fee $230; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 709,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 319,
+      "activation_fee": 0,
+      "reset_fee": 225,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Evaluation: $319 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $225; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "150K Evaluation: $319 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $225; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "150K Evaluation: $319 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $225; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "150K Evaluation: $319 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $225; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "150K Evaluation: $319 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $225; Consistency 30%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 20,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 369,
+      "activation_fee": 0,
+      "reset_fee": 239,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $239; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "150K Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $239; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "150K Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $239; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "150K Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $239; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "150K Evaluation: $369 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $239; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 25,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "dd_type": "EOD",
+      "entry_price": 459,
+      "activation_fee": 0,
+      "reset_fee": 319,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Evaluation: $459 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $319; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "150K Evaluation: $459 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $319; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "reset_fee": {
+          "quote": "150K Evaluation: $459 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $319; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "150K Evaluation: $459 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $319; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "150K Evaluation: $459 one time payment; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Reset Fee $319; Consistency 50% Add-on; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 21,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "dd_type": "EOD",
+      "entry_price": 525,
+      "activation_fee": 0,
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "300K Evaluation: $525 one time payment; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Reset Fee N/A; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "300K Evaluation: $525 one time payment; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Reset Fee N/A; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "300K Evaluation: $525 one time payment; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Reset Fee N/A; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "300K Evaluation: $525 one time payment; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Reset Fee N/A; Consistency 40%; Activation Fee None",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 675,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "dd_type": "Static",
+      "entry_price": 113,
+      "activation_fee": 0,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "10K Evaluation: $113 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type Soft; Daily Loss Limit $300; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "10K Evaluation: $113 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type Soft; Daily Loss Limit $300; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "10K Evaluation: $113 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type Soft; Daily Loss Limit $300; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "10K Evaluation: $113 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type Soft; Daily Loss Limit $300; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "10K Evaluation: $113 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type Soft; Daily Loss Limit $300; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "split_pct": {
-          "quote": "Profit Split: 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
+          "quote": "10K Evaluation: $113 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type Soft; Daily Loss Limit $300; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 676,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "dd_type": "Static",
+      "entry_price": 219,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation: $219 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type Soft; Daily Loss Limit $600; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation: $219 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type Soft; Daily Loss Limit $600; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation: $219 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type Soft; Daily Loss Limit $600; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "25K Evaluation: $219 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type Soft; Daily Loss Limit $600; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "25K Evaluation: $219 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type Soft; Daily Loss Limit $600; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "split_pct": {
+          "quote": "25K Evaluation: $219 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type Soft; Daily Loss Limit $600; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "row_id": 677,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "dd_type": "Static",
+      "entry_price": 376,
+      "activation_fee": 0,
+      "dd_usd": 1500,
+      "dll_usd": 900,
+      "target_pct": 7,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation: $376 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type Soft; Daily Loss Limit $900; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation: $376 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type Soft; Daily Loss Limit $900; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation: $376 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type Soft; Daily Loss Limit $900; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dll_usd": {
+          "quote": "50K Evaluation: $376 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type Soft; Daily Loss Limit $900; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "50K Evaluation: $376 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type Soft; Daily Loss Limit $900; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "split_pct": {
+          "quote": "50K Evaluation: $376 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type Soft; Daily Loss Limit $900; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         }
       }
     },
@@ -239,67 +883,35 @@
       "category": "futures",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "$10K Best Trading Combine",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
       "dd_type": "Static",
-      "entry_price": 159,
-      "dd_usd": 600,
+      "entry_price": 191,
+      "activation_fee": 0,
+      "dd_usd": 500,
+      "target_pct": 10,
       "split_pct": 80,
-      "source_url": "https://www.topstep.com/topstep-prop",
+      "source_url": "https://tradeify.co/#pricing",
       "evidence": {
         "entry_price": {
-          "quote": "$10K Best Trading Combine: price $159; Profit Target $1,200; Max Loss Limit $600 Static; Max contracts 4 mini / 40 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
+          "quote": "10K Evaluation: $191 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type None; Daily Loss Limit None; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
-        "dd_type": {
-          "quote": "Max Loss Limit: $300 Static / $600 Static / $1,000 Static / $1,500 Static / $3,000 Static",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_usd": {
-          "quote": "$10K Best Trading Combine: price $159; Profit Target $1,200; Max Loss Limit $600 Static; Max contracts 4 mini / 40 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: None",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "split_pct": {
-          "quote": "Profit Split: 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 20000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "$20K Best Trading Combine",
-      "dd_type": "Static",
-      "entry_price": 267,
-      "dd_usd": 1000,
-      "split_pct": 80,
-      "source_url": "https://www.topstep.com/topstep-prop",
-      "evidence": {
-        "entry_price": {
-          "quote": "$20K Best Trading Combine: price $267; Profit Target $2,000; Max Loss Limit $1,000 Static; Max contracts 5 mini / 50 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: $300 Static / $600 Static / $1,000 Static / $1,500 Static / $3,000 Static",
-          "url": "https://www.topstep.com/topstep-prop"
+        "activation_fee": {
+          "quote": "10K Evaluation: $191 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type None; Daily Loss Limit None; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "dd_usd": {
-          "quote": "$20K Best Trading Combine: price $267; Profit Target $2,000; Max Loss Limit $1,000 Static; Max contracts 5 mini / 50 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
+          "quote": "10K Evaluation: $191 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type None; Daily Loss Limit None; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: None",
-          "url": "https://www.topstep.com/topstep-prop"
+        "target_pct": {
+          "quote": "10K Evaluation: $191 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type None; Daily Loss Limit None; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "split_pct": {
-          "quote": "Profit Split: 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
+          "quote": "10K Evaluation: $191 per evaluation; Profit Target $1,000; Static Drawdown $500; DLL Type None; Daily Loss Limit None; Max Contracts 10 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         }
       }
     },
@@ -307,554 +919,74 @@
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "$25K Best Trading Combine",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
       "dd_type": "Static",
-      "entry_price": 399,
+      "entry_price": 368,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/#pricing",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation: $368 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type None; Daily Loss Limit None; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation: $368 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type None; Daily Loss Limit None; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation: $368 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type None; Daily Loss Limit None; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "target_pct": {
+          "quote": "25K Evaluation: $368 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type None; Daily Loss Limit None; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        },
+        "split_pct": {
+          "quote": "25K Evaluation: $368 per evaluation; Profit Target $2,000; Static Drawdown $1,000; DLL Type None; Daily Loss Limit None; Max Contracts 20 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
+        }
+      }
+    },
+    {
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "dd_type": "Static",
+      "entry_price": 628,
+      "activation_fee": 0,
       "dd_usd": 1500,
+      "target_pct": 7,
       "split_pct": 80,
-      "source_url": "https://www.topstep.com/topstep-prop",
+      "source_url": "https://tradeify.co/#pricing",
       "evidence": {
         "entry_price": {
-          "quote": "$25K Best Trading Combine: price $399; Profit Target $3,000; Max Loss Limit $1,500 Static; Max contracts 5 mini / 50 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: $300 Static / $600 Static / $1,000 Static / $1,500 Static / $3,000 Static",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_usd": {
-          "quote": "$25K Best Trading Combine: price $399; Profit Target $3,000; Max Loss Limit $1,500 Static; Max contracts 5 mini / 50 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: None",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "split_pct": {
-          "quote": "Profit Split: 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "$50K Best Trading Combine",
-      "dd_type": "Static",
-      "entry_price": 799,
-      "dd_usd": 3000,
-      "split_pct": 80,
-      "source_url": "https://www.topstep.com/topstep-prop",
-      "evidence": {
-        "entry_price": {
-          "quote": "$50K Best Trading Combine: price $799; Profit Target $6,000; Max Loss Limit $3,000 Static; Max contracts 7 mini / 70 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_type": {
-          "quote": "Max Loss Limit: $300 Static / $600 Static / $1,000 Static / $1,500 Static / $3,000 Static",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dd_usd": {
-          "quote": "$50K Best Trading Combine: price $799; Profit Target $6,000; Max Loss Limit $3,000 Static; Max contracts 7 mini / 70 micro; Daily Loss Limit None; Consistency Rule None; Profit Split 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit: None",
-          "url": "https://www.topstep.com/topstep-prop"
-        },
-        "split_pct": {
-          "quote": "Profit Split: 80 / 20",
-          "url": "https://www.topstep.com/topstep-prop"
-        }
-      }
-    },
-    {
-      "row_id": 1,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — Standard Path",
-      "dd_type": "Dynamic",
-      "activation_fee": 149,
-      "monthly_fee": 49,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/no-activation-fee",
-      "evidence": {
-        "activation_fee": {
-          "quote": "Get funded: Pay $149 (Standard).",
-          "url": "https://www.topstep.com/no-activation-fee"
-        },
-        "dd_type": {
-          "quote": "Trailing: Rises as your end-of-day balance grows. Never moves down.",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dd_usd": {
-          "quote": "Parameters at a glance: 50K Maximum Loss Limit $2,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit (optional) $1,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 on a $50,000 starting balance",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "split_pct": {
-          "quote": "90/10 profit split — you keep 90%",
-          "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
-        },
-        "entry_price": {
-          "quote": "50K: Standard Path $49/month",
-          "url": "https://www.topstep.com/no-activation-fee"
-        }
-      },
-      "entry_price": 49
-    },
-    {
-      "row_id": 2,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — No Activation Fee Path",
-      "dd_type": "Dynamic",
-      "activation_fee": 0,
-      "monthly_fee": 95,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/no-activation-fee",
-      "evidence": {
-        "activation_fee": {
-          "quote": "Get funded: Pay $0 (No Activation Fee).",
-          "url": "https://www.topstep.com/no-activation-fee"
-        },
-        "dd_type": {
-          "quote": "Trailing: Rises as your end-of-day balance grows. Never moves down.",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dd_usd": {
-          "quote": "Parameters at a glance: 50K Maximum Loss Limit $2,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit (optional) $1,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "target_pct": {
-          "quote": "Profit Target $3,000 on a $50,000 starting balance",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "split_pct": {
-          "quote": "90/10 profit split — you keep 90%",
-          "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
-        },
-        "entry_price": {
-          "quote": "50K: No Activation Fee Path $95/month",
-          "url": "https://www.topstep.com/no-activation-fee"
-        }
-      },
-      "entry_price": 95
-    },
-    {
-      "row_id": 3,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — Standard Path",
-      "dd_type": "Dynamic",
-      "activation_fee": 149,
-      "dd_usd": 3000,
-      "dll_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
-      "evidence": {
-        "activation_fee": {
-          "quote": "Get funded: Pay $149 (Standard).",
-          "url": "https://www.topstep.com/no-activation-fee"
-        },
-        "dd_type": {
-          "quote": "Trailing: Rises as your end-of-day balance grows. Never moves down.",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dd_usd": {
-          "quote": "Parameters at a glance: 100K Maximum Loss Limit $3,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit (optional) $2,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000 on a $100,000 starting balance",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "split_pct": {
-          "quote": "90/10 profit split — you keep 90%",
-          "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
-        }
-      }
-    },
-    {
-      "row_id": 4,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — No Activation Fee Path",
-      "dd_type": "Dynamic",
-      "activation_fee": 0,
-      "dd_usd": 3000,
-      "dll_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
-      "evidence": {
-        "activation_fee": {
-          "quote": "Get funded: Pay $0 (No Activation Fee).",
-          "url": "https://www.topstep.com/no-activation-fee"
-        },
-        "dd_type": {
-          "quote": "Trailing: Rises as your end-of-day balance grows. Never moves down.",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dd_usd": {
-          "quote": "Parameters at a glance: 100K Maximum Loss Limit $3,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit (optional) $2,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "target_pct": {
-          "quote": "Profit Target $6,000 on a $100,000 starting balance",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "split_pct": {
-          "quote": "90/10 profit split — you keep 90%",
-          "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
-        }
-      }
-    },
-    {
-      "row_id": 5,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — Standard Path",
-      "dd_type": "Dynamic",
-      "activation_fee": 149,
-      "dd_usd": 4500,
-      "dll_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
-      "evidence": {
-        "activation_fee": {
-          "quote": "Get funded: Pay $149 (Standard).",
-          "url": "https://www.topstep.com/no-activation-fee"
-        },
-        "dd_type": {
-          "quote": "Trailing: Rises as your end-of-day balance grows. Never moves down.",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dd_usd": {
-          "quote": "Parameters at a glance: 150K Maximum Loss Limit $4,500",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit (optional) $3,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 on a $150,000 starting balance",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "split_pct": {
-          "quote": "90/10 profit split — you keep 90%",
-          "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
-        }
-      }
-    },
-    {
-      "row_id": 6,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — No Activation Fee Path",
-      "dd_type": "Dynamic",
-      "activation_fee": 0,
-      "dd_usd": 4500,
-      "dll_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
-      "evidence": {
-        "activation_fee": {
-          "quote": "Get funded: Pay $0 (No Activation Fee).",
-          "url": "https://www.topstep.com/no-activation-fee"
-        },
-        "dd_type": {
-          "quote": "Trailing: Rises as your end-of-day balance grows. Never moves down.",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dd_usd": {
-          "quote": "Parameters at a glance: 150K Maximum Loss Limit $4,500",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit (optional) $3,000",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "target_pct": {
-          "quote": "Profit Target $9,000 on a $150,000 starting balance",
-          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
-        },
-        "split_pct": {
-          "quote": "90/10 profit split — you keep 90%",
-          "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
-        }
-      }
-    },
-    {
-      "row_id": 673,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $100K Static MLL",
-      "dd_type": "Static",
-      "activation_fee": 0,
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "target_pct": 8,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/labs",
-      "evidence": {
-        "dd_type": {
-          "quote": "Max Loss Limit: $4,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $4,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $2,000",
-          "url": "https://www.topstep.com/labs"
-        },
-        "target_pct": {
-          "quote": "Profit Target $8,000 on $100,000 buying power",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
+          "quote": "50K Evaluation: $628 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type None; Daily Loss Limit None; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "activation_fee": {
-          "quote": "Activation Fee Free",
-          "url": "https://www.topstep.com/labs"
-        },
-        "split_pct": {
-          "quote": "standard 90/10 profit split applies to Express Funded Accounts",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        },
-        "entry_price": {
-          "quote": "Topstep Labs — $100K Static MLL: $199 One-Time Purchase; Profit Target $8,000; Max Loss Limit $4,000 Static; Daily Loss Limit $2,000; Contract Limit 10 mini",
-          "url": "https://www.topstep.com/labs"
-        }
-      },
-      "entry_price": 199
-    },
-    {
-      "row_id": 674,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $150K Static MLL",
-      "dd_type": "Static",
-      "activation_fee": 0,
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 8,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/labs",
-      "evidence": {
-        "dd_type": {
-          "quote": "Max Loss Limit: $6,000 Static",
-          "url": "https://www.topstep.com/labs"
+          "quote": "50K Evaluation: $628 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type None; Daily Loss Limit None; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "dd_usd": {
-          "quote": "Max Loss Limit $6,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $3,000",
-          "url": "https://www.topstep.com/labs"
+          "quote": "50K Evaluation: $628 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type None; Daily Loss Limit None; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "target_pct": {
-          "quote": "Profit Target $12,000 on $150,000 buying power",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee Free",
-          "url": "https://www.topstep.com/labs"
+          "quote": "50K Evaluation: $628 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type None; Daily Loss Limit None; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         },
         "split_pct": {
-          "quote": "standard 90/10 profit split applies to Express Funded Accounts",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        },
-        "entry_price": {
-          "quote": "Topstep Labs — $150K Static MLL: $279 One-Time Purchase; Profit Target $12,000; Max Loss Limit $6,000 Static; Daily Loss Limit $3,000; Contract Limit 15 mini",
-          "url": "https://www.topstep.com/labs"
-        }
-      },
-      "entry_price": 279
-    },
-    {
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $25K Static",
-      "dd_type": "Static",
-      "activation_fee": 0,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "target_pct": 8,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/labs",
-      "evidence": {
-        "dd_type": {
-          "quote": "Max Loss Limit: $1,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $1,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $500",
-          "url": "https://www.topstep.com/labs"
-        },
-        "target_pct": {
-          "quote": "Profit Target $2,000 on $25,000 buying power",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee Free",
-          "url": "https://www.topstep.com/labs"
-        },
-        "split_pct": {
-          "quote": "standard 90/10 profit split applies to Express Funded Accounts",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $50K Static MLL",
-      "dd_type": "Static",
-      "activation_fee": 0,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/labs",
-      "evidence": {
-        "dd_type": {
-          "quote": "Max Loss Limit: $2,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $2,000 Static",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $1,000",
-          "url": "https://www.topstep.com/labs"
-        },
-        "target_pct": {
-          "quote": "Profit Target $4,000 on $50,000 buying power",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee Free",
-          "url": "https://www.topstep.com/labs"
-        },
-        "split_pct": {
-          "quote": "standard 90/10 profit split applies to Express Funded Accounts",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        }
-      }
-    },
-    {
-      "row_id": 8,
-      "category": "futures",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $250K Freedom Trading Combine",
-      "dd_type": "Dynamic",
-      "activation_fee": 0,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://www.topstep.com/labs",
-      "evidence": {
-        "dd_type": {
-          "quote": "Max Loss Limit $10,000 Trailing",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dd_usd": {
-          "quote": "Max Loss Limit $10,000 Trailing",
-          "url": "https://www.topstep.com/labs"
-        },
-        "dll_usd": {
-          "quote": "Daily Loss Limit $5,000",
-          "url": "https://www.topstep.com/labs"
-        },
-        "target_pct": {
-          "quote": "Profit Target $15,000 on $250,000 buying power",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
-        },
-        "activation_fee": {
-          "quote": "Activation Fee Free",
-          "url": "https://www.topstep.com/labs"
-        },
-        "split_pct": {
-          "quote": "standard 90/10 profit split applies to Express Funded Accounts",
-          "url": "https://help.topstep.com/en/articles/15520357-topstep-labs"
+          "quote": "50K Evaluation: $628 per evaluation; Profit Target $3,500; Static Drawdown $1,500; DLL Type None; Daily Loss Limit None; Max Contracts 30 micros; Activation Fee None; Payout Split 80% / 10% / 10%",
+          "url": "https://tradeify.co/#pricing"
         }
       }
     }
   ],
-  "news": [
-    {
-      "category": "prop_trading",
-      "title": "Daily Payouts Just Landed in Topstep Labs for Funded Traders",
-      "body": "Topstep announced daily payouts in Topstep Labs and introduced two limited-edition $50K Daily Payouts+ Trading Combines for testing.",
-      "source_url": "https://www.topstep.com/blog/daily-payouts"
-    },
-    {
-      "category": "prop_trading",
-      "title": "Topstep Introduced a Consistency Path for Express Funded Accounts",
-      "body": "Topstep announced a new consistency-based payout path for Express Funded Accounts, with payout eligibility in as little as three days and a higher payout cap than the Standard path.",
-      "source_url": "https://www.topstep.com/blog/topstep-express-funded-account-consistency"
-    }
-  ]
+  "news": []
 }
