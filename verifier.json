@@ -1,2463 +1,1011 @@
 {
   "role": "verifier",
-  "run_id": "20261211T203818-fxify",
-  "finished_at": "2026-12-11T22:18:47.841Z",
+  "run_id": "20261211T222828-hyrotrader",
+  "finished_at": "2026-12-11T22:35:00Z",
   "status": "partial",
-  "notes": "FXIFY audit for the current task only (run_id 20261211T203818-fxify). 55 known programs were re-read from tasks.json; all 55 were written with verified entry prices. Seven additional currently sold One Phase Standard sizes ($5K, $10K, $15K, $50K, $100K, $200K, $400K) were discovered on the official One Phase page and added without row_id. Current catalog families and selectors opened: One Phase; Two Phase Classic, Standard Trailing, and Pro Static; Three Phase; Instant Funding Standard Trailing and Lite Trailing; Lightning; Crypto Instant Funding and Crypto Standard (1 Step). Official rendered pages and embedded pricing data were inspected in the cloud Chrome Browser Use. Entry prices are undiscounted list prices; the live site currently advertises coupon-based HOLIDAY SALE 30% OFF ALL PROGRAMS + FREE 90% SPLIT with code MERRY30, so no discount_pct was written. No activation, reset, or monthly fee was written because the exact public selectors did not expose a fee for these configurations. Standard/Classic/One Phase/Three Phase split wording is advertised as “up to” and may depend on add-ons; values reflect the current selector’s displayed percentage. Lightning’s current selector labels the platform “Platform 5”, while known task metadata is “MT5, DXTrade or TradingView”; task metadata was copied exactly and the platform wording discrepancy is noted. Unresolved optional values: no exact activation/reset/monthly fee; no target for direct Instant Funding; no split base-vs-addon distinction where the selector only shows “up to”. No discontinued rows identified. Tools: cloud Chrome Browser Use succeeded on the initial getState call and was used for all official pages and selectors; no Firecrawl, web search, Python, paid tools, login, purchase, or TinyFish used because the cloud browser succeeded. Started_at: 2026-12-11T20:38:18Z. Finished_at: 2026-12-11T22:18:47.841Z.",
-  "site_url": "https://fxify.com/",
+  "notes": "HyroTrader audit for the current task only. 23 known programs were re-read from tasks.json and all 23 were written with verified live configurator entry prices. Current catalog on the official Start Trading page: Hyro Core (2,500–100,000 USDT), One-Step (5,000–200,000), Two-Step (5,000–200,000), and Hyro Instant (5,000–100,000); no additional currently purchasable family or size was exposed. Every family selector and every listed size was opened. Official rule tabs opened: Hyro Core, One-Step, Two-Step, Hyro Instant. Official rules and FAQ pages opened: trading-rules, FAQ home, Rules category, risk-management conditions, daily-drawdown calculation, static-drawdown definition, and Hyro Instant max-loss-per-trade. Conditions reported per row: static daily drawdown; total maximum-loss and daily-loss USD values are exact arithmetic from the published family percentages and the selected initial balance; Two-Step has two targets (10% then 5%), so target_pct is omitted rather than collapsing two phases into one number. Split is the published starting 80% (the site also says up to 90% for One-Step, Two-Step, and Hyro Instant). The selected configurator summary explicitly says no monthly or hidden fees; no activation_fee or reset_fee was exposed, so those fields are omitted. Hyro Core is a non-refundable fee; One-Step and Two-Step deposits are refunded with the first payout; Hyro Instant is a non-refundable fee. Platform selector text says the trading platform is chosen during challenge setup; known task platform metadata was copied exactly as 'HyroTrader platform'. No current coupon/automatic discount found. Zero-Step is explicitly no longer sold on the official rules page and was not added; no known row was marked discontinued because none was explicitly confirmed as discontinued in the current catalog. Tools: cloud Chrome Browser Use succeeded on the required initial getState call and was used for all official pages, tabs, selectors, rendered text, and DOM/embedded inspection; no Firecrawl, web search, Python, paid tools, login, purchase, or TinyFish used because the cloud browser succeeded. Recovery loop completed for all 23 known rows: each family/size was re-opened via the live configurator and prices were bulk-read from rendered selector controls and rechecked in the selected summary. Started_at: 2026-12-11T22:28:28Z. Finished_at: 2026-12-11T22:35:00Z. Remaining limitation: activation/reset fees are not publicly exposed in the selected setup.",
+  "site_url": "https://www.hyrotrader.com",
   "programs": [
     {
-      "row_id": 603,
-      "category": "forex",
-      "size": 1000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 69,
-      "dd_type": "Dynamic",
-      "dd_usd": 80,
-      "dll_usd": 80,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $1k account at $69",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 8% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 8%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 624,
-      "category": "forex",
+      "row_id": 653,
+      "category": "crypto",
       "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 119,
-      "dd_type": "Dynamic",
-      "dd_usd": 200,
-      "dll_usd": 200,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $2.5k account at $119",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 8% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 8%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 637,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 229,
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 400,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $5k account at $229",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 8% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 8%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 606,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 449,
-      "dd_type": "Dynamic",
-      "dd_usd": 800,
-      "dll_usd": 800,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $10k account at $449",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 8% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 8%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 627,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 899,
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "dll_usd": 2000,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $899",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 8% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 8%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 643,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 1749,
-      "dd_type": "Dynamic",
-      "dd_usd": 4000,
-      "dll_usd": 4000,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $50k account at $1749",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 8% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 8%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 623,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 19,
-      "dd_type": "Dynamic",
-      "dd_usd": 100,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 9,
+      "dd_type": "Static",
+      "dd_usd": 125,
       "dll_usd": 75,
-      "split_pct": 90,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $2.5k account at $19",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Pricing selector shows 2,500 USDT trading capital at $9",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 5% of your initial balance; the configurator shows 2,500 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 3% of your initial balance; the configurator shows 2,500 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Profit split 80%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 636,
-      "category": "forex",
+      "row_id": 657,
+      "category": "crypto",
       "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 44,
-      "dd_type": "Dynamic",
-      "dd_usd": 200,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 19,
+      "dd_type": "Static",
+      "dd_usd": 250,
       "dll_usd": 150,
-      "split_pct": 90,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $5k account at $44",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Pricing selector shows 5,000 USDT trading capital at $19",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 5% of your initial balance; the configurator shows 5,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 3% of your initial balance; the configurator shows 5,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Profit split 80%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 605,
-      "category": "forex",
+      "row_id": 650,
+      "category": "crypto",
       "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 89,
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 39,
+      "dd_type": "Static",
+      "dd_usd": 500,
       "dll_usd": 300,
-      "split_pct": 90,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $10k account at $89",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Pricing selector shows 10,000 USDT trading capital at $39",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 5% of your initial balance; the configurator shows 10,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 3% of your initial balance; the configurator shows 10,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Profit split 80%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 626,
-      "category": "forex",
+      "row_id": 655,
+      "category": "crypto",
       "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 169,
-      "dd_type": "Dynamic",
-      "dd_usd": 1000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 99,
+      "dd_type": "Static",
+      "dd_usd": 1250,
       "dll_usd": 750,
-      "split_pct": 90,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $25k account at $169",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Pricing selector shows 25,000 USDT trading capital at $99",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 5% of your initial balance; the configurator shows 25,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 3% of your initial balance; the configurator shows 25,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Profit split 80%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 642,
-      "category": "forex",
+      "row_id": 659,
+      "category": "crypto",
       "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "entry_price": 289,
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 189,
+      "dd_type": "Static",
+      "dd_usd": 2500,
       "dll_usd": 1500,
-      "split_pct": 90,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $50k account at $289",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Pricing selector shows 50,000 USDT trading capital at $189",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 5% of your initial balance; the configurator shows 50,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core: 3% of your initial balance; the configurator shows 50,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 638,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 59,
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 200,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $5k account at $59",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Static Drawdown 10%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Profit split 80%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 100%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Hyro Core evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 607,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 89,
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 400,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $10k account at $89",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Static Drawdown 10%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 100%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 618,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 119,
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $15k account at $119",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Static Drawdown 10%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 100%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 628,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 199,
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1000,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $199",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Static Drawdown 10%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 100%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 644,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 379,
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 2000,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $50k account at $379",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Static Drawdown 10%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 100%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 613,
-      "category": "forex",
+      "row_id": 652,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 549,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 349,
       "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 4000,
-      "target_pct": 5,
-      "split_pct": 100,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $100k account at $549",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 100,000 USDT trading capital at $349",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Static Drawdown 10%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Hyro Core: 5% of your initial balance; the configurator shows 100,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Hyro Core: 3% of your initial balance; the configurator shows 100,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 100%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Profit split 80%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 391,
-      "category": "forex",
+      "row_id": 328,
+      "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 59,
-      "dd_type": "Dynamic",
-      "dd_usd": 500,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 69,
+      "dd_type": "Static",
+      "dd_usd": 400,
       "dll_usd": 200,
-      "target_pct": 10,
-      "split_pct": 90,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $5k account at $59",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 5,000 USDT trading capital at $69",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 8% of your initial balance; the configurator shows 5,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 4% of your initial balance; the configurator shows 5,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "One-Step evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 392,
-      "category": "forex",
+      "row_id": 329,
+      "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 89,
-      "dd_type": "Dynamic",
-      "dd_usd": 1000,
-      "dll_usd": 400,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $10k account at $89",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 393,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 119,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 600,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $15k account at $119",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 394,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 199,
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "dll_usd": 1000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $199",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 395,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 379,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "dll_usd": 2000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $50k account at $379",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 396,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 549,
-      "dd_type": "Dynamic",
-      "dd_usd": 10000,
-      "dll_usd": 4000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $100k account at $549",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 397,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 1049,
-      "dd_type": "Dynamic",
-      "dd_usd": 20000,
-      "dll_usd": 8000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $200k account at $1049",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 398,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 2950,
-      "dd_type": "Dynamic",
-      "dd_usd": 40000,
-      "dll_usd": 16000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $400k account at $2950",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Trailing”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“10%” under the Standard trailing selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“$500 10%” under the Standard selector",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 608,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
       "entry_price": 129,
       "dd_type": "Static",
       "dd_usd": 800,
       "dll_usd": 400,
-      "target_pct": 4,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $10k account at $129",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 10,000 USDT trading capital at $129",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 8% of your initial balance; the configurator shows 10,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 4% of your initial balance; the configurator shows 10,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "One-Step evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 629,
-      "category": "forex",
+      "row_id": 330,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 225,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 299,
       "dd_type": "Static",
       "dd_usd": 2000,
       "dll_usd": 1000,
-      "target_pct": 4,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $25k account at $225",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 25,000 USDT trading capital at $299",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 8% of your initial balance; the configurator shows 25,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 4% of your initial balance; the configurator shows 25,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "One-Step evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 645,
-      "category": "forex",
+      "row_id": 331,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 375,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 499,
       "dd_type": "Static",
       "dd_usd": 4000,
       "dll_usd": 2000,
-      "target_pct": 4,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $50k account at $375",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 50,000 USDT trading capital at $499",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 8% of your initial balance; the configurator shows 50,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 4% of your initial balance; the configurator shows 50,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "One-Step evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 614,
-      "category": "forex",
+      "row_id": 332,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 599,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 749,
       "dd_type": "Static",
       "dd_usd": 8000,
       "dll_usd": 4000,
-      "target_pct": 4,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $100k account at $599",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 100,000 USDT trading capital at $749",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 8% of your initial balance; the configurator shows 100,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 4% of your initial balance; the configurator shows 100,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 620,
-      "category": "forex",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 849,
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "target_pct": 4,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $150k account at $849",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "One-Step evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 621,
-      "category": "forex",
+      "row_id": 333,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 1099,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 1299,
       "dd_type": "Static",
       "dd_usd": 16000,
       "dll_usd": 8000,
-      "target_pct": 4,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $200k account at $1099",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Pricing selector shows 200,000 USDT trading capital at $1,299",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 8% of your initial balance; the configurator shows 200,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "One-Step: 4% of your initial balance; the configurator shows 200,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 633,
-      "category": "forex",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "entry_price": 1350,
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 4,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $250k account at $1350",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Loss Limit 8%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 4%”",
-          "url": "https://fxify.com/programs/two-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split 80%”",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
+        },
+        "target_pct": {
+          "quote": "One-Step evaluation profit target 10%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 639,
-      "category": "forex",
+      "row_id": 334,
+      "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "entry_price": 39,
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 250,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $5k account at $39",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 609,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
       "entry_price": 59,
       "dd_type": "Static",
       "dd_usd": 500,
-      "dll_usd": 500,
-      "target_pct": 5,
-      "split_pct": 90,
+      "dll_usd": 250,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $10k account at $59",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Pricing selector shows 5,000 USDT trading capital at $59",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 10% of your initial balance; the configurator shows 5,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 5% of your initial balance; the configurator shows 5,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 619,
-      "category": "forex",
-      "size": 15000,
+      "row_id": 335,
+      "category": "crypto",
+      "size": 10000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "entry_price": 79,
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 119,
       "dd_type": "Static",
-      "dd_usd": 750,
-      "dll_usd": 750,
-      "target_pct": 5,
-      "split_pct": 90,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $15k account at $79",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Pricing selector shows 10,000 USDT trading capital at $119",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 10% of your initial balance; the configurator shows 10,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 5% of your initial balance; the configurator shows 10,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 630,
-      "category": "forex",
+      "row_id": 336,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "entry_price": 149,
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "dll_usd": 1250,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $149",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 646,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
       "entry_price": 249,
       "dd_type": "Static",
       "dd_usd": 2500,
-      "dll_usd": 2500,
-      "target_pct": 5,
-      "split_pct": 90,
+      "dll_usd": 1250,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $50k account at $249",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Pricing selector shows 25,000 USDT trading capital at $249",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 10% of your initial balance; the configurator shows 25,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 5% of your initial balance; the configurator shows 25,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 615,
-      "category": "forex",
-      "size": 100000,
+      "row_id": 337,
+      "category": "crypto",
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "entry_price": 399,
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 379,
       "dd_type": "Static",
       "dd_usd": 5000,
-      "dll_usd": 5000,
-      "target_pct": 5,
-      "split_pct": 90,
+      "dll_usd": 2500,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $100k account at $399",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Pricing selector shows 50,000 USDT trading capital at $379",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 10% of your initial balance; the configurator shows 50,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 5% of your initial balance; the configurator shows 50,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 622,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 338,
+      "category": "crypto",
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "entry_price": 799,
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 579,
       "dd_type": "Static",
       "dd_usd": 10000,
-      "dll_usd": 10000,
-      "target_pct": 5,
-      "split_pct": 90,
+      "dll_usd": 5000,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $200k account at $799",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Pricing selector shows 100,000 USDT trading capital at $579",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 10% of your initial balance; the configurator shows 100,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step: 5% of your initial balance; the configurator shows 100,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 634,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "entry_price": 1599,
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 20000,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $400k account at $1599",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Drawdown Type Static”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Drawdown 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 611,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "source_url": "https://fxify.com/programs/lightning-challenge/",
-      "entry_price": 129,
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 300,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $10k account at $129",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 632,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "source_url": "https://fxify.com/programs/lightning-challenge/",
-      "entry_price": 225,
-      "dd_type": "Dynamic",
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $225",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 648,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "source_url": "https://fxify.com/programs/lightning-challenge/",
-      "entry_price": 375,
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "dll_usd": 1500,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $50k account at $375",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 617,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Lightning",
-      "source_url": "https://fxify.com/programs/lightning-challenge/",
-      "entry_price": 599,
-      "dd_type": "Dynamic",
-      "dd_usd": 4000,
-      "dll_usd": 3000,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $100k account at $599",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown … 4% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 4%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 5%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        },
-        "split_pct": {
-          "quote": "“Performance Split Up to 90%”",
-          "url": "https://fxify.com/programs/lightning-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 702,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 199,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $199",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 59,
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $5k account at $59",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 89,
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $10k account at $89",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 119,
-      "dd_type": "Dynamic",
-      "dd_usd": 900,
-      "dll_usd": 450,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $15k account at $119",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 379,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $50k account at $379",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 549,
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $100k account at $549",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "category": "forex",
+      "row_id": 339,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 1049,
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "target_pct": 10,
-      "split_pct": 90,
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 969,
+      "dd_type": "Static",
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $200k account at $1049",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Pricing selector shows 200,000 USDT trading capital at $969",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Two-Step: 10% of your initial balance; the configurator shows 200,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
         "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Two-Step: 5% of your initial balance; the configurator shows 200,000 USDT initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
         },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "entry_price": 2950,
-      "dd_type": "Dynamic",
-      "dd_usd": 24000,
-      "dll_usd": 12000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $400k account at $2950",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase page: “Drawdown Type Trailing”; “Trailing drawdown - 6% trails your closed trading balance”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown … 6%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit … 3%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target … 10%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "“Performance split up to 90%”",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 635,
+      "row_id": 656,
       "category": "crypto",
       "size": 5000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 125,
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 169,
+      "dd_type": "Static",
+      "dd_usd": 250,
       "dll_usd": 150,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $5k account at $125",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Pricing selector shows 5,000 USDT trading capital at $169",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 5% maximum loss on the configurator; the same family rules state the limit is based on the initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "“Daily Drawdown 3%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 3% daily drawdown of the initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 604,
+      "row_id": 649,
       "category": "crypto",
       "size": 10000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 250,
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 319,
+      "dd_type": "Static",
+      "dd_usd": 500,
       "dll_usd": 300,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $10k account at $250",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Pricing selector shows 10,000 USDT trading capital at $319",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 5% maximum loss on the configurator; the same family rules state the limit is based on the initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "“Daily Drawdown 3%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 3% daily drawdown of the initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 625,
+      "row_id": 654,
       "category": "crypto",
       "size": 25000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 525,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 699,
+      "dd_type": "Static",
+      "dd_usd": 1250,
       "dll_usd": 750,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $25k account at $525",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Pricing selector shows 25,000 USDT trading capital at $699",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 5% maximum loss on the configurator; the same family rules state the limit is based on the initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "“Daily Drawdown 3%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 3% daily drawdown of the initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 641,
+      "row_id": 658,
       "category": "crypto",
       "size": 50000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 999,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 1399,
+      "dd_type": "Static",
+      "dd_usd": 2500,
       "dll_usd": 1500,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $50k account at $999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Pricing selector shows 50,000 USDT trading capital at $1,399",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 5% maximum loss on the configurator; the same family rules state the limit is based on the initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "“Daily Drawdown 3%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 3% daily drawdown of the initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     },
     {
-      "row_id": 612,
+      "row_id": 651,
       "category": "crypto",
       "size": 100000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 1999,
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 2799,
+      "dd_type": "Static",
+      "dd_usd": 5000,
       "dll_usd": 3000,
       "split_pct": 80,
+      "monthly_fee": 0,
+      "source_url": "https://www.hyrotrader.com/start-trading/",
       "evidence": {
         "entry_price": {
-          "quote": "Pricing selector shows $100k account at $1999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Pricing selector shows 100,000 USDT trading capital at $2,799",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Every HyroTrader challenge uses a static daily drawdown; the floor never moves up when you're in profit.",
+          "url": "https://www.hyrotrader.com/faq/rules/what-is-the-difference-between-standard-trailing-and-swing-fixed-daily-drawdown/"
         },
         "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 5% maximum loss on the configurator; the same family rules state the limit is based on the initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "“Daily Drawdown 3%”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant: 3% daily drawdown of the initial balance.",
+          "url": "https://www.hyrotrader.com/faq/rules/how-is-the-5-daily-drawdown-calculated/"
+        },
+        "monthly_fee": {
+          "quote": "No monthly or hidden fees",
+          "url": "https://www.hyrotrader.com/start-trading/"
         },
         "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly”",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 640,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 59,
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "target_pct": 9,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $5k account at $59",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit 3%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target 9%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly or 100% monthly”",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 610,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 99,
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "target_pct": 9,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $10k account at $99",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit 3%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target 9%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly or 100% monthly”",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 631,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 249,
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "target_pct": 9,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $25k account at $249",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit 3%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target 9%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly or 100% monthly”",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 647,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 499,
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 9,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $50k account at $499",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit 3%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target 9%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly or 100% monthly”",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      }
-    },
-    {
-      "row_id": 616,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "source_url": "https://fxify.com/programs/crypto/",
-      "entry_price": 999,
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 9,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Pricing selector shows $100k account at $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "“Max Trailing Drawdown 6%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "“Daily Loss Limit 3%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "“Profit Target 9%”",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "“Profit Split 80% bi-weekly or 100% monthly”",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "80% profit split, up to 90%",
+          "url": "https://www.hyrotrader.com/start-trading/"
         }
       }
     }
