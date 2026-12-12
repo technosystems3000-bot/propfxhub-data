@@ -1,459 +1,1048 @@
 {
   "role": "searcher",
-  "run_id": "20261212T141222-bitfunded",
-  "finished_at": "2026-12-12T15:12:32Z",
-  "status": "partial",
-  "notes": "BitFunded audit completed from rendered official pages. Known programs: 24; programs written: 24; programs with verified entry_price: 0. The official homepage was opened and its rendered catalog/hero was inspected; the visible banner reads “70% OFF FINAL DECISION FOMC” and “20X LEVERAGE ON ALL CHALLENGES”, but no code, dates, or exact per-configuration checkout price was visible, so no discount field was entered. The homepage Challenges anchor did not expose rendered challenge cards. The public purchase URL https://trader.bitfunded.com/client/challenge/ was attempted and redirected to a sign-in page; no login was used. Recovery attempts for every known row: (1) official homepage https://www.bitfunded.com/#Challenges, (2) public challenge URL https://trader.bitfunded.com/client/challenge/, and (3) official support documentation. The support page publishes family tables, but it is a help-center/documentation page and is not a valid entry_price source under the strict source rule, so all entry_price fields remain omitted. The documentation visibly lists One Step, One Step Express, Two Steps and Instant Funding families; One Step and Express sizes 5,000/10,000/15,000/25,000/50,000/100,000/150,000 USDT, Two Steps the same sizes, and Instant Funding 5,000 USDT plus a 2,500 USDT Kickstart. The known 10,000 USDT Instant Funding row is not present in the current documentation table. Documentation rules used where the family explicitly covers them: One Step target 10% and 80% profit share; Express target 9% and 80% profit share; Two Steps 80% profit share; Instant Funding 60% profit share for the documented Instant Funding family. Drawdown type is omitted because the official text gives percentages but does not state Static/Dynamic/EOD/Intraday. A separate Day Trader Challenge is documented (10,000 USDT demo account, 1/2/4/8-hour choices, $50-$400 entry fee range, 2x-5x payout boost, 80/20 split), but it was not added as a program because no current public purchase configuration exposed an exact price/type/variant. Official blogs were opened; no qualifying price/rule/program/payout/platform announcement was added to news. Tools: GitHub connector for assignment/delivery; cloud Chrome Browser Use for homepage, public challenge redirect, support docs (challenge type, challenge/trader stage, day trader challenge), and official blogs. Firecrawl was not used because Browser Use succeeded. No hidden page data, page source, API data, login, verifier.json, TinyFish, or scheduling/automation tools were used. Started at 2026-12-12T14:12:22Z; finished at 2026-12-12T15:12:32Z. Cloud-browser test succeeded: await cua.getState() returned Chrome browser id 1.",
+  "run_id": "20261212T152230-breakout",
+  "finished_at": "2026-12-12T16:02:46.351Z",
+  "status": "ok",
+  "notes": "Breakout (Kraken Pro) rendered-page audit completed. Known programs: 33; programs written: 33; programs with verified entry_price: 33. Catalog opened on the official pricing page: 1-Step Classic, 1-Step Pro and 1-Step Turbo across $5K, $10K, $25K, $50K, $100K and $200K selectors; Classic is visibly unavailable at $200K (\"N/A\", \"NOT AVAILABLE AT $200K\"), while Pro and Turbo are available. For each known row, the exact selected size and plan card were read. Standard cards show one-time 80/20 pricing; the 90/10 upgrade variants use the visible \"Upgrade to 90/10 split\" amount. Current rendered prices: $5K Classic $45 / upgrade $54, Pro $33 / $39.60, Turbo $20 / $24; $10K Classic $85 / $102, Pro $65 / $78, Turbo $40 / $48; $25K Classic $215 / $258, Pro $150 / $180, Turbo $95 / $114; $50K Classic $400 / $480, Pro $280 / $336, Turbo $180 / $216; $100K Classic $800 / $960, Pro $545 / $654, Turbo $330 / $396; $200K Pro $1,090 / $1,308, Turbo $660 / $792. Visible rules used only where explicitly published on the same plan card: Classic target 10%, Pro 12%, Turbo 9%; max daily loss 3%; static max drawdown Classic 6%, Pro 5%, Turbo 3%; one phase; max leverage 10x. dd_usd and dll_usd omitted because the rendered page publishes those limits as percentages only, not dollar amounts. Activation/reset/monthly fees omitted because the page describes one-time pricing and no subscriptions/recurring charges, but does not expose a separately labelled fee field for those schema fields. The pricing FAQ states no subscriptions, recurring charges or hidden fees; passing upgrades to funded status at no additional cost; standard 80/20, permanent 90/10 upgrade; on-demand 24/7 payouts with $50 minimum after split and USDC on Ethereum ERC-20; static drawdown is set once and never changes. The page also visibly discloses Payward Oceanic Ltd. (POL) for funded market-facing transactions and the footer identifies Breakout Trading Group, LLC. Official blog and latest announcement pages were opened. Added two qualifying official-news items: December 9, 2026 product/platform updates (trailing stops, reduce-only orders, faster charts and mobile controls) and December 7, 2026 payout announcement ($12M paid in November, 9,700+ payouts, 16 traders paid $100K+). No coupon was used; the visible referral item says a referred friend buys with 5% off their first order, but it is not a generally applicable automatic pricing-page discount and was not entered as discount_pct. Tools: GitHub connector for tasks/README/delivery and Cloud Chrome Browser Use for pricing selectors, rendered FAQ/disclosures/footer, official blog and announcement pages. Browser test succeeded: await cua.getState() returned Chrome browser id 1. No hidden page data, page source, API data, login, checkout completion, verifier.json, TinyFish, Firecrawl or scheduling/automation tools were used. Started at 2026-12-12T15:22:30Z; finished at 2026-12-12T16:02:46.351Z.",
   "discontinued": [],
-  "site_url": "https://www.bitfunded.com/",
+  "site_url": "https://www.breakoutprop.com/",
   "programs": [
     {
-      "row_id": 524,
-      "category": "crypto",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "split_pct": 60,
-      "evidence": {
-        "split_pct": {
-          "quote": "Instant Funding Challenge ... Profit Share Ratio ... 60%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-        }
-      }
-    },
-    {
-      "row_id": 527,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "split_pct": 60,
-      "evidence": {
-        "split_pct": {
-          "quote": "Instant Funding Challenge ... Profit Share Ratio ... 60%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-        }
-      }
-    },
-    {
-      "row_id": 529,
+      "row_id": 306,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "entry_price": 45,
       "target_pct": 10,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 528,
+      "row_id": 543,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "target_pct": 9,
-      "split_pct": 80,
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "entry_price": 54,
+      "target_pct": 10,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$5K 1-Step Classic $54 Upgrade to 90/10 split: $54 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Classic $54 Upgrade to 90/10 split: $54 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Classic $54 Upgrade to 90/10 split: $54 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$5K 1-Step Classic $54 Upgrade to 90/10 split: $54 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 404,
+      "row_id": 311,
       "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "Proprietary web-based platform + mobile app (BitFunded)",
-      "variant_name": "2-Step Challenge (8%/5% targets, USDT-denominated)",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "entry_price": 33,
+      "target_pct": 12,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
-        "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-        }
-      }
-    },
-    {
-      "row_id": 515,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-    },
-    {
-      "row_id": 517,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "target_pct": 10,
-      "split_pct": 80,
-      "evidence": {
+        "entry_price": {
+          "quote": "$5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 516,
+      "row_id": 317,
       "category": "crypto",
-      "size": 10000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "entry_price": 20,
       "target_pct": 9,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 405,
+      "row_id": 544,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "entry_price": 24,
+      "target_pct": 9,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$5K 1-Step Turbo $24 Upgrade to 90/10 split: $24 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$5K 1-Step Turbo $24 Upgrade to 90/10 split: $24 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$5K 1-Step Turbo $24 Upgrade to 90/10 split: $24 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$5K 1-Step Turbo $24 Upgrade to 90/10 split: $24 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 307,
       "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "split_pct": 80,
-      "evidence": {
-        "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-        }
-      }
-    },
-    {
-      "row_id": 521,
-      "category": "crypto",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "entry_price": 85,
       "target_pct": 10,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 520,
+      "row_id": 532,
       "category": "crypto",
-      "size": 15000,
+      "size": 10000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "entry_price": 102,
+      "target_pct": 10,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$10K 1-Step Classic $102 Upgrade to 90/10 split: $102 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$10K 1-Step Classic $102 Upgrade to 90/10 split: $102 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$10K 1-Step Classic $102 Upgrade to 90/10 split: $102 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$10K 1-Step Classic $102 Upgrade to 90/10 split: $102 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 312,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "entry_price": 65,
+      "target_pct": 12,
+      "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 533,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "entry_price": 78,
+      "target_pct": 12,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$10K 1-Step Pro $78 Upgrade to 90/10 split: $78 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$10K 1-Step Pro $78 Upgrade to 90/10 split: $78 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$10K 1-Step Pro $78 Upgrade to 90/10 split: $78 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$10K 1-Step Pro $78 Upgrade to 90/10 split: $78 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 318,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "entry_price": 40,
       "target_pct": 9,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 406,
+      "row_id": 534,
       "category": "crypto",
-      "size": 15000,
+      "size": 10000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "split_pct": 80,
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "entry_price": 48,
+      "target_pct": 9,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$10K 1-Step Turbo $48 Upgrade to 90/10 split: $48 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$10K 1-Step Turbo $48 Upgrade to 90/10 split: $48 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$10K 1-Step Turbo $48 Upgrade to 90/10 split: $48 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$10K 1-Step Turbo $48 Upgrade to 90/10 split: $48 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 526,
+      "row_id": 308,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "entry_price": 215,
       "target_pct": 10,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 525,
+      "row_id": 540,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "target_pct": 9,
-      "split_pct": 80,
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "entry_price": 258,
+      "target_pct": 10,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$25K 1-Step Classic $258 Upgrade to 90/10 split: $258 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$25K 1-Step Classic $258 Upgrade to 90/10 split: $258 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$25K 1-Step Classic $258 Upgrade to 90/10 split: $258 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$25K 1-Step Classic $258 Upgrade to 90/10 split: $258 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 407,
+      "row_id": 313,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "entry_price": 150,
+      "target_pct": 12,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 531,
+      "row_id": 541,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "entry_price": 180,
+      "target_pct": 12,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$25K 1-Step Pro $180 Upgrade to 90/10 split: $180 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$25K 1-Step Pro $180 Upgrade to 90/10 split: $180 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$25K 1-Step Pro $180 Upgrade to 90/10 split: $180 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$25K 1-Step Pro $180 Upgrade to 90/10 split: $180 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 319,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "entry_price": 95,
+      "target_pct": 9,
+      "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 542,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "entry_price": 114,
+      "target_pct": 9,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$25K 1-Step Turbo $114 Upgrade to 90/10 split: $114 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$25K 1-Step Turbo $114 Upgrade to 90/10 split: $114 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$25K 1-Step Turbo $114 Upgrade to 90/10 split: $114 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$25K 1-Step Turbo $114 Upgrade to 90/10 split: $114 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 309,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "entry_price": 400,
       "target_pct": 10,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 530,
+      "row_id": 545,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "target_pct": 9,
-      "split_pct": 80,
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "entry_price": 480,
+      "target_pct": 10,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$50K 1-Step Classic $480 Upgrade to 90/10 split: $480 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Classic $480 Upgrade to 90/10 split: $480 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Classic $480 Upgrade to 90/10 split: $480 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$50K 1-Step Classic $480 Upgrade to 90/10 split: $480 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 408,
+      "row_id": 314,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "entry_price": 280,
+      "target_pct": 12,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
-        "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-        }
-      }
-    },
-    {
-      "row_id": 519,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "target_pct": 10,
-      "split_pct": 80,
-      "evidence": {
+        "entry_price": {
+          "quote": "$50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 518,
+      "row_id": 546,
       "category": "crypto",
-      "size": 100000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "entry_price": 336,
+      "target_pct": 12,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$50K 1-Step Pro $336 Upgrade to 90/10 split: $336 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$50K 1-Step Pro $336 Upgrade to 90/10 split: $336 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$50K 1-Step Pro $336 Upgrade to 90/10 split: $336 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$50K 1-Step Pro $336 Upgrade to 90/10 split: $336 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 320,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "entry_price": 180,
       "target_pct": 9,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 409,
+      "row_id": 547,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "entry_price": 216,
+      "target_pct": 9,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$50K 1-Step Turbo $216 Upgrade to 90/10 split: $216 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$50K 1-Step Turbo $216 Upgrade to 90/10 split: $216 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$50K 1-Step Turbo $216 Upgrade to 90/10 split: $216 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$50K 1-Step Turbo $216 Upgrade to 90/10 split: $216 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 310,
       "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "split_pct": 80,
-      "evidence": {
-        "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
-        }
-      }
-    },
-    {
-      "row_id": 523,
-      "category": "crypto",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "entry_price": 800,
       "target_pct": 10,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One step Evaluation: ... Profit Target ... 10%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 522,
+      "row_id": 535,
       "category": "crypto",
-      "size": 150000,
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "1-Step Express Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "entry_price": 960,
+      "target_pct": 10,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$100K 1-Step Classic $960 Upgrade to 90/10 split: $960 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$100K 1-Step Classic $960 Upgrade to 90/10 split: $960 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$100K 1-Step Classic $960 Upgrade to 90/10 split: $960 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$100K 1-Step Classic $960 Upgrade to 90/10 split: $960 ... Profit target 10% ... Max daily loss 3% ... Max drawdown 6% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 315,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "entry_price": 545,
+      "target_pct": 12,
+      "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 536,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "entry_price": 654,
+      "target_pct": 12,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$100K 1-Step Pro $654 Upgrade to 90/10 split: $654 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$100K 1-Step Pro $654 Upgrade to 90/10 split: $654 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$100K 1-Step Pro $654 Upgrade to 90/10 split: $654 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$100K 1-Step Pro $654 Upgrade to 90/10 split: $654 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 321,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "entry_price": 330,
       "target_pct": 9,
       "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "target_pct": {
-          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 410,
+      "row_id": 537,
       "category": "crypto",
-      "size": 150000,
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "2-Step Challenge",
-      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
-      "split_pct": 80,
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "entry_price": 396,
+      "target_pct": 9,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
+        "entry_price": {
+          "quote": "$100K 1-Step Turbo $396 Upgrade to 90/10 split: $396 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$100K 1-Step Turbo $396 Upgrade to 90/10 split: $396 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
         "split_pct": {
-          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
-          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+          "quote": "$100K 1-Step Turbo $396 Upgrade to 90/10 split: $396 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$100K 1-Step Turbo $396 Upgrade to 90/10 split: $396 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 316,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "entry_price": 1090,
+      "target_pct": 12,
+      "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$200K 1-Step Pro $1,090 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$200K 1-Step Pro $1,090 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$200K 1-Step Pro $1,090 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$200K 1-Step Pro $1,090 ONE-TIME, 80/20 SPLIT ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 538,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "entry_price": 1308,
+      "target_pct": 12,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$200K 1-Step Pro $1,308 Upgrade to 90/10 split: $1,308 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$200K 1-Step Pro $1,308 Upgrade to 90/10 split: $1,308 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$200K 1-Step Pro $1,308 Upgrade to 90/10 split: $1,308 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$200K 1-Step Pro $1,308 Upgrade to 90/10 split: $1,308 ... Profit target 12% ... Max daily loss 3% ... Max drawdown 5% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 322,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "entry_price": 660,
+      "target_pct": 9,
+      "split_pct": 80,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 539,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "entry_price": 792,
+      "target_pct": 9,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "entry_price": {
+          "quote": "$200K 1-Step Turbo $792 Upgrade to 90/10 split: $792 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "$200K 1-Step Turbo $792 Upgrade to 90/10 split: $792 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "$200K 1-Step Turbo $792 Upgrade to 90/10 split: $792 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "dd_type": {
+          "quote": "$200K 1-Step Turbo $792 Upgrade to 90/10 split: $792 ... Profit target 9% ... Max daily loss 3% ... Max drawdown 3% static ... Phases 1 ... Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     }
   ],
-  "news": []
+  "news": [
+    {
+      "category": "prop_trading",
+      "title": "Breakout Updates in November: Trailing Stops, Reduce-Only, & More",
+      "body": "Breakout announced that trailing stops and reduce-only orders shipped across its web terminal and mobile app in November 2026. The update also covered faster web charts, mobile layout controls, and other portal and terminal changes.",
+      "source_url": "https://www.breakoutprop.com/article/breakout-updates-november-2026/"
+    },
+    {
+      "category": "prop_trading",
+      "title": "The Heat Sheet: November 2026 on Breakout",
+      "body": "Breakout reported $12 million paid to traders in November 2026, including 9,700+ payouts and 16 traders paid $100K or more. The post also reported 13,600+ new funded accounts and said Spark002 sold out in under three hours.",
+      "source_url": "https://www.breakoutprop.com/article/the-heat-sheet-november-2026/"
+    }
+  ]
 }
