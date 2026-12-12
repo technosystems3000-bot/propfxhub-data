@@ -1,87 +1,456 @@
 {
   "role": "searcher",
-  "run_id": "20261212T131214-oanda",
-  "finished_at": "2026-12-12T14:05:29Z",
+  "run_id": "20261212T141222-bitfunded",
+  "finished_at": "2026-12-12T15:12:32Z",
   "status": "partial",
-  "notes": "Broker audit completed using the rendered OANDA account-comparison page and the rendered OANDA offers page. The account page is the English OANDA Global Markets site for OANDA Global Markets Ltd in the British Virgin Islands (bvi-en); the root site redirected to eu-en, and the region selector offered regional sites rather than a separate unscoped global account page. The BVI Global Markets page visibly publishes Standard, Premium and Premium Plus; it does not publish the known Raw, Premium Spreads, Premium Commission, Professional or Professional Plus types as separate account types. The page says “We offer four different account types” but visibly shows three table columns; this wording conflict is recorded without inventing a fourth type. Exact EUR/USD spread is not entered because the table only says “Spread from” and does not identify EUR/USD specifically. Minimum deposit, maximum leverage, leverage and EUR/USD margin were not visibly published on the audited account-comparison page. Active offers page was read; no news item was added because the visible gold offer is labeled Q3/Q4 2025 and the other promotional blocks were hidden/opacity 0 or lacked sufficient current detail. Tools: GitHub connector for assignment and delivery; cloud Chrome Browser Use for the official OANDA account comparison, region selector, root redirect, and offers page. Firecrawl was not used because Browser Use succeeded. No hidden page data, API fields, verifier.json, TinyFish, or scheduling/automation tools were used. Started at 2026-12-12T13:12:14Z; finished at 2026-12-12T14:05:29Z. Cloud-browser test call succeeded: await cua.getState() returned Chrome browser id 1.",
-  "site_url": "https://www.oanda.com",
-  "profile": {
-    "legal_entity": "OANDA Global Markets Ltd",
-    "country": "British Virgin Islands",
-    "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
-    "evidence": {
-      "legal_entity": {
-        "quote": "OANDA Global Markets Ltd is a company registered in BVI number 2026433, and has its registered office at Kingston Chambers, PO Box 173, Road Town, Tortola, British Virgin Islands.",
-        "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
-      },
-      "country": {
-        "quote": "OANDA Global Markets Ltd is a company registered in BVI number 2026433, and has its registered office at Kingston Chambers, PO Box 173, Road Town, Tortola, British Virgin Islands.",
-        "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
-      }
-    }
-  },
-  "account_types": [
+  "notes": "BitFunded audit completed from rendered official pages. Known programs: 24; programs written: 24; programs with verified entry_price: 0. The official homepage was opened and its rendered catalog/hero was inspected; the visible banner reads “70% OFF FINAL DECISION FOMC” and “20X LEVERAGE ON ALL CHALLENGES”, but no code, dates, or exact per-configuration checkout price was visible, so no discount field was entered. The homepage Challenges anchor did not expose rendered challenge cards. The public purchase URL https://trader.bitfunded.com/client/challenge/ was attempted and redirected to a sign-in page; no login was used. Recovery attempts for every known row: (1) official homepage https://www.bitfunded.com/#Challenges, (2) public challenge URL https://trader.bitfunded.com/client/challenge/, and (3) official support documentation. The support page publishes family tables, but it is a help-center/documentation page and is not a valid entry_price source under the strict source rule, so all entry_price fields remain omitted. The documentation visibly lists One Step, One Step Express, Two Steps and Instant Funding families; One Step and Express sizes 5,000/10,000/15,000/25,000/50,000/100,000/150,000 USDT, Two Steps the same sizes, and Instant Funding 5,000 USDT plus a 2,500 USDT Kickstart. The known 10,000 USDT Instant Funding row is not present in the current documentation table. Documentation rules used where the family explicitly covers them: One Step target 10% and 80% profit share; Express target 9% and 80% profit share; Two Steps 80% profit share; Instant Funding 60% profit share for the documented Instant Funding family. Drawdown type is omitted because the official text gives percentages but does not state Static/Dynamic/EOD/Intraday. A separate Day Trader Challenge is documented (10,000 USDT demo account, 1/2/4/8-hour choices, $50-$400 entry fee range, 2x-5x payout boost, 80/20 split), but it was not added as a program because no current public purchase configuration exposed an exact price/type/variant. Official blogs were opened; no qualifying price/rule/program/payout/platform announcement was added to news. Tools: GitHub connector for assignment/delivery; cloud Chrome Browser Use for homepage, public challenge redirect, support docs (challenge type, challenge/trader stage, day trader challenge), and official blogs. Firecrawl was not used because Browser Use succeeded. No hidden page data, page source, API data, login, verifier.json, TinyFish, or scheduling/automation tools were used. Started at 2026-12-12T14:12:22Z; finished at 2026-12-12T15:12:32Z. Cloud-browser test succeeded: await cua.getState() returned Chrome browser id 1.",
+  "discontinued": [],
+  "site_url": "https://www.bitfunded.com/",
+  "programs": [
     {
-      "row_id": 2,
-      "name": "Standard",
-      "commission": "US$0",
-      "commission_num": 0,
-      "platforms": [
-        "MT5",
-        "fxTrade",
-        "TradingView"
-      ],
-      "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
+      "row_id": 524,
+      "category": "crypto",
+      "size": 2500,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 60,
       "evidence": {
-        "commission": {
-          "quote": "Standard ... Commission ... US$0",
-          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
-        },
-        "platforms": {
-          "quote": "Standard ... Platforms ... MT5, fxTrade, TradingView",
-          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        "split_pct": {
+          "quote": "Instant Funding Challenge ... Profit Share Ratio ... 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       }
     },
     {
-      "name": "Premium",
-      "commission": "US$0",
-      "commission_num": 0,
-      "platforms": [
-        "MT5",
-        "fxTrade",
-        "TradingView"
-      ],
-      "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
+      "row_id": 527,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 60,
       "evidence": {
-        "commission": {
-          "quote": "Premium ... Commission ... US$0",
-          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
-        },
-        "platforms": {
-          "quote": "Premium ... Platforms ... MT5, fxTrade, TradingView",
-          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        "split_pct": {
+          "quote": "Instant Funding Challenge ... Profit Share Ratio ... 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       }
     },
     {
-      "name": "Premium Plus",
-      "commission": "US$0",
-      "commission_num": 0,
-      "platforms": [
-        "MT5",
-        "fxTrade",
-        "TradingView"
-      ],
-      "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
+      "row_id": 529,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
       "evidence": {
-        "commission": {
-          "quote": "Premium Plus ... Commission ... US$0",
-          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
-        "platforms": {
-          "quote": "Premium Plus ... Platforms ... MT5, fxTrade, TradingView",
-          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 528,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 404,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Proprietary web-based platform + mobile app (BitFunded)",
+      "variant_name": "2-Step Challenge (8%/5% targets, USDT-denominated)",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 515,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+    },
+    {
+      "row_id": 517,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 516,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 405,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 521,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 520,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 406,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 526,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 525,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 407,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 531,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 530,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 408,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 519,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 518,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 409,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 523,
+      "category": "crypto",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 10,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One step Evaluation: ... Profit Target ... 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 522,
+      "category": "crypto",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "target_pct": 9,
+      "split_pct": 80,
+      "evidence": {
+        "target_pct": {
+          "quote": "One Step Express Evaluation: ... Profit Target ... 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Each Challenge consists of 1 Stage to complete the One Step Evaluation ... you will be eligible to receive 80% profit sharing.",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 410,
+      "category": "crypto",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "split_pct": 80,
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: ... Profit Share Ratio ... 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
       }
     }
