@@ -1,1930 +1,349 @@
 {
   "role": "verifier",
-  "run_id": "20261213T070934-alpha-capital-group",
-  "finished_at": "2026-12-13T07:31:36.927Z",
+  "run_id": "20261213T080943-alpha-futures",
+  "finished_at": "2026-12-13T08:23:55.630Z",
   "status": "partial",
-  "notes": "Alpha Capital Group audit completed on rendered official pages. Known programs: 66; written: 66; verified entry_price: 48. Cloud Browser Use succeeded as the first required tool (Chrome browser 1, official tab 1577095489); no Firecrawl or other fallback was needed. Official pages fully scrolled: https://alphacapitalgroup.uk/, https://alphacapitalgroup.uk/product/alpha-one, https://alphacapitalgroup.uk/product/2-step; Terms, Return Policy, Trading tools, platform information, FAQs, product links and checkout controls were reviewed. Selectors opened: Direct, Alpha One 6%/10%/12%, Alpha Pro 6%/8%/10%, Swing, account sizes $2,500–$200,000 where offered, MT5 default platform, and checkout payout controls On Demand/Bi-Weekly. Alpha One 12% is officially capped at $100,000, so no $200,000 Alpha One 12% row was added. Alpha Trader is Coming Soon and not listed. Active coupon prompt ALPHA20 was visible; no expiry was shown, so it was not written as discount_pct. No third-party sources, searcher.json, hidden JSON/API/page source, paid tools, login, purchase, or scheduling/automation tools were used. Direct prices rendered: $30/$67/$97/$197/$257/$457/$897 for $2.5K/$5K/$10K/$25K/$50K/$100K/$200K. Alpha One, Alpha Pro on-demand, and Swing matrices were captured from visible size selectors. Bi-Weekly rows remain unresolved after official configurator attempts; the selector changes checkout totals but the full size/variant matrix did not finish reliably, so no Bi-Weekly entry_price was guessed. Unresolved row_ids: 690, 691, 692, 678, 679, 680, 687, 688, 689, 693, 694, 695, 681, 682, 683, 684, 685, 686. Percentage-only loss limits were omitted as dd_usd/dll_usd because exact dollar values were not exposed. Platform-specific differences beyond rendered MT5 were not separately confirmed; broad platform labels are preserved exactly from tasks.json. Cloud-browser test: passed.",
+  "notes": "Alpha Futures audit completed from the rendered official site. Known programs: 20; written: 20; verified entry_price: 0. Cloud Browser Use succeeded as the first required tool (Chrome browser 1, official tab 1577103681); the official homepage and its full rendered page were read and scrolled. The public Set Up Your Account configurator was attempted in its initial state and again after navigating/reloading the Start Evaluation checkout state; both rendered attempts remained at \"Loading plans...\", so no live Total due, account-size matrix, platform-specific price, activation fee, reset fee, or monthly fee was exposed. Accordingly no entry_price or fee was guessed. Official homepage/FAQ text was used only for conditions: all plans use an EOD trailing Maximum Loss Limit based on the highest end-of-day balance and stopping at starting balance; Direct states a 90% performance split. Exact dollar drawdown, daily-loss, target, and variant-specific fee values were not visible in the failed configurator and were omitted. Known variants without prices remain unresolved: all 20 row_ids (91, 82, 699, 92, 88, 737, 85, 700, 83, 701, 93, 89, 86, 696, 84, 697, 94, 90, 87, 698). Alpha Daily was visible as a current official OPS 002 banner (daily performance fee requests DAILY $230.30 one-time), but no exact account-size/configuration matrix was exposed, so it was not treated as an entry_price. No discontinued rows established. No source conflicts resolved. No coupon/promotion was used as a discount. Tools used: GitHub connector for tasks/README and delivery; Cloud Browser Use for official site and rendered configurator; official-site search/page navigation fallback was used only after the configurator failed, for official rules/FAQ discovery. Firecrawl was not used because the browser worked; no paid tools, login, purchase, hidden data/API/page source, searcher.json, TinyFish, or scheduling/automation tools were used. Remaining limitation: the live official pricing configurator was unavailable during this run, so the audit is partial.",
   "discontinued": [],
-  "site_url": "https://alphacapitalgroup.uk/",
+  "site_url": "https://alpha-futures.com/",
   "programs": [
     {
-      "row_id": 161,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 30,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $2,500 — $30.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        }
-      }
-    },
-    {
-      "row_id": 162,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 67,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $5,000 — $67.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        }
-      }
-    },
-    {
-      "row_id": 174,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 47,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 10%: \"Trailing Max Loss 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: \"Profit Target 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 10% account size $5,000 — $47.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 180,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "target_pct": 12,
-      "split_pct": 80,
-      "entry_price": 57,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: \"Trailing Max Loss 8%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: \"Profit Target 12.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 12% account size $5,000 — $57.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 168,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 37,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: \"Trailing Max Loss 4%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: \"Profit Target 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 6% account size $5,000 — $37.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 197,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 47,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 10% account size $5,000 — $47.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 690,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 185,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 27,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 6% account size $5,000 — $27.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 691,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 191,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "entry_price": 37,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 8% account size $5,000 — $37.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 692,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 203,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 70,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Swing account size $5,000 — $70.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 163,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 97,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $10,000 — $97.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        }
-      }
-    },
-    {
-      "row_id": 175,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 87,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 10%: \"Trailing Max Loss 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: \"Profit Target 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 10% account size $10,000 — $87.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 181,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "target_pct": 12,
-      "split_pct": 80,
-      "entry_price": 107,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 12%: \"Trailing Max Loss 8%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: \"Profit Target 12.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 12% account size $10,000 — $107.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 169,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 67,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: \"Trailing Max Loss 4%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: \"Profit Target 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 6% account size $10,000 — $67.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 198,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 77,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 10% account size $10,000 — $77.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 678,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 186,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 47,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 6% account size $10,000 — $47.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 679,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 192,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "entry_price": 57,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 8% account size $10,000 — $57.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 680,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 204,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 147,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Swing account size $10,000 — $147.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 164,
-      "category": "forex",
+      "row_id": 91,
+      "category": "futures",
       "size": 25000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 197,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $25,000 — $197.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Direct uses withdrawal profit targets and a 20% consistency rule instead of winning days. These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
-      }
+      },
+      "split_pct": 90
     },
     {
-      "row_id": 176,
-      "category": "forex",
+      "row_id": 82,
+      "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 187,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: \"Trailing Max Loss 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: \"Profit Target 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 10% account size $25,000 — $187.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 182,
-      "category": "forex",
+      "row_id": 699,
+      "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "target_pct": 12,
-      "split_pct": 80,
-      "entry_price": 217,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 12%: \"Trailing Max Loss 8%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: \"Profit Target 12.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 12% account size $25,000 — $217.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 170,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 157,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha One 6%: \"Trailing Max Loss 4%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: \"Profit Target 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 6% account size $25,000 — $157.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 199,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 197,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 10% account size $25,000 — $197.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 687,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 187,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 117,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 6% account size $25,000 — $117.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 688,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 193,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "entry_price": 177,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 8% account size $25,000 — $177.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 689,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 205,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 247,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Swing account size $25,000 — $247.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 165,
-      "category": "forex",
+      "row_id": 92,
+      "category": "futures",
       "size": 50000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 257,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $50,000 — $257.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Direct uses withdrawal profit targets and a 20% consistency rule instead of winning days. These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
-      }
+      },
+      "split_pct": 90
     },
     {
-      "row_id": 177,
-      "category": "forex",
+      "row_id": 88,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 277,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: \"Trailing Max Loss 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: \"Profit Target 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 10% account size $50,000 — $277.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 183,
-      "category": "forex",
+      "row_id": 737,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "target_pct": 12,
-      "split_pct": 80,
-      "entry_price": 347,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Alpha Daily",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 12%: \"Trailing Max Loss 8%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: \"Profit Target 12.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 12% account size $50,000 — $347.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 171,
-      "category": "forex",
+      "row_id": 85,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 237,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 6%: \"Trailing Max Loss 4%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: \"Profit Target 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 6% account size $50,000 — $237.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 200,
-      "category": "forex",
+      "row_id": 700,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 337,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 10% account size $50,000 — $337.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 693,
-      "category": "forex",
+      "row_id": 83,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 188,
-      "category": "forex",
+      "row_id": 701,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 217,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 6% account size $50,000 — $217.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 694,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 194,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "entry_price": 297,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 8% account size $50,000 — $297.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 695,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 206,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 357,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Swing account size $50,000 — $357.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 166,
-      "category": "forex",
+      "row_id": 93,
+      "category": "futures",
       "size": 100000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 457,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $100,000 — $457.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Direct uses withdrawal profit targets and a 20% consistency rule instead of winning days. These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
         }
-      }
+      },
+      "split_pct": 90
     },
     {
-      "row_id": 178,
-      "category": "forex",
+      "row_id": 89,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 477,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: \"Trailing Max Loss 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: \"Profit Target 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 10% account size $100,000 — $477.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 184,
-      "category": "forex",
+      "row_id": 86,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 12%",
-      "dd_type": "Dynamic",
-      "target_pct": 12,
-      "split_pct": 80,
-      "entry_price": 587,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 12%: \"Trailing Max Loss 8%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 12%: \"Profit Target 12.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 12% account size $100,000 — $587.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 172,
-      "category": "forex",
+      "row_id": 696,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 397,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 6%: \"Trailing Max Loss 4%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: \"Profit Target 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 6% account size $100,000 — $397.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 201,
-      "category": "forex",
+      "row_id": 84,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 597,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 10% account size $100,000 — $597.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 681,
-      "category": "forex",
+      "row_id": 697,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 189,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 397,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 6% account size $100,000 — $397.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 682,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 195,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "entry_price": 527,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 8% account size $100,000 — $527.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 683,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 207,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 577,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Swing account size $100,000 — $577.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 167,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 94,
+      "category": "futures",
+      "size": 150000,
       "type": "Direct",
-      "platform": "MT5",
-      "variant_name": "Alpha Direct",
-      "dd_type": "Dynamic",
-      "entry_price": 897,
-      "split_pct": 90,
-      "source_url": "https://alphacapitalgroup.uk/",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha Direct: \"Trailing Max Loss 5%\"",
-          "url": "https://alphacapitalgroup.uk/"
-        },
-        "entry_price": {
-          "quote": "Alpha Direct account size $200,000 — $897.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         },
         "split_pct": {
-          "quote": "Alpha Direct: \"Performance Split 90%\"",
-          "url": "https://alphacapitalgroup.uk/"
+          "quote": "Direct uses withdrawal profit targets and a 20% consistency rule instead of winning days. These plans offer a 90% performance split.",
+          "url": "https://alpha-futures.com/"
+        }
+      },
+      "split_pct": 90
+    },
+    {
+      "row_id": 90,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
+      "evidence": {
+        "dd_type": {
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 179,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 87,
+      "category": "futures",
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 10%",
-      "dd_type": "Dynamic",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 947,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 10%: \"Trailing Max Loss 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 10%: \"Profit Target 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 10% account size $200,000 — $947.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 173,
-      "category": "forex",
-      "size": 200000,
+      "row_id": 698,
+      "category": "futures",
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha One 6%",
-      "dd_type": "Dynamic",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 647,
-      "source_url": "https://alphacapitalgroup.uk/product/alpha-one",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "dd_type": "EOD",
+      "source_url": "https://alpha-futures.com/",
       "evidence": {
         "dd_type": {
-          "quote": "Alpha One 6%: \"Trailing Max Loss 4%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "target_pct": {
-          "quote": "Alpha One 6%: \"Profit Target 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "split_pct": {
-          "quote": "Alpha One: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        },
-        "entry_price": {
-          "quote": "Alpha One 6% account size $200,000 — $647.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/alpha-one"
-        }
-      }
-    },
-    {
-      "row_id": 202,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10%",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 1097,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 10% account size $200,000 — $1097.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 684,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 10% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 10%: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 10%: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 190,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6%",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "entry_price": 797,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 6% account size $200,000 — $797.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 685,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 6% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 6%: \"Max Loss 6.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 6%: \"Profit Target 1 6.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 196,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8%",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "entry_price": 997,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Alpha Pro 8% account size $200,000 — $997.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 686,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Pro 8% (Bi-Weekly)",
-      "dd_type": "Static",
-      "target_pct": 8,
-      "split_pct": 80,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Alpha Pro 8%: \"Max Loss 8.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Alpha Pro 8%: \"Profit Target 1 8.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Alpha Pro: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        }
-      }
-    },
-    {
-      "row_id": 208,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / cTrader / DXtrade / TradeLocker",
-      "variant_name": "Alpha Swing",
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "entry_price": 1097,
-      "source_url": "https://alphacapitalgroup.uk/product/2-step",
-      "evidence": {
-        "dd_type": {
-          "quote": "Swing: \"Max Loss 10.00%\"; 2-Step: \"Static Drawdown From 6%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "target_pct": {
-          "quote": "Swing: \"Profit Target 1 10.00%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "split_pct": {
-          "quote": "Swing: \"Performance Split 80%\"",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
-        },
-        "entry_price": {
-          "quote": "Swing account size $200,000 — $1097.00 One time pay",
-          "url": "https://alphacapitalgroup.uk/product/2-step"
+          "quote": "Every plan uses an EOD trailing Maximum Loss Limit, based on the highest end-of-day balance. It stops trailing at the starting balance.",
+          "url": "https://alpha-futures.com/"
         }
       }
     }
