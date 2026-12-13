@@ -1,2285 +1,682 @@
 {
   "role": "verifier",
-  "run_id": "20261213T091450-apex-trader-funding",
-  "finished_at": "2026-12-13T09:29:08.662Z",
+  "run_id": "20261213T102002-bitfunded",
+  "finished_at": "2026-12-13T10:28:57.291Z",
   "status": "partial",
-  "notes": "Apex Trader Funding audit completed on rendered official pages. Known programs: 69; programs written: 69; programs with verified entry_price: 69. Cloud-browser test passed: Chrome browser 1, official tab 1577111873. Official homepage product selector was fully scrolled and configured by visible selectors for Rithmic, Tradovate, and Wealthcharts; EOD Trail and Intraday Trail; Standard, No Activation Fee, and Instant Funding; sizes 25K/50K/100K/150K where offered. Exact rendered values were read from each configured page, with source URLs retaining all selector states. The official Legacy Products page was read for Tradovate, WealthCharts, and Rithmic across 25K/50K/100K/150K/250K/300K. Current catalog includes EOD Trail, Intraday Trail, 50K Instant Sim Funded, and a limited-time Legacy catalog. The homepage says legacy accounts are normally no longer available for new purchases, but the live Legacy Products page explicitly says they are currently available for a limited time, so they were not marked discontinued. Active promotion: official coupon page https://apextraderfunding.com/coupon-code/ shows \"Apex Trader Funding Coupon Codes: All Evals 90% Off | Use code: SAVENOW\" and \"90% Off First Month – 80% Off any recurring\"; it is only for new account signups, not past/present accounts, billing adjustments, resets, or PA activation fees. Because it requires a coupon, discounted amounts were not written to discount_pct; entry_price uses the higher undiscounted amount shown beside the coupon amount. Source conflicts: legacy homepage messaging conflicts with the live limited-time Legacy Products page; the live product page was used and the conflict is recorded. Exact Legacy trailing-threshold mechanics were not mapped to an allowed dd_type, so dd_type was omitted for Legacy rows. Known Instant Funding type is preserved exactly from tasks.json even though allowed.type does not list it. No searcher.json, third-party sources, hidden/API/page-source data, paid tools, login, purchase, TinyFish, or scheduling/automation tools were used. Remaining limitation: exact product-specific PA payout conditions beyond the rendered selector fields were not added; status is partial rather than guessed ok.",
+  "notes": "BitFunded audit completed from rendered official pages. Known programs: 30; programs written: 30; verified entry_price: 0. Cloud Browser Use succeeded as the first required tool (Chrome browser 1, official tab 1577120065). Official homepage, FAQ, Terms of Use (last updated 8 December 2026), public enrollment link, and the official BitFunded User Guide were read and scrolled. The public enrollment link https://trader.bitfunded.com/client/challenge/ redirected to https://trader.bitfunded.com/client/login?redirect=/challenge/; the homepage Get Started link was also followed and did not expose a public configurator. Two public enrollment attempts therefore failed to expose a visitor-visible purchase form or Total due. The User Guide Challenge Type page showed tables for One Step, One Step Express, Two Steps, and Instant Funding, but it is a help-center/rules page, not an allowed source for entry_price under this audit's strict source rule; its listed prices were therefore not written. Flex Challenge rows (row_ids 738, 739, 740, 741, 742, 743, 744) were not present in the public Challenge Type or Challenge & Trader Stage tables and remain unresolved. Conditions confirmed from the official rules page: 1-Step max loss 6%, max daily loss 4%, target 10%, profit share 80%; Express max loss 3%, max daily loss 3%, target 9%, profit share 80%; Instant max loss 6%, max daily loss 3%, profit share 60%; Two-Step profit share 80%, with stage-specific 8%/5% targets and 10%/8% max-loss levels not collapsed into single row fields. No dd_type was written because the official rules state percentages but do not identify the drawdown mechanism as EOD, Static, Dynamic, or Intraday. The current Terms say Bitfunded offers 2-Step, 1-Step, 1-Step Express, Day Trader, and Instant Funding products; Day Trader is not among known_programs and its fee/target varies by duration and payout boost, so no new fixed row was added. No active coupon or promotion was found on the reviewed official pages. No source conflicts for the condition fields. No discontinued rows established. Tools used: GitHub connector for tasks/README and delivery; Cloud Browser Use for official homepage, enrollment, FAQ, Terms, and GitBook rules. Firecrawl/web search were not used because the browser reached the official pages; no login credentials, purchase, paid tools, hidden/API/page-source data, searcher.json, TinyFish, or scheduling/automation tools were used. Remaining limitation: public purchase prices are behind the BitFunded login portal; all 30 entry_price fields remain intentionally omitted, and Flex-specific public rules/prices remain unresolved.",
   "discontinued": [],
-  "site_url": "https://apextraderfunding.com/",
+  "site_url": "https://www.bitfunded.com/",
   "programs": [
     {
-      "row_id": 419,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 25K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee",
+      "row_id": 524,
+      "category": "crypto",
+      "size": 2500,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "dd_usd": 150,
+      "dll_usd": 75,
+      "split_pct": 60,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: No Activation Fee SIZE: 25k; Starting Capital $25,000; $1090.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
         "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
+          "quote": "Instant Funding Challenge: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $25,000; Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1090,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
-    },
-    {
-      "row_id": 42,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 25K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: No Activation Fee SIZE: 25k; Starting Capital $25,000; $1090.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $25,000; Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1090,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
-    },
-    {
-      "row_id": 420,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 25K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: No Activation Fee SIZE: 25k; Starting Capital $25,000; $1090.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $25,000; Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1090,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
-    },
-    {
-      "row_id": 414,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 25K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: Standard SIZE: 25k; Starting Capital $25,000; $490.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $25,000; Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        }
-      },
-      "entry_price": 490,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
-    },
-    {
-      "row_id": 38,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 25K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: Standard SIZE: 25k; Starting Capital $25,000; $490.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $25,000; Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        }
-      },
-      "entry_price": 490,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
-    },
-    {
-      "row_id": 415,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 25K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: Standard SIZE: 25k; Starting Capital $25,000; $490.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $25,000; Daily Loss Limit $500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=25k&picker_fee=standard"
-        }
-      },
-      "entry_price": 490,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
-    },
-    {
-      "row_id": 459,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 25K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: No Activation Fee SIZE: 25k; Starting Capital $25,000; $690.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 690,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 34,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 25K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: No Activation Fee SIZE: 25k; Starting Capital $25,000; $690.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 690,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 460,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 25K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: No Activation Fee SIZE: 25k; Starting Capital $25,000; $690.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 690,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 454,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 25K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: Standard SIZE: 25k; Starting Capital $25,000; $197.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        }
-      },
-      "entry_price": 197,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 30,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 25K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: Standard SIZE: 25k; Starting Capital $25,000; $219.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        }
-      },
-      "entry_price": 219,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 455,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 25K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: Standard SIZE: 25k; Starting Capital $25,000; $197.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $25,000; Max Drawdown $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $25,000; Profit Target $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=25k&picker_fee=standard"
-        }
-      },
-      "entry_price": 197,
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 58,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 25K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Rithmic Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Rithmic Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Rithmic Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Rithmic Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        }
-      },
-      "entry_price": 197,
-      "monthly_fee": 197,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 46,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 25K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Tradovate Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $227/Month $22.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Tradovate Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $227/Month $22.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Tradovate Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $227/Month $22.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Tradovate Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $227/Month $22.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        }
-      },
-      "entry_price": 227,
-      "monthly_fee": 227,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 52,
-      "category": "Futures Prop",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 25K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your WealthCharts Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your WealthCharts Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your WealthCharts Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your WealthCharts Plan; 25K FULL; STARTING CAPITAL $25,000; Profit Goal $1,500; One-Time PA Fee $99.00; $197/Month $19.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        }
-      },
-      "entry_price": 197,
-      "monthly_fee": 197,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 429,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 50K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: No Activation Fee SIZE: 50k; Starting Capital $50,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $50,000; Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 43,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 50K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: No Activation Fee SIZE: 50k; Starting Capital $50,000; $1290.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $50,000; Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1290,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 430,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 50K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: No Activation Fee SIZE: 50k; Starting Capital $50,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $50,000; Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 424,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 50K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: Standard SIZE: 50k; Starting Capital $50,000; $599.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $50,000; Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        }
-      },
-      "entry_price": 599,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 39,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 50K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: Standard SIZE: 50k; Starting Capital $50,000; $599.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $50,000; Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        }
-      },
-      "entry_price": 599,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 425,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 50K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: Standard SIZE: 50k; Starting Capital $50,000; $599.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $50,000; Daily Loss Limit $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=50k&picker_fee=standard"
-        }
-      },
-      "entry_price": 599,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 469,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 50K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: No Activation Fee SIZE: 50k; Starting Capital $50,000; $890.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 890,
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 35,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 50K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: No Activation Fee SIZE: 50k; Starting Capital $50,000; $950.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 950,
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 470,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 50K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: No Activation Fee SIZE: 50k; Starting Capital $50,000; $890.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 890,
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 464,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 50K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: Standard SIZE: 50k; Starting Capital $50,000; $249.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        }
-      },
-      "entry_price": 249,
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 31,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 50K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: Standard SIZE: 50k; Starting Capital $50,000; $269.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        }
-      },
-      "entry_price": 269,
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 465,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 50K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: Standard SIZE: 50k; Starting Capital $50,000; $249.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $50,000; Max Drawdown $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $50,000; Profit Target $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=standard"
-        }
-      },
-      "entry_price": 249,
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 59,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 50K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Rithmic Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Rithmic Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Rithmic Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Rithmic Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        }
-      },
-      "entry_price": 247,
-      "monthly_fee": 247,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 47,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 50K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Tradovate Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $277/Month $27.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Tradovate Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $277/Month $27.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Tradovate Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $277/Month $27.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Tradovate Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $277/Month $27.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        }
-      },
-      "entry_price": 277,
-      "monthly_fee": 277,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 53,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 50K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your WealthCharts Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your WealthCharts Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your WealthCharts Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your WealthCharts Plan; 50K FULL; STARTING CAPITAL $50,000; Profit Goal $3,000; One-Time PA Fee $99.00; $247/Month $24.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        }
-      },
-      "entry_price": 247,
-      "monthly_fee": 247,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 513,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Instant Funding",
-      "platform": "Rithmic",
-      "variant_name": "Instant Rithmic 50K",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: Instant Funding SIZE: 50k; $1,970.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
-        "dd_type": {
-          "quote": "$50K INSTANT SIM FUNDED - INTRADAY; Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
-        "dd_usd": {
-          "quote": "Starting Sim Capital $50,000; Max Drawdown $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
-        "dll_usd": {
-          "quote": "Starting Sim Capital $50,000; Daily Loss Limit (Hard Breach) $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "Instant Funding Challenge: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "split_pct": {
-          "quote": "Profit Split N/A - 100%",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "Instant Funding Challenge: Profit Share Ratio 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
-      },
-      "entry_price": 1970,
-      "dd_type": "Intraday",
-      "dd_usd": 1500,
-      "dll_usd": 1000,
-      "split_pct": 100
+      }
     },
     {
-      "row_id": 512,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Instant Funding",
-      "platform": "Tradovate",
-      "variant_name": "Instant Tradovate 50K",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant",
+      "row_id": 527,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "split_pct": 60,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: Instant Funding SIZE: 50k; $1,970.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
-        "dd_type": {
-          "quote": "$50K INSTANT SIM FUNDED - INTRADAY; Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
         "dd_usd": {
-          "quote": "Starting Sim Capital $50,000; Max Drawdown $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "Instant Funding Challenge: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Sim Capital $50,000; Daily Loss Limit (Hard Breach) $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "Instant Funding Challenge: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "split_pct": {
-          "quote": "Profit Split N/A - 100%",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "Instant Funding Challenge: Profit Share Ratio 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
-      },
-      "entry_price": 1970,
-      "dd_type": "Intraday",
-      "dd_usd": 1500,
-      "dll_usd": 1000,
-      "split_pct": 100
+      }
     },
     {
-      "row_id": 514,
-      "category": "Futures Prop",
-      "size": 50000,
-      "type": "Instant Funding",
-      "platform": "WealthCharts",
-      "variant_name": "Instant WealthCharts 50K",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant",
+      "row_id": 529,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "dd_usd": 300,
+      "dll_usd": 200,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: Instant Funding SIZE: 50k; $1,970.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
-        "dd_type": {
-          "quote": "$50K INSTANT SIM FUNDED - INTRADAY; Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
-        },
         "dd_usd": {
-          "quote": "Starting Sim Capital $50,000; Max Drawdown $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Sim Capital $50,000; Daily Loss Limit (Hard Breach) $1,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "split_pct": {
-          "quote": "Profit Split N/A - 100%",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
-      },
-      "entry_price": 1970,
-      "dd_type": "Intraday",
+      }
+    },
+    {
+      "row_id": 528,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 150,
+      "dll_usd": 150,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "dll_usd": {
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 404,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Proprietary web-based platform + mobile app (BitFunded)",
+      "variant_name": "2-Step Challenge (8%/5% targets, USDT-denominated)",
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 738,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
+    },
+    {
+      "row_id": 515,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Instant Funding",
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "split_pct": 60,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "Instant Funding Challenge: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "dll_usd": {
+          "quote": "Instant Funding Challenge: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "Instant Funding Challenge: Profit Share Ratio 60%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 517,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "dd_usd": 600,
+      "dll_usd": 400,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "dll_usd": {
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 516,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 300,
+      "dll_usd": 300,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "dll_usd": {
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 405,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 739,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
+    },
+    {
+      "row_id": 521,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "dd_usd": 900,
+      "dll_usd": 600,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "dll_usd": {
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 520,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 450,
+      "dll_usd": 450,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "dll_usd": {
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 406,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 740,
+      "category": "crypto",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
+    },
+    {
+      "row_id": 526,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
       "dd_usd": 1500,
       "dll_usd": 1000,
-      "split_pct": 100
-    },
-    {
-      "row_id": 439,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 100K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee",
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: No Activation Fee SIZE: 100k; Starting Capital $100,000; $1490.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
         "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $100,000; Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1490,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 44,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 100K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: No Activation Fee SIZE: 100k; Starting Capital $100,000; $1590.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 525,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 750,
+      "dll_usd": 750,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $100,000; Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1590,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 440,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 100K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: No Activation Fee SIZE: 100k; Starting Capital $100,000; $1490.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 407,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 741,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
+    },
+    {
+      "row_id": 531,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $100,000; Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1490,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 434,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 100K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: Standard SIZE: 100k; Starting Capital $100,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 530,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 1500,
+      "dll_usd": 1500,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $100,000; Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 40,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 100K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: Standard SIZE: 100k; Starting Capital $100,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 408,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "split_pct": {
+          "quote": "Two steps Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 742,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
+    },
+    {
+      "row_id": 519,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "dd_usd": 6000,
+      "dll_usd": 4000,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $100,000; Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 435,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 100K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: Standard SIZE: 100k; Starting Capital $100,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 518,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 3000,
+      "dll_usd": 3000,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $100,000; Daily Loss Limit $1,500",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=100k&picker_fee=standard"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "dll_usd": 1500
-    },
-    {
-      "row_id": 479,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 100K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: No Activation Fee SIZE: 100k; Starting Capital $100,000; $790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
-      },
-      "entry_price": 790,
-      "dd_type": "Intraday",
-      "dd_usd": 3000,
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 36,
-      "category": "Futures Prop",
+      "row_id": 409,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 100K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "2-Step Challenge",
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: No Activation Fee SIZE: 100k; Starting Capital $100,000; $790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
+        "split_pct": {
+          "quote": "Two steps Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
-      },
-      "entry_price": 790,
-      "dd_type": "Intraday",
-      "dd_usd": 3000,
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 480,
-      "category": "Futures Prop",
+      "row_id": 743,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 100K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: No Activation Fee SIZE: 100k; Starting Capital $100,000; $790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 790,
-      "dd_type": "Intraday",
-      "dd_usd": 3000,
-      "target_pct": 6
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
     },
     {
-      "row_id": 474,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 100K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: Standard SIZE: 100k; Starting Capital $100,000; $790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        }
-      },
-      "entry_price": 790,
-      "dd_type": "Intraday",
-      "dd_usd": 3000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 32,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 100K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: Standard SIZE: 100k; Starting Capital $100,000; $790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        }
-      },
-      "entry_price": 790,
-      "dd_type": "Intraday",
-      "dd_usd": 3000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 475,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 100K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: Standard SIZE: 100k; Starting Capital $100,000; $790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $100,000; Max Drawdown $3,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $100,000; Profit Target $6,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=100k&picker_fee=standard"
-        }
-      },
-      "entry_price": 790,
-      "dd_type": "Intraday",
-      "dd_usd": 3000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 60,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 100K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Rithmic Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Rithmic Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Rithmic Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Rithmic Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        }
-      },
-      "entry_price": 397,
-      "monthly_fee": 397,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 48,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 100K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Tradovate Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $447/Month $44.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Tradovate Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $447/Month $44.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Tradovate Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $447/Month $44.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Tradovate Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $447/Month $44.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        }
-      },
-      "entry_price": 447,
-      "monthly_fee": 447,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 54,
-      "category": "Futures Prop",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 100K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your WealthCharts Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your WealthCharts Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your WealthCharts Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your WealthCharts Plan; 100K FULL; STARTING CAPITAL $100,000; Profit Goal $6,000; One-Time PA Fee $99.00; $397/Month $39.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        }
-      },
-      "entry_price": 397,
-      "monthly_fee": 397,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 449,
-      "category": "Futures Prop",
+      "row_id": 523,
+      "category": "crypto",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 150K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Challenge",
+      "dd_usd": 9000,
+      "dll_usd": 6000,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
       "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: No Activation Fee SIZE: 150k; Starting Capital $150,000; $2790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
         "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
+          "quote": "One step Evaluation: Max. Loss 6%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $150,000; Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 2790,
-      "dd_type": "EOD",
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 45,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 150K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: No Activation Fee SIZE: 150k; Starting Capital $150,000; $2790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
+          "quote": "One step Evaluation: Max. Daily Loss 4%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
+          "quote": "One step Evaluation: Profit Target 10%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One step Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        }
+      }
+    },
+    {
+      "row_id": 522,
+      "category": "crypto",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "1-Step Express Challenge",
+      "dd_usd": 4500,
+      "dll_usd": 4500,
+      "target_pct": 9,
+      "split_pct": 80,
+      "source_url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage",
+      "evidence": {
+        "dd_usd": {
+          "quote": "One Step Express Evaluation: Max. Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         },
         "dll_usd": {
-          "quote": "Starting Capital $150,000; Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
+          "quote": "One Step Express Evaluation: Max. Daily Loss 3%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "target_pct": {
+          "quote": "One Step Express Evaluation: Profit Target 9%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
+        },
+        "split_pct": {
+          "quote": "One Step Express Evaluation: Profit Share Ratio 80%",
+          "url": "https://bitfunded.gitbook.io/support/introduction/challenge-and-trader-stage"
         }
-      },
-      "entry_price": 2790,
-      "dd_type": "EOD",
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dll_usd": 2000
+      }
     },
     {
-      "row_id": 450,
-      "category": "Futures Prop",
+      "row_id": 744,
+      "category": "crypto",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 150K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: No Activation Fee SIZE: 150k; Starting Capital $150,000; $2790.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $150,000; Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 2790,
-      "dd_type": "EOD",
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 444,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "EOD 150K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: EOD Trail FEE: Standard SIZE: 150k; Starting Capital $150,000; $2190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $150,000; Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        }
-      },
-      "entry_price": 2190,
-      "dd_type": "EOD",
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 41,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "EOD 150K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: EOD Trail FEE: Standard SIZE: 150k; Starting Capital $150,000; $2190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $150,000; Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        }
-      },
-      "entry_price": 2190,
-      "dd_type": "EOD",
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 445,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "EOD 150K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: EOD Trail FEE: Standard SIZE: 150k; Starting Capital $150,000; $2190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type End Of Day",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        },
-        "dll_usd": {
-          "quote": "Starting Capital $150,000; Daily Loss Limit $2,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=trail-eod&picker_balance=150k&picker_fee=standard"
-        }
-      },
-      "entry_price": 2190,
-      "dd_type": "EOD",
-      "dd_usd": 4000,
-      "target_pct": 6,
-      "dll_usd": 2000
-    },
-    {
-      "row_id": 489,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 150K No Fee Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: No Activation Fee SIZE: 150k; Starting Capital $150,000; $1890.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1890,
-      "dd_type": "Intraday",
-      "dd_usd": 4000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 37,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 150K No Fee Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: No Activation Fee SIZE: 150k; Starting Capital $150,000; $1890.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1890,
-      "dd_type": "Intraday",
-      "dd_usd": 4000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 490,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 150K No Fee WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: No Activation Fee SIZE: 150k; Starting Capital $150,000; $1890.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=nofee"
-        }
-      },
-      "entry_price": 1890,
-      "dd_type": "Intraday",
-      "dd_usd": 4000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 484,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Intraday 150K Standard Rithmic",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Rithmic TYPE: Intraday Trail FEE: Standard SIZE: 150k; Starting Capital $150,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Rithmic&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "Intraday",
-      "dd_usd": 4000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 33,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Intraday 150K Standard Tradovate",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Tradovate TYPE: Intraday Trail FEE: Standard SIZE: 150k; Starting Capital $150,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "Intraday",
-      "dd_usd": 4000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 485,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Intraday 150K Standard WealthCharts",
-      "source_url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard",
-      "evidence": {
-        "entry_price": {
-          "quote": "VENDOR: Wealthcharts TYPE: Intraday Trail FEE: Standard SIZE: 150k; Starting Capital $150,000; $1190.00",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_type": {
-          "quote": "Drawdown Type Intraday Trail",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "dd_usd": {
-          "quote": "Starting Capital $150,000; Max Drawdown $4,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        },
-        "target_pct": {
-          "quote": "Starting Capital $150,000; Profit Target $9,000",
-          "url": "https://apextraderfunding.com/?picker_vendor=Wealthcharts&picker_type=intraday-trail&picker_balance=150k&picker_fee=standard"
-        }
-      },
-      "entry_price": 1190,
-      "dd_type": "Intraday",
-      "dd_usd": 4000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 61,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 150K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Rithmic Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Rithmic Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Rithmic Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Rithmic Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        }
-      },
-      "entry_price": 647,
-      "monthly_fee": 647,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 49,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 150K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Tradovate Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $729/Month $72.90/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Tradovate Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $729/Month $72.90/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Tradovate Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $729/Month $72.90/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Tradovate Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $729/Month $72.90/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        }
-      },
-      "entry_price": 729,
-      "monthly_fee": 729,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 55,
-      "category": "Futures Prop",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 150K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your WealthCharts Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your WealthCharts Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your WealthCharts Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your WealthCharts Plan; 150K FULL; STARTING CAPITAL $150,000; Profit Goal $9,000; One-Time PA Fee $99.00; $647/Month $64.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        }
-      },
-      "entry_price": 647,
-      "monthly_fee": 647,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 62,
-      "category": "Futures Prop",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 250K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Rithmic Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Rithmic Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Rithmic Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Rithmic Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        }
-      },
-      "entry_price": 697,
-      "monthly_fee": 697,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 50,
-      "category": "Futures Prop",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 250K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Tradovate Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $747/Month $74.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Tradovate Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $747/Month $74.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Tradovate Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $747/Month $74.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Tradovate Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $747/Month $74.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        }
-      },
-      "entry_price": 747,
-      "monthly_fee": 747,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 56,
-      "category": "Futures Prop",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 250K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your WealthCharts Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your WealthCharts Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your WealthCharts Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your WealthCharts Plan; 250K FULL; STARTING CAPITAL $250,000; Profit Goal $15,000; One-Time PA Fee $99.00; $697/Month $69.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        }
-      },
-      "entry_price": 697,
-      "monthly_fee": 697,
-      "activation_fee": 99,
-      "target_pct": 6
-    },
-    {
-      "row_id": 63,
-      "category": "Futures Prop",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Rithmic",
-      "variant_name": "Legacy Eval Rithmic 300K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Rithmic Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Rithmic Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Rithmic Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Rithmic Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#rithmic_products_v2"
-        }
-      },
-      "entry_price": 797,
-      "monthly_fee": 797,
-      "activation_fee": 99,
-      "target_pct": 6.6666666667
-    },
-    {
-      "row_id": 51,
-      "category": "Futures Prop",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Tradovate",
-      "variant_name": "Legacy Eval Tradovate 300K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your Tradovate Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $847/Month $84.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your Tradovate Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $847/Month $84.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your Tradovate Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $847/Month $84.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your Tradovate Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $847/Month $84.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#tradovate_products_v2"
-        }
-      },
-      "entry_price": 847,
-      "monthly_fee": 847,
-      "activation_fee": 99,
-      "target_pct": 6.6666666667
-    },
-    {
-      "row_id": 57,
-      "category": "Futures Prop",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "WealthCharts",
-      "variant_name": "Legacy Eval WealthCharts 300K",
-      "source_url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2",
-      "evidence": {
-        "entry_price": {
-          "quote": "Select Your WealthCharts Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "monthly_fee": {
-          "quote": "Select Your WealthCharts Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "activation_fee": {
-          "quote": "Select Your WealthCharts Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        },
-        "target_pct": {
-          "quote": "Select Your WealthCharts Plan; 300K FULL; STARTING CAPITAL $300,000; Profit Goal $18,000; One-Time PA Fee $99.00; $797/Month $79.70/Month – (with Coupon Code)",
-          "url": "https://apextraderfunding.com/legacy-products/#wealthcharts_products_v2"
-        }
-      },
-      "entry_price": 797,
-      "monthly_fee": 797,
-      "activation_fee": 99,
-      "target_pct": 6.6666666667
+      "platform": "BitFunded platform (web/app)",
+      "variant_name": "Flex Challenge",
+      "source_url": "https://www.bitfunded.com/"
     }
   ]
 }
