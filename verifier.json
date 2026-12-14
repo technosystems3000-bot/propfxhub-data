@@ -1,2193 +1,979 @@
 {
   "role": "verifier",
-  "run_id": "20261214T131244-e8-markets",
-  "finished_at": "2026-12-14T13:38:00Z",
+  "run_id": "20261214T141752-ftmo",
+  "finished_at": "2026-12-14T14:32:04Z",
   "status": "partial",
-  "notes": "Total known programs: 58. Programs written: 54, all with verified entry_price from the rendered official configurators. Unresolved known rows: 257, 258, 259, 260 (forex E8 Signature, $25K/$50K/$100K/$150K): the current e8markets.com Classic Markets configurator exposes E8 One, E8 Pro and E8 Classic only; E8 Signature is exposed on the separate official e8futures.com futures configurator, so the forex Signature price was not assumed. Current official pages also expose more products/sizes than the known list; no extra unrecognized rows were added because all published current products mapped to known configurations. Browser Use cloud test succeeded: Chrome opened https://e8markets.com/ and https://e8futures.com/. Browser Use was the primary tool; no higher-priority browser was skipped. Official rendered pages read and fully scrolled: https://e8markets.com/compare-simfi-funded-accounts (Classic Markets and Perpetual selectors; E8 One, E8 Pro, E8 Classic; all visible sizes and the Classic 2%/No limit selector), https://e8markets.com/perpetual-futures?market=perpetual (official perpetual product page), and https://e8futures.com/ (E8 Signature, E8 Zero MAX, E8 Zero Starter; every visible size). E8 Classic prices: 15% OFF list prices; No Daily Drawdown is a distinct selector with separate list prices. E8 One/Pro Classic Markets: 30% OFF. E8 One/Pro Perpetual: 50% OFF. Futures products: 25% OFF for E8 Signature and 35% OFF for Zero products. The pages also displayed promo code E8BF and futures code E8; coupon codes were not applied to discount_pct. Conditions are from the same selected rendered configurations: Classic static drawdown 5%, target 8%, daily 2% or no daily limit; E8 One dynamic 6%, target 9%, daily 4%; E8 Pro static 6%, target 6%, daily 2.5%; perpetual One dynamic 8%, target 12%, daily 5.3%; perpetual Pro static 8%, target 8%, daily 2.5%; futures EOD Dynamic Drawdown 3%, with target shown per family. No searcher.json or third-party source was read.",
-  "site_url": "https://e8markets.com/",
+  "notes": "Total known programs: 24; programs written: 24; programs with verified entry_price: 24. Cloud-browser test succeeded (Chrome/CDP). Used Browser Use first: FTMO homepage full scroll and CFD pricing tabs 2-Step, 1-Step, Instant; FTMO 1-Step product page; Trading Objectives page with Instant, 1-Step and 2-Step rule accordions; FTMO Futures homepage full scroll with Growth and Pro selectors. Official pages showed EUR-denominated CFD prices despite the USD selector being active; prices are recorded exactly as visibly rendered. 1-Step $100K shows €399 current and €499 crossed-out; 2-Step $100K shows €439 current and €540 crossed-out; entry_price records the higher list price and discount_pct is calculated to one decimal as permitted. CFD platforms are copied exactly from known rows; the current homepage also mentions TradingView while known rows specify DXtrade. Futures page currently exposes Growth and Pro; known Growth Evaluation/Pro Evaluation labels were mapped to the corresponding current visible plans, with their known platform strings retained. Growth/Pro are monthly prices shown with /mo; no separate monthly_fee field was added because the page did not label a field 'monthly fee'. Unresolved limitation: FTMO does not expose a distinct current selector named 'Growth Evaluation' or 'Pro Evaluation' on the public futures page; this mapping should be compared independently. No source conflicts or coupon codes beyond the displayed automatic 1-Step special and crossed-out prices.",
+  "site_url": "https://ftmo.com/en/",
   "programs": [
     {
-      "row_id": 576,
-      "category": "forex",
-      "size": 2000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 29,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic · Account · $2,000\nOne phase\nDaily drawdown\n2%$29\n$25\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic · Account · $2,000\nStatic Drawdown\n$100",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic · Account · $2,000\nProfit Target\n$160\nStatic Drawdown\n$100",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Classic · Account · $2,000\nDaily drawdown\n$40",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic · Account · $2,000\nProfit Target\n$160",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic · Account · $2,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 100,
-      "dll_usd": 40,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 575,
-      "category": "forex",
-      "size": 2000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 36,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $2,000\nOne phase\nDaily drawdown\nNo Daily Limit$36\n$31\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $2,000\nStatic Drawdown\n$100",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $2,000\nProfit Target\n$160\nStatic Drawdown\n$100",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $2,000\nProfit Target\n$160",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $2,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 100,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 583,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 59,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic · Account · $5,000\nOne phase\nDaily drawdown\n2%$59\n$50\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic · Account · $5,000\nStatic Drawdown\n$250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic · Account · $5,000\nProfit Target\n$400\nStatic Drawdown\n$250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Classic · Account · $5,000\nDaily drawdown\n$100",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic · Account · $5,000\nProfit Target\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic · Account · $5,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 100,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 582,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 69,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $5,000\nOne phase\nDaily drawdown\nNo Daily Limit$69\n$59\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $5,000\nStatic Drawdown\n$250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $5,000\nProfit Target\n$400\nStatic Drawdown\n$250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $5,000\nProfit Target\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $5,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 573,
+      "row_id": 128,
       "category": "forex",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 119,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic · Account · $10,000\nOne phase\nDaily drawdown\n2%$119\n$101\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic · Account · $10,000\nStatic Drawdown\n$500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic · Account · $10,000\nProfit Target\n$800\nStatic Drawdown\n$500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Classic · Account · $10,000\nDaily drawdown\n$200",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic · Account · $10,000\nProfit Target\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic · Account · $10,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 200,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 572,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 129,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $10,000\nOne phase\nDaily drawdown\nNo Daily Limit$129\n$110\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $10,000\nStatic Drawdown\n$500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $10,000\nProfit Target\n$800\nStatic Drawdown\n$500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $10,000\nProfit Target\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $10,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 579,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 229,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic · Account · $25,000\nOne phase\nDaily drawdown\n2%$229\n$195\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic · Account · $25,000\nStatic Drawdown\n$1,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic · Account · $25,000\nProfit Target\n$2,000\nStatic Drawdown\n$1,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Classic · Account · $25,000\nDaily drawdown\n$500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic · Account · $25,000\nProfit Target\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic · Account · $25,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1250,
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 89,
+      "dd_usd": 1000,
       "dll_usd": 500,
-      "target_pct": 8,
-      "split_pct": 80
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $10,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €89",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $10,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €89",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $10,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €89",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $10,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €89",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes a static limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $10,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €89",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 578,
+      "row_id": 129,
       "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 250,
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €250",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $25,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €250",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $25,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €250",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $25,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €250",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes a static limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $25,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €250",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 130,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 345,
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $50,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €345",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $50,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €345",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $50,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €345",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $50,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €345",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes a static limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $50,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €345",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 131,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 540,
+      "dd_usd": 10000,
+      "dll_usd": 5000,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Best value Account $100,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €439 €540",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Best value Account $100,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €439 €540",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Best value Account $100,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €439 €540",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Best value Account $100,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €439 €540",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes a static limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Best value Account $100,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €439 €540",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "discount_pct": {
+          "quote": "Best value Account $100,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €439 €540",
+          "url": "https://ftmo.com/en/"
+        }
+      },
+      "target_pct": 10,
+      "discount_pct": 18.7
+    },
+    {
+      "row_id": 132,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 2-Step",
+      "entry_price": 1080,
+      "dd_usd": 20000,
+      "dll_usd": 10000,
+      "split_pct": 90,
+      "dd_type": "Static",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $200,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €1,080",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $200,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €1,080",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $200,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €1,080",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $200,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €1,080",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes a static limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $200,000 PHASE 1 PHASE 2 10% 5% 5% 10% 4 days Unlimited Yes 100% Up to 90% €1,080",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 133,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 79,
+      "dd_usd": 1000,
+      "dll_usd": 300,
+      "split_pct": 90,
+      "dd_type": "EOD",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $10,000 10% 3% 10% Unlimited 50% 90% €79",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $10,000 10% 3% 10% Unlimited 50% 90% €79",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $10,000 10% 3% 10% Unlimited 50% 90% €79",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $10,000 10% 3% 10% Unlimited 50% 90% €79",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an end-of-day trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $10,000 10% 3% 10% Unlimited 50% 90% €79",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 134,
+      "category": "forex",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 199,
+      "dd_usd": 2500,
+      "dll_usd": 750,
+      "split_pct": 90,
+      "dd_type": "EOD",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25,000 10% 3% 10% Unlimited 50% 90% €199",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $25,000 10% 3% 10% Unlimited 50% 90% €199",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $25,000 10% 3% 10% Unlimited 50% 90% €199",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $25,000 10% 3% 10% Unlimited 50% 90% €199",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an end-of-day trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $25,000 10% 3% 10% Unlimited 50% 90% €199",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 135,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
       "entry_price": 319,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
+      "dd_usd": 5000,
+      "dll_usd": 1500,
+      "split_pct": 90,
+      "dd_type": "EOD",
+      "source_url": "https://ftmo.com/en/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $25,000\nOne phase\nDaily drawdown\nNo Daily Limit$319\n$271\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $25,000\nStatic Drawdown\n$1,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% 10% Unlimited 50% 90% €319",
+          "url": "https://ftmo.com/en/"
         },
         "dd_usd": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $25,000\nProfit Target\n$2,000\nStatic Drawdown\n$1,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $25,000\nProfit Target\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $25,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 585,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic",
-      "entry_price": 449,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Classic · Account · $50,000\nOne phase\nDaily drawdown\n2%$449\n$382\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic · Account · $50,000\nStatic Drawdown\n$2,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Classic · Account · $50,000\nProfit Target\n$4,000\nStatic Drawdown\n$2,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% 10% Unlimited 50% 90% €319",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
         "dll_usd": {
-          "quote": "E8 Classic · Account · $50,000\nDaily drawdown\n$1,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Classic · Account · $50,000\nProfit Target\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% 10% Unlimited 50% 90% €319",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
         "split_pct": {
-          "quote": "E8 Classic · Account · $50,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% 10% Unlimited 50% 90% €319",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an end-of-day trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $50,000 10% 3% 10% Unlimited 50% 90% €319",
+          "url": "https://ftmo.com/en/trading-objectives/"
         }
       },
-      "dd_type": "Static",
+      "target_pct": 10
+    },
+    {
+      "row_id": 136,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 499,
+      "dd_usd": 10000,
+      "dll_usd": 3000,
+      "split_pct": 90,
+      "dd_type": "EOD",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Best value Account $100,000 10% 3% 10% Unlimited 50% 90% €399 €499",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Best value Account $100,000 10% 3% 10% Unlimited 50% 90% €399 €499",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Best value Account $100,000 10% 3% 10% Unlimited 50% 90% €399 €499",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Best value Account $100,000 10% 3% 10% Unlimited 50% 90% €399 €499",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an end-of-day trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Best value Account $100,000 10% 3% 10% Unlimited 50% 90% €399 €499",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "discount_pct": {
+          "quote": "Best value Account $100,000 10% 3% 10% Unlimited 50% 90% €399 €499",
+          "url": "https://ftmo.com/en/"
+        }
+      },
+      "target_pct": 10,
+      "discount_pct": 20
+    },
+    {
+      "row_id": 137,
+      "category": "forex",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Challenge 1-Step",
+      "entry_price": 999,
+      "dd_usd": 20000,
+      "dll_usd": 6000,
+      "split_pct": 90,
+      "dd_type": "EOD",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $200,000 10% 3% 10% Unlimited 50% 90% €999",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $200,000 10% 3% 10% Unlimited 50% 90% €999",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $200,000 10% 3% 10% Unlimited 50% 90% €999",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $200,000 10% 3% 10% Unlimited 50% 90% €999",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an end-of-day trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "target_pct": {
+          "quote": "Account $200,000 10% 3% 10% Unlimited 50% 90% €999",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 591,
+      "category": "forex",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 169,
+      "dd_usd": 500,
+      "dll_usd": 150,
+      "split_pct": 90,
+      "dd_type": "Intraday",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $5,000 10% 3% Unlimited 30% Up to 1:100 90% €169",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $5,000 10% 3% Unlimited 30% Up to 1:100 90% €169",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $5,000 10% 3% Unlimited 30% Up to 1:100 90% €169",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $5,000 10% 3% Unlimited 30% Up to 1:100 90% €169",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an intraday, balance-based trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      }
+    },
+    {
+      "row_id": 138,
+      "category": "forex",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 339,
+      "dd_usd": 1000,
+      "dll_usd": 300,
+      "split_pct": 90,
+      "dd_type": "Intraday",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $10,000 10% 3% Unlimited 30% Up to 1:100 90% €339",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $10,000 10% 3% Unlimited 30% Up to 1:100 90% €339",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $10,000 10% 3% Unlimited 30% Up to 1:100 90% €339",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $10,000 10% 3% Unlimited 30% Up to 1:100 90% €339",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an intraday, balance-based trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      }
+    },
+    {
+      "row_id": 139,
+      "category": "forex",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 749,
       "dd_usd": 2500,
-      "dll_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 80
+      "dll_usd": 750,
+      "split_pct": 90,
+      "dd_type": "Intraday",
+      "source_url": "https://ftmo.com/en/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account $25,000 10% 3% Unlimited 30% Up to 1:100 90% €749",
+          "url": "https://ftmo.com/en/"
+        },
+        "dd_usd": {
+          "quote": "Account $25,000 10% 3% Unlimited 30% Up to 1:100 90% €749",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dll_usd": {
+          "quote": "Account $25,000 10% 3% Unlimited 30% Up to 1:100 90% €749",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "split_pct": {
+          "quote": "Account $25,000 10% 3% Unlimited 30% Up to 1:100 90% €749",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an intraday, balance-based trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        }
+      }
     },
     {
-      "row_id": 584,
+      "row_id": 140,
       "category": "forex",
       "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8 Terminal",
-      "variant_name": "E8 Classic (No Daily Drawdown)",
-      "entry_price": 629,
-      "discount_pct": 15,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 1499,
+      "dd_usd": 5000,
+      "dll_usd": 1500,
+      "split_pct": 90,
+      "dd_type": "Intraday",
+      "source_url": "https://ftmo.com/en/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $50,000\nOne phase\nDaily drawdown\nNo Daily Limit$629\n$535\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $50,000\nStatic Drawdown\n$2,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% Unlimited 30% Up to 1:100 90% €1,499",
+          "url": "https://ftmo.com/en/"
         },
         "dd_usd": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $50,000\nProfit Target\n$4,000\nStatic Drawdown\n$2,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% Unlimited 30% Up to 1:100 90% €1,499",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
-        "target_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $50,000\nProfit Target\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+        "dll_usd": {
+          "quote": "Account $50,000 10% 3% Unlimited 30% Up to 1:100 90% €1,499",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
         "split_pct": {
-          "quote": "E8 Classic (No Daily Drawdown) · Account · $50,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account $50,000 10% 3% Unlimited 30% Up to 1:100 90% €1,499",
+          "url": "https://ftmo.com/en/trading-objectives/"
+        },
+        "dd_type": {
+          "quote": "The Maximum Loss rule establishes an intraday, balance-based trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
         }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80
+      }
     },
     {
-      "row_id": 241,
+      "row_id": 141,
       "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 48,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "MT4 / MT5 / cTrader / DXtrade",
+      "variant_name": "FTMO Instant Account",
+      "entry_price": 2999,
+      "dd_usd": 10000,
+      "dll_usd": 3000,
+      "split_pct": 90,
+      "dd_type": "Intraday",
+      "source_url": "https://ftmo.com/en/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 One · Account · $5,000\nOne phase\nDrawdown\n6% Max$48\n$34\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $5,000\nDynamic Drawdown\n$300",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Best value Account $100,000 10% 3% Unlimited 30% Up to 1:100 90% €2,999",
+          "url": "https://ftmo.com/en/"
         },
         "dd_usd": {
-          "quote": "E8 One · Account · $5,000\nProfit Target\n$450\nDynamic Drawdown\n$300",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Best value Account $100,000 10% 3% Unlimited 30% Up to 1:100 90% €2,999",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
         "dll_usd": {
-          "quote": "E8 One · Account · $5,000\nDaily drawdown\n$200",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $5,000\nProfit Target\n$450",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Best value Account $100,000 10% 3% Unlimited 30% Up to 1:100 90% €2,999",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
         "split_pct": {
-          "quote": "E8 One · Account · $5,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 200,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 249,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 28,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $5,000\nOne phase\nDrawdown\n6% Max$28\n$20\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Best value Account $100,000 10% 3% Unlimited 30% Up to 1:100 90% €2,999",
+          "url": "https://ftmo.com/en/trading-objectives/"
         },
         "dd_type": {
-          "quote": "E8 Pro · Account · $5,000\nStatic Drawdown\n$300",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $5,000\nProfit Target\n$300\nStatic Drawdown\n$300",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $5,000\nDaily drawdown\n$125",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $5,000\nProfit Target\n$300",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $5,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "The Maximum Loss rule establishes an intraday, balance-based trailing limit (the Maximum Loss Limit) below which your account equity cannot drop.",
+          "url": "https://ftmo.com/en/trading-objectives/"
         }
-      },
-      "dd_type": "Static",
-      "dd_usd": 300,
-      "dll_usd": 125,
-      "target_pct": 6,
-      "split_pct": 80
+      }
     },
     {
-      "row_id": 261,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 58,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $5,000\nOne phase\nPerpetual\nDrawdown\n8% Max$58\n$29\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $5,000\nDynamic Drawdown\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $5,000\nProfit Target\n$600\nDynamic Drawdown\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $5,000\nDaily drawdown\n$265",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $5,000\nProfit Target\n$600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $5,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 265,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 269,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 32,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $5,000\nOne phase\nPerpetual\nDrawdown\n8% Max$32\n$16\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $5,000\nStatic Drawdown\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $5,000\nProfit Target\n$400\nStatic Drawdown\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $5,000\nDaily drawdown\n$125",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $5,000\nProfit Target\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $5,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 400,
-      "dll_usd": 125,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 242,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 88,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One · Account · $10,000\nOne phase\nDrawdown\n6% Max$88\n$62\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $10,000\nDynamic Drawdown\n$600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 One · Account · $10,000\nProfit Target\n$900\nDynamic Drawdown\n$600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 One · Account · $10,000\nDaily drawdown\n$400",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $10,000\nProfit Target\n$900",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 One · Account · $10,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 400,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 250,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 59,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $10,000\nOne phase\nDrawdown\n6% Max$59\n$41\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $10,000\nStatic Drawdown\n$600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $10,000\nProfit Target\n$600\nStatic Drawdown\n$600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $10,000\nDaily drawdown\n$250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $10,000\nProfit Target\n$600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $10,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 600,
-      "dll_usd": 250,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 262,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 106,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $10,000\nOne phase\nPerpetual\nDrawdown\n8% Max$106\n$53\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $10,000\nDynamic Drawdown\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $10,000\nProfit Target\n$1,200\nDynamic Drawdown\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $10,000\nDaily drawdown\n$530",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $10,000\nProfit Target\n$1,200",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $10,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 800,
-      "dll_usd": 530,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 270,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 68,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $10,000\nOne phase\nPerpetual\nDrawdown\n8% Max$68\n$34\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $10,000\nStatic Drawdown\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $10,000\nProfit Target\n$800\nStatic Drawdown\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $10,000\nDaily drawdown\n$250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $10,000\nProfit Target\n$800",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $10,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 250,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 243,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 188,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One · Account · $25,000\nOne phase\nDrawdown\n6% Max$188\n$132\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $25,000\nDynamic Drawdown\n$1,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 One · Account · $25,000\nProfit Target\n$2,250\nDynamic Drawdown\n$1,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 One · Account · $25,000\nDaily drawdown\n$1,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $25,000\nProfit Target\n$2,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 One · Account · $25,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 1000,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 251,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 138,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $25,000\nOne phase\nDrawdown\n6% Max$138\n$97\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $25,000\nStatic Drawdown\n$1,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $25,000\nProfit Target\n$1,500\nStatic Drawdown\n$1,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $25,000\nDaily drawdown\n$625",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $25,000\nProfit Target\n$1,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $25,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 625,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 263,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 226,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $25,000\nOne phase\nPerpetual\nDrawdown\n8% Max$226\n$113\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $25,000\nDynamic Drawdown\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $25,000\nProfit Target\n$3,000\nDynamic Drawdown\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $25,000\nDaily drawdown\n$1,325",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $25,000\nProfit Target\n$3,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $25,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "dll_usd": 1325,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 271,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 148,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $25,000\nOne phase\nPerpetual\nDrawdown\n8% Max$148\n$74\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $25,000\nStatic Drawdown\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $25,000\nProfit Target\n$2,000\nStatic Drawdown\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $25,000\nDaily drawdown\n$625",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $25,000\nProfit Target\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $25,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "dll_usd": 625,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 244,
-      "category": "forex",
+      "row_id": 413,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 288,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
+      "platform": "",
+      "variant_name": "Growth",
+      "entry_price": 119,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 One · Account · $50,000\nOne phase\nDrawdown\n6% Max$288\n$202\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_type": {
-          "quote": "E8 One · Account · $50,000\nDynamic Drawdown\n$3,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "E8 One · Account · $50,000\nProfit Target\n$4,500\nDynamic Drawdown\n$3,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dll_usd": {
-          "quote": "E8 One · Account · $50,000\nDaily drawdown\n$2,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "E8 One · Account · $50,000\nProfit Target\n$4,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "split_pct": {
-          "quote": "E8 One · Account · $50,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500 Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
-      },
-      "dd_type": "Dynamic",
+      }
+    },
+    {
+      "row_id": 412,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "",
+      "variant_name": "Growth",
+      "entry_price": 169,
+      "dd_type": "EOD",
       "dd_usd": 3000,
       "dll_usd": 2000,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 252,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 218,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $50,000\nOne phase\nDrawdown\n6% Max$218\n$153\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $50,000\nStatic Drawdown\n$3,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $50,000\nProfit Target\n$3,000\nStatic Drawdown\n$3,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $50,000\nDaily drawdown\n$1,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $50,000\nProfit Target\n$3,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $50,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 3000,
-      "dll_usd": 1250,
       "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 264,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 346,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 One Perpetual · Account · $50,000\nOne phase\nPerpetual\nDrawdown\n8% Max$346\n$173\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_type": {
-          "quote": "E8 One Perpetual · Account · $50,000\nDynamic Drawdown\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $50,000\nProfit Target\n$6,000\nDynamic Drawdown\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $50,000\nDaily drawdown\n$2,650",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "E8 One Perpetual · Account · $50,000\nProfit Target\n$6,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "split_pct": {
-          "quote": "E8 One Perpetual · Account · $50,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000 Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 4000,
-      "dll_usd": 2650,
-      "target_pct": 12,
-      "split_pct": 80
+      }
     },
     {
-      "row_id": 272,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 228,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $50,000\nOne phase\nPerpetual\nDrawdown\n8% Max$228\n$114\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $50,000\nStatic Drawdown\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $50,000\nProfit Target\n$4,000\nStatic Drawdown\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $50,000\nDaily drawdown\n$1,250",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $50,000\nProfit Target\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $50,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 1250,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 245,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 488,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One · Account · $100,000\nOne phase\nDrawdown\n6% Max$488\n$342\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $100,000\nDynamic Drawdown\n$6,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 One · Account · $100,000\nProfit Target\n$9,000\nDynamic Drawdown\n$6,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 One · Account · $100,000\nDaily drawdown\n$4,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $100,000\nProfit Target\n$9,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 One · Account · $100,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 4000,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 253,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 468,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $100,000\nOne phase\nDrawdown\n6% Max$468\n$328\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $100,000\nStatic Drawdown\n$6,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $100,000\nProfit Target\n$6,000\nStatic Drawdown\n$6,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $100,000\nDaily drawdown\n$2,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $100,000\nProfit Target\n$6,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $100,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "dll_usd": 2500,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 265,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 586,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $100,000\nOne phase\nPerpetual\nDrawdown\n8% Max$586\n$293\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $100,000\nDynamic Drawdown\n$8,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $100,000\nProfit Target\n$12,000\nDynamic Drawdown\n$8,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $100,000\nDaily drawdown\n$5,300",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $100,000\nProfit Target\n$12,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $100,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 8000,
-      "dll_usd": 5300,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 273,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 488,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $100,000\nOne phase\nPerpetual\nDrawdown\n8% Max$488\n$244\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $100,000\nStatic Drawdown\n$8,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $100,000\nProfit Target\n$8,000\nStatic Drawdown\n$8,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $100,000\nDaily drawdown\n$2,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $100,000\nProfit Target\n$8,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $100,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 8000,
-      "dll_usd": 2500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 246,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 798,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One · Account · $200,000\nOne phase\nDrawdown\n6% Max$798\n$559\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $200,000\nDynamic Drawdown\n$12,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 One · Account · $200,000\nProfit Target\n$18,000\nDynamic Drawdown\n$12,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 One · Account · $200,000\nDaily drawdown\n$8,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $200,000\nProfit Target\n$18,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 One · Account · $200,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 8000,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 254,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 949,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $200,000\nOne phase\nDrawdown\n6% Max$949\n$664\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $200,000\nStatic Drawdown\n$12,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $200,000\nProfit Target\n$12,000\nStatic Drawdown\n$12,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $200,000\nDaily drawdown\n$5,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $200,000\nProfit Target\n$12,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $200,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 12000,
-      "dll_usd": 5000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 266,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 958,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $200,000\nOne phase\nPerpetual\nDrawdown\n8% Max$958\n$479\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $200,000\nDynamic Drawdown\n$16,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $200,000\nProfit Target\n$24,000\nDynamic Drawdown\n$16,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $200,000\nDaily drawdown\n$10,600",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $200,000\nProfit Target\n$24,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $200,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 16000,
-      "dll_usd": 10600,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 274,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 998,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $200,000\nOne phase\nPerpetual\nDrawdown\n8% Max$998\n$499\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $200,000\nStatic Drawdown\n$16,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $200,000\nProfit Target\n$16,000\nStatic Drawdown\n$16,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $200,000\nDaily drawdown\n$5,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $200,000\nProfit Target\n$16,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $200,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 16000,
-      "dll_usd": 5000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 247,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 1598,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One · Account · $400,000\nOne phase\nDrawdown\n6% Max$1,598\n$1,119\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $400,000\nDynamic Drawdown\n$24,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 One · Account · $400,000\nProfit Target\n$36,000\nDynamic Drawdown\n$24,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 One · Account · $400,000\nDaily drawdown\n$16,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $400,000\nProfit Target\n$36,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 One · Account · $400,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 24000,
-      "dll_usd": 16000,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 255,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 1999,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $400,000\nOne phase\nDrawdown\n6% Max$1,999\n$1,399\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $400,000\nStatic Drawdown\n$24,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $400,000\nProfit Target\n$24,000\nStatic Drawdown\n$24,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $400,000\nDaily drawdown\n$10,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $400,000\nProfit Target\n$24,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $400,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 24000,
-      "dll_usd": 10000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 267,
-      "category": "crypto",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 1918,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $400,000\nOne phase\nPerpetual\nDrawdown\n8% Max$1,918\n$959\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $400,000\nDynamic Drawdown\n$32,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $400,000\nProfit Target\n$48,000\nDynamic Drawdown\n$32,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $400,000\nDaily drawdown\n$21,200",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $400,000\nProfit Target\n$48,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $400,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 32000,
-      "dll_usd": 21200,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 275,
-      "category": "crypto",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 2098,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $400,000\nOne phase\nPerpetual\nDrawdown\n8% Max$2,098\n$1,049\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $400,000\nStatic Drawdown\n$32,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $400,000\nProfit Target\n$32,000\nStatic Drawdown\n$32,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $400,000\nDaily drawdown\n$10,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $400,000\nProfit Target\n$32,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $400,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 32000,
-      "dll_usd": 10000,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 248,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 One",
-      "entry_price": 1998,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One · Account · $500,000\nOne phase\nDrawdown\n6% Max$1,998\n$1,399\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 One · Account · $500,000\nDynamic Drawdown\n$30,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 One · Account · $500,000\nProfit Target\n$45,000\nDynamic Drawdown\n$30,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 One · Account · $500,000\nDaily drawdown\n$20,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 One · Account · $500,000\nProfit Target\n$45,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 One · Account · $500,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 30000,
-      "dll_usd": 20000,
-      "target_pct": 9,
-      "split_pct": 80
-    },
-    {
-      "row_id": 256,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X platforms / market-dependent",
-      "variant_name": "E8 Pro",
-      "entry_price": 2469,
-      "discount_pct": 30,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro · Account · $500,000\nOne phase\nDrawdown\n6% Max$2,469\n$1,728\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Pro · Account · $500,000\nStatic Drawdown\n$30,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro · Account · $500,000\nProfit Target\n$30,000\nStatic Drawdown\n$30,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro · Account · $500,000\nDaily drawdown\n$12,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Pro · Account · $500,000\nProfit Target\n$30,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Pro · Account · $500,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 30000,
-      "dll_usd": 12500,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 268,
-      "category": "crypto",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 One Perpetual",
-      "entry_price": 2398,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 One Perpetual · Account · $500,000\nOne phase\nPerpetual\nDrawdown\n8% Max$2,398\n$1,199\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 One Perpetual · Account · $500,000\nDynamic Drawdown\n$40,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 One Perpetual · Account · $500,000\nProfit Target\n$60,000\nDynamic Drawdown\n$40,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 One Perpetual · Account · $500,000\nDaily drawdown\n$26,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 One Perpetual · Account · $500,000\nProfit Target\n$60,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 One Perpetual · Account · $500,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Dynamic",
-      "dd_usd": 40000,
-      "dll_usd": 26500,
-      "target_pct": 12,
-      "split_pct": 80
-    },
-    {
-      "row_id": 276,
-      "category": "crypto",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "E8X perpetual",
-      "variant_name": "E8 Pro Perpetual",
-      "entry_price": 2598,
-      "discount_pct": 50,
-      "source_url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Pro Perpetual · Account · $500,000\nOne phase\nPerpetual\nDrawdown\n8% Max$2,598\n$1,299\n",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_type": {
-          "quote": "E8 Pro Perpetual · Account · $500,000\nStatic Drawdown\n$40,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dd_usd": {
-          "quote": "E8 Pro Perpetual · Account · $500,000\nProfit Target\n$40,000\nStatic Drawdown\n$40,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "dll_usd": {
-          "quote": "E8 Pro Perpetual · Account · $500,000\nDaily drawdown\n$12,500",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "target_pct": {
-          "quote": "E8 Pro Perpetual · Account · $500,000\nProfit Target\n$40,000",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        },
-        "split_pct": {
-          "quote": "E8 Pro Perpetual · Account · $500,000\nPayout\n80%",
-          "url": "https://e8markets.com/compare-simfi-funded-accounts?market=perpetual"
-        }
-      },
-      "dd_type": "Static",
-      "dd_usd": 40000,
-      "dll_usd": 12500,
-      "target_pct": 8,
-      "split_pct": 80
-    },
-    {
-      "row_id": 589,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 120,
-      "discount_pct": 25,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature · Account · $25,000\nOne phase\nEOD Dynamic Drawdown$120\n$90\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Signature · Account · $25,000\nEOD Dynamic Drawdown\n$750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Signature · Account · $25,000\nProfit Target\n$1,500\nEOD Dynamic Drawdown\n$750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Signature · Account · $25,000\nProfit Target\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Signature · Account · $25,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 750,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 590,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 170,
-      "discount_pct": 25,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature · Account · $50,000\nOne phase\nEOD Dynamic Drawdown$170\n$128\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Signature · Account · $50,000\nEOD Dynamic Drawdown\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Signature · Account · $50,000\nProfit Target\n$3,000\nEOD Dynamic Drawdown\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Signature · Account · $50,000\nProfit Target\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Signature · Account · $50,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 1500,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 587,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 280,
-      "discount_pct": 25,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature · Account · $100,000\nOne phase\nEOD Dynamic Drawdown$280\n$210\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Signature · Account · $100,000\nEOD Dynamic Drawdown\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Signature · Account · $100,000\nProfit Target\n$6,000\nEOD Dynamic Drawdown\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Signature · Account · $100,000\nProfit Target\n$6,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Signature · Account · $100,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 588,
+      "row_id": 411,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Signature",
-      "entry_price": 450,
-      "discount_pct": 25,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Signature · Account · $150,000\nOne phase\nEOD Dynamic Drawdown$450\n$338\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Signature · Account · $150,000\nEOD Dynamic Drawdown\n$4,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Signature · Account · $150,000\nProfit Target\n$9,000\nEOD Dynamic Drawdown\n$4,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Signature · Account · $150,000\nProfit Target\n$9,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Signature · Account · $150,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
+      "platform": "",
+      "variant_name": "Growth",
+      "entry_price": 229,
       "dd_type": "EOD",
       "dd_usd": 4500,
+      "dll_usd": 3000,
       "target_pct": 6,
-      "split_pct": 80
-    },
-    {
-      "row_id": 580,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 228,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Zero MAX · Account · $25,000\nOne phase\nEOD Dynamic Drawdown$228\n$148\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_type": {
-          "quote": "E8 Zero MAX · Account · $25,000\nEOD Dynamic Drawdown\n$750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "E8 Zero MAX · Account · $25,000\nProfit Target\n$1,625\nEOD Dynamic Drawdown\n$750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "E8 Zero MAX · Account · $25,000\nProfit Target\n$1,625",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "split_pct": {
-          "quote": "E8 Zero MAX · Account · $25,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000 Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 750,
-      "target_pct": 6.5,
-      "split_pct": 80
+      }
     },
     {
-      "row_id": 586,
+      "row_id": 143,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 328,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 119,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Zero MAX · Account · $50,000\nOne phase\nEOD Dynamic Drawdown$328\n$213\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_type": {
-          "quote": "E8 Zero MAX · Account · $50,000\nEOD Dynamic Drawdown\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "E8 Zero MAX · Account · $50,000\nProfit Target\n$3,250\nEOD Dynamic Drawdown\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "E8 Zero MAX · Account · $50,000\nProfit Target\n$3,250",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500",
+          "url": "https://ftmo.com/en/futures/"
         },
         "split_pct": {
-          "quote": "E8 Zero MAX · Account · $50,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $50K $119 /mo Profit Target $3,000 Max Drawdown (EoD) $2,000 Daily Loss $1,000 Soft · Sim–Funded Only Payout Cap (per request) $2,500 Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 1500,
-      "target_pct": 6.5,
-      "split_pct": 80
+      }
     },
     {
-      "row_id": 574,
+      "row_id": 145,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 588,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero MAX · Account · $100,000\nOne phase\nEOD Dynamic Drawdown$588\n$382\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Zero MAX · Account · $100,000\nEOD Dynamic Drawdown\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Zero MAX · Account · $100,000\nProfit Target\n$6,500\nEOD Dynamic Drawdown\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Zero MAX · Account · $100,000\nProfit Target\n$6,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Zero MAX · Account · $100,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 169,
       "dd_type": "EOD",
       "dd_usd": 3000,
-      "target_pct": 6.5,
-      "split_pct": 80
-    },
-    {
-      "row_id": 577,
-      "category": "futures",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero MAX",
-      "entry_price": 1088,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
       "evidence": {
         "entry_price": {
-          "quote": "E8 Zero MAX · Account · $200,000\nOne phase\nEOD Dynamic Drawdown$1,088\n$707\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_type": {
-          "quote": "E8 Zero MAX · Account · $200,000\nEOD Dynamic Drawdown\n$6,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "dd_usd": {
-          "quote": "E8 Zero MAX · Account · $200,000\nProfit Target\n$13,000\nEOD Dynamic Drawdown\n$6,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "target_pct": {
-          "quote": "E8 Zero MAX · Account · $200,000\nProfit Target\n$13,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000",
+          "url": "https://ftmo.com/en/futures/"
         },
         "split_pct": {
-          "quote": "E8 Zero MAX · Account · $200,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
+          "quote": "Account size $100K $169 /mo Profit Target $6,000 Max Drawdown (EoD) $3,000 Daily Loss $2,000 Soft · Sim–Funded Only Payout Cap (per request) $3,000 Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
         }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 6000,
-      "target_pct": 6.5,
-      "split_pct": 80
+      }
     },
     {
-      "row_id": 581,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 128,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter · Account · $25,000\nOne phase\nEOD Dynamic Drawdown$128\n$83\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Zero Starter · Account · $25,000\nEOD Dynamic Drawdown\n$750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Zero Starter · Account · $25,000\nProfit Target\n$1,625\nEOD Dynamic Drawdown\n$750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Zero Starter · Account · $25,000\nProfit Target\n$1,625",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Zero Starter · Account · $25,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 750,
-      "target_pct": 6.5,
-      "split_pct": 80
-    },
-    {
-      "row_id": 277,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 218,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter · Account · $50,000\nOne phase\nEOD Dynamic Drawdown$218\n$142\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Zero Starter · Account · $50,000\nEOD Dynamic Drawdown\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Zero Starter · Account · $50,000\nProfit Target\n$3,250\nEOD Dynamic Drawdown\n$1,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Zero Starter · Account · $50,000\nProfit Target\n$3,250",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Zero Starter · Account · $50,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 1500,
-      "target_pct": 6.5,
-      "split_pct": 80
-    },
-    {
-      "row_id": 278,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 338,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter · Account · $100,000\nOne phase\nEOD Dynamic Drawdown$338\n$220\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Zero Starter · Account · $100,000\nEOD Dynamic Drawdown\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Zero Starter · Account · $100,000\nProfit Target\n$6,500\nEOD Dynamic Drawdown\n$3,000",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Zero Starter · Account · $100,000\nProfit Target\n$6,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Zero Starter · Account · $100,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6.5,
-      "split_pct": 80
-    },
-    {
-      "row_id": 279,
+      "row_id": 147,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "E8X futures platform",
-      "variant_name": "E8 Zero Starter",
-      "entry_price": 438,
-      "discount_pct": 35,
-      "source_url": "https://e8futures.com/compare-simfi-funded-accounts",
-      "evidence": {
-        "entry_price": {
-          "quote": "E8 Zero Starter · Account · $150,000\nOne phase\nEOD Dynamic Drawdown$438\n$285\n",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_type": {
-          "quote": "E8 Zero Starter · Account · $150,000\nEOD Dynamic Drawdown\n$4,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "dd_usd": {
-          "quote": "E8 Zero Starter · Account · $150,000\nProfit Target\n$9,750\nEOD Dynamic Drawdown\n$4,500",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "target_pct": {
-          "quote": "E8 Zero Starter · Account · $150,000\nProfit Target\n$9,750",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        },
-        "split_pct": {
-          "quote": "E8 Zero Starter · Account · $150,000\nPayout\n80%",
-          "url": "https://e8futures.com/compare-simfi-funded-accounts"
-        }
-      },
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 229,
       "dd_type": "EOD",
       "dd_usd": 4500,
-      "target_pct": 6.5,
-      "split_pct": 80
+      "dll_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_type": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Account size $150K $229 /mo Profit Target $9,000 Max Drawdown (EoD) $4,500 Daily Loss $3,000 Soft · Sim–Funded Only Payout Cap (per request) $4,000 Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      }
+    },
+    {
+      "row_id": 144,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "entry_price": 139,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account size $50K $139 /mo Profit Target $3,000 Max Drawdown (EoD) $3,000 Daily Loss $1,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_type": {
+          "quote": "Account size $50K $139 /mo Profit Target $3,000 Max Drawdown (EoD) $3,000 Daily Loss $1,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Account size $50K $139 /mo Profit Target $3,000 Max Drawdown (EoD) $3,000 Daily Loss $1,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $50K $139 /mo Profit Target $3,000 Max Drawdown (EoD) $3,000 Daily Loss $1,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Account size $50K $139 /mo Profit Target $3,000 Max Drawdown (EoD) $3,000 Daily Loss $1,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Account size $50K $139 /mo Profit Target $3,000 Max Drawdown (EoD) $3,000 Daily Loss $1,000 Hard Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      }
+    },
+    {
+      "row_id": 146,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "entry_price": 199,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account size $100K $199 /mo Profit Target $6,000 Max Drawdown (EoD) $4,500 Daily Loss $1,500 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_type": {
+          "quote": "Account size $100K $199 /mo Profit Target $6,000 Max Drawdown (EoD) $4,500 Daily Loss $1,500 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Account size $100K $199 /mo Profit Target $6,000 Max Drawdown (EoD) $4,500 Daily Loss $1,500 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $100K $199 /mo Profit Target $6,000 Max Drawdown (EoD) $4,500 Daily Loss $1,500 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Account size $100K $199 /mo Profit Target $6,000 Max Drawdown (EoD) $4,500 Daily Loss $1,500 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Account size $100K $199 /mo Profit Target $6,000 Max Drawdown (EoD) $4,500 Daily Loss $1,500 Hard Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      }
+    },
+    {
+      "row_id": 148,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Topstep/Tradovate-style futures platforms",
+      "variant_name": "Pro Evaluation",
+      "entry_price": 269,
+      "dd_type": "EOD",
+      "dd_usd": 6000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://ftmo.com/en/futures/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account size $150K $269 /mo Profit Target $9,000 Max Drawdown (EoD) $6,000 Daily Loss $2,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_type": {
+          "quote": "Account size $150K $269 /mo Profit Target $9,000 Max Drawdown (EoD) $6,000 Daily Loss $2,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dd_usd": {
+          "quote": "Account size $150K $269 /mo Profit Target $9,000 Max Drawdown (EoD) $6,000 Daily Loss $2,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "dll_usd": {
+          "quote": "Account size $150K $269 /mo Profit Target $9,000 Max Drawdown (EoD) $6,000 Daily Loss $2,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "target_pct": {
+          "quote": "Account size $150K $269 /mo Profit Target $9,000 Max Drawdown (EoD) $6,000 Daily Loss $2,000 Hard",
+          "url": "https://ftmo.com/en/futures/"
+        },
+        "split_pct": {
+          "quote": "Account size $150K $269 /mo Profit Target $9,000 Max Drawdown (EoD) $6,000 Daily Loss $2,000 Hard Payout ratio 90%",
+          "url": "https://ftmo.com/en/futures/"
+        }
+      }
     }
   ]
 }
