@@ -1,187 +1,265 @@
 {
   "role": "searcher",
-  "run_id": "20261214T071208-exness",
-  "finished_at": "2026-12-14T10:04:22.908Z",
-  "status": "partial",
-  "notes": "kind=broker; company=Exness. Cloud-browser test succeeded (Chrome browser id 1). The requested international .com account URLs redirected in the browser to Exness's corporate .org landing page, so the browser result was recorded as a redirect. The official Exness account pages were then retrieved through the official-page fallback and used only for the published account comparison values. Known account types attempted: Standard Cent, Standard, Pro, Raw Spread, Zero. Standard, Pro, Raw Spread and Zero values were published on the official international account pages. Standard Cent is identified by Exness as an account type but the international Standard comparison page does not expose a separate Standard Cent spread/commission/leverage table, so those fields are omitted. Minimum deposit is blank on the account comparison pages and is omitted rather than inferred. The international footer lists multiple Exness entities and does not identify one singular legal entity for all global account visitors, so legal_entity and country are omitted. Founded year is reported as 2008 from Exness's official About page. Platforms are the trading platforms named in the official account-page footer. Firecrawl was not used because the cloud browser initialized successfully; no regional page was used. Recovery: opened both assigned account-page URLs, checked the official account comparison content for all five known types, and checked official About, order-execution, legal/announcement and media sections. Remaining limitation: Standard Cent account-specific numeric fields and a single global legal entity are not publicly isolated on the international pages.",
-  "site_url": "https://www.exness.com",
+  "run_id": "20261214T101221-hfm",
+  "finished_at": "2026-12-14T10:59:43.424Z",
+  "status": "ok",
+  "notes": "kind=broker; company=HFM (HotForex). Cloud-browser test succeeded (Chrome browser id 1), but the assigned international URL redirected to hfeu.com/eu/en/trading-accounts?popup and displayed an explicit Cloudflare security verification page. No bypass or CAPTCHA interaction was attempted. Per the fallback protocol, official HFM international pages were verified through the official page-opening fallback. Catalog first: the official English comparison page exposed exactly five current account types—InfinityX, Cent, Zero, Pro and Premium—matching all known_account_types; no additional account type was found. All five account-specific pages/comparison entries were checked for platform, EUR/USD spread as published, commission, minimum deposit and maximum leverage. For Zero, the exact official account page publishes the EUR/USD currency-pair commission table as Round Turn $6 for 100,000 units; commission_num is therefore 6 USD per lot round turn. Platforms are copied only from the account pages: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform. Profile: HFM's About page states the group was founded in 2010 and identifies HF Markets (SV) Ltd as the legal entity in St. Vincent & the Grenadines; the same page also states that the website is operated by a group of companies. Official company-news page checked for current announcements. Firecrawl was not used because the cloud browser initialized successfully; fallback was required only because the international page was blocked by Cloudflare. No regional account values were used.",
+  "site_url": "https://www.hfm.com",
   "profile": {
-    "founded_year": "2008",
-    "source_url": "https://www.exness.com/about-us/",
+    "legal_entity": "HF Markets (SV) Ltd",
+    "country": "St. Vincent and the Grenadines",
+    "founded_year": "2010",
+    "source_url": "https://www.hfm.com/int/en/about",
     "evidence": {
+      "legal_entity": {
+        "quote": "Legal: HF Markets (SV) Ltd is incorporated in St. Vincent & the Grenadines as an International Business Company with registration number 22747 IBC 2015.",
+        "url": "https://www.hfm.com/int/en/about"
+      },
+      "country": {
+        "quote": "HF Markets (SV) Ltd is incorporated in St. Vincent & the Grenadines.",
+        "url": "https://www.hfm.com/int/en/about"
+      },
       "founded_year": {
-        "quote": "We set out in 2008 to balance ethics and technology to reimagine how the ideal trading experience could be.",
-        "url": "https://www.exness.com/about-us/"
+        "quote": "2010 HFM Group founded",
+        "url": "https://www.hfm.com/int/en/about"
       }
     }
   },
   "account_types": [
     {
-      "row_id": 13,
-      "name": "Standard Cent",
-      "source_url": "https://www.exness.com/standard-accounts/",
-      "evidence": {
-        "notes": {
-          "quote": "Official order-execution page identifies Standard Cent as a Standard account type, but the international Standard account comparison page does not publish separate Standard Cent pricing fields.",
-          "url": "https://www.exness.com/order-execution/"
-        }
-      }
-    },
-    {
-      "row_id": 14,
-      "name": "Standard",
-      "eurusd_spread": "From 0.2 pips",
-      "eurusd_spread_num": 0.2,
-      "commission": "No commission",
+      "row_id": 23,
+      "name": "InfinityX",
+      "eurusd_spread": "From 0.3 pip",
+      "eurusd_spread_num": 0.3,
+      "commission": "No",
       "commission_num": 0,
-      "max_leverage": "1:Unlimited",
+      "min_deposit": "$500",
+      "min_deposit_num": 500,
+      "max_leverage": "Unlimited",
       "platforms": [
-        "MetaTrader 5",
         "MetaTrader 4",
-        "Exness Trade app",
-        "MetaTrader 5 mobile",
-        "MetaTrader 4 mobile",
-        "Exness Terminal",
-        "MetaTrader WebTerminal"
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
       ],
-      "source_url": "https://www.exness.com/standard-accounts/",
+      "source_url": "https://www.hfm.com/int/en/trading-accounts",
       "evidence": {
         "eurusd_spread": {
-          "quote": "Spread¹ From 0.2 pips",
-          "url": "https://www.exness.com/standard-accounts/"
+          "quote": "Spreads Pips: From 0.3 pip",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
         },
         "commission": {
-          "quote": "Commission No commission",
-          "url": "https://www.exness.com/standard-accounts/"
+          "quote": "Commission for forex pairs: No",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
+        },
+        "min_deposit": {
+          "quote": "Minimum opening deposit: $500",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
         },
         "max_leverage": {
-          "quote": "Maximum leverage 1:Unlimited",
-          "url": "https://www.exness.com/standard-accounts/"
+          "quote": "Maximum Leverage: Unlimited",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
         },
         "platforms": {
-          "quote": "Platforms: MetaTrader 5; MetaTrader 4; Exness Trade app; MetaTrader 5 mobile; MetaTrader 4 mobile; Exness Terminal; MetaTrader WebTerminal",
-          "url": "https://www.exness.com/standard-accounts/"
+          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
         }
       }
     },
     {
-      "row_id": 15,
-      "name": "Pro",
-      "eurusd_spread": "From 0.1 pips",
-      "eurusd_spread_num": 0.1,
-      "commission": "No commission",
+      "row_id": 24,
+      "name": "Cent",
+      "eurusd_spread": "From 1.4 pip",
+      "eurusd_spread_num": 1.4,
+      "commission": "No",
       "commission_num": 0,
-      "max_leverage": "1:Unlimited",
+      "min_deposit": "$0",
+      "min_deposit_num": 0,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
       "platforms": [
-        "MetaTrader 5",
         "MetaTrader 4",
-        "Exness Trade app",
-        "MetaTrader 5 mobile",
-        "MetaTrader 4 mobile",
-        "Exness Terminal",
-        "MetaTrader WebTerminal"
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
       ],
-      "source_url": "https://www.exness.com/pro-accounts/",
+      "source_url": "https://www.hfm.com/int/en/trading-accounts/cent-account",
       "evidence": {
         "eurusd_spread": {
-          "quote": "Spread¹ From 0.1 pips",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Spreads: From 1.4 pip",
+          "url": "https://www.hfm.com/int/en/trading-accounts/cent-account"
         },
         "commission": {
-          "quote": "Commission No commission",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Commission No",
+          "url": "https://www.hfm.com/int/en/trading-accounts/cent-account"
+        },
+        "min_deposit": {
+          "quote": "Minimum opening deposit: $0",
+          "url": "https://www.hfm.com/int/en/trading-accounts/cent-account"
         },
         "max_leverage": {
-          "quote": "Maximum leverage 1:Unlimited",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Maximum Leverage: 1:2000",
+          "url": "https://www.hfm.com/int/en/trading-accounts/cent-account"
         },
         "platforms": {
-          "quote": "Platforms: MetaTrader 5; MetaTrader 4; Exness Trade app; MetaTrader 5 mobile; MetaTrader 4 mobile; Exness Terminal; MetaTrader WebTerminal",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
         }
       }
     },
     {
-      "row_id": 16,
-      "name": "Raw Spread",
-      "eurusd_spread": "From 0 pips",
-      "eurusd_spread_num": 0,
-      "commission": "Up to $3.50 each side per lot",
-      "commission_num": 7,
-      "max_leverage": "1:Unlimited",
-      "platforms": [
-        "MetaTrader 5",
-        "MetaTrader 4",
-        "Exness Trade app",
-        "MetaTrader 5 mobile",
-        "MetaTrader 4 mobile",
-        "Exness Terminal",
-        "MetaTrader WebTerminal"
-      ],
-      "source_url": "https://www.exness.com/pro-accounts/",
-      "evidence": {
-        "eurusd_spread": {
-          "quote": "Spread¹ From 0 pips",
-          "url": "https://www.exness.com/pro-accounts/"
-        },
-        "commission": {
-          "quote": "Commission Up to $3.50 each side per lot",
-          "url": "https://www.exness.com/pro-accounts/"
-        },
-        "max_leverage": {
-          "quote": "Maximum leverage 1:Unlimited",
-          "url": "https://www.exness.com/pro-accounts/"
-        },
-        "platforms": {
-          "quote": "Platforms: MetaTrader 5; MetaTrader 4; Exness Trade app; MetaTrader 5 mobile; MetaTrader 4 mobile; Exness Terminal; MetaTrader WebTerminal",
-          "url": "https://www.exness.com/pro-accounts/"
-        }
-      }
-    },
-    {
-      "row_id": 17,
+      "row_id": 25,
       "name": "Zero",
-      "eurusd_spread": "From 0 pips",
+      "eurusd_spread": "From 0 on Forex",
       "eurusd_spread_num": 0,
-      "commission": "From $0.05 each side per lot",
-      "commission_num": 0.1,
-      "max_leverage": "1:Unlimited",
+      "commission": "Round Turn $6 for 100,000 units on currency pairs",
+      "commission_num": 6,
+      "min_deposit": "$0/ €0",
+      "min_deposit_num": 0,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
       "platforms": [
-        "MetaTrader 5",
         "MetaTrader 4",
-        "Exness Trade app",
-        "MetaTrader 5 mobile",
-        "MetaTrader 4 mobile",
-        "Exness Terminal",
-        "MetaTrader WebTerminal"
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
       ],
-      "source_url": "https://www.exness.com/pro-accounts/",
+      "source_url": "https://www.hfm.com/int/en/trading-accounts/zero-account",
       "evidence": {
         "eurusd_spread": {
-          "quote": "Spread¹ From 0 pips",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Spreads: From 0 on Forex",
+          "url": "https://www.hfm.com/int/en/trading-accounts/zero-account"
         },
         "commission": {
-          "quote": "Commission From $0.05 each side per lot",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "All Currency Pairs ... Round Turn $6",
+          "url": "https://www.hfm.com/int/en/trading-accounts/zero-account"
+        },
+        "min_deposit": {
+          "quote": "Minimum opening deposit: $0/ €0",
+          "url": "https://www.hfm.com/int/en/trading-accounts/zero-account"
         },
         "max_leverage": {
-          "quote": "Maximum leverage 1:Unlimited",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Maximum Leverage: 1:2000",
+          "url": "https://www.hfm.com/int/en/trading-accounts/zero-account"
         },
         "platforms": {
-          "quote": "Platforms: MetaTrader 5; MetaTrader 4; Exness Trade app; MetaTrader 5 mobile; MetaTrader 4 mobile; Exness Terminal; MetaTrader WebTerminal",
-          "url": "https://www.exness.com/pro-accounts/"
+          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
+        }
+      }
+    },
+    {
+      "row_id": 26,
+      "name": "Pro",
+      "eurusd_spread": "From 0.6 pip",
+      "eurusd_spread_num": 0.6,
+      "commission": "No",
+      "commission_num": 0,
+      "min_deposit": "$100/ €100",
+      "min_deposit_num": 100,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source_url": "https://www.hfm.com/int/en/trading-accounts/pro-account",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "Spreads: From 0.6 pip",
+          "url": "https://www.hfm.com/int/en/trading-accounts/pro-account"
+        },
+        "commission": {
+          "quote": "Commission * No",
+          "url": "https://www.hfm.com/int/en/trading-accounts/pro-account"
+        },
+        "min_deposit": {
+          "quote": "Minimum opening deposit: $100/ €100",
+          "url": "https://www.hfm.com/int/en/trading-accounts/pro-account"
+        },
+        "max_leverage": {
+          "quote": "Maximum Leverage: 1:2000",
+          "url": "https://www.hfm.com/int/en/trading-accounts/pro-account"
+        },
+        "platforms": {
+          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
+        }
+      }
+    },
+    {
+      "row_id": 27,
+      "name": "Premium",
+      "eurusd_spread": "From 1.4 pip",
+      "eurusd_spread_num": 1.4,
+      "commission": "No",
+      "commission_num": 0,
+      "min_deposit": "$0/ €0",
+      "min_deposit_num": 0,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source_url": "https://www.hfm.com/int/en/trading-accounts/premium-account",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "Spreads: From 1.4 pip",
+          "url": "https://www.hfm.com/int/en/trading-accounts/premium-account"
+        },
+        "commission": {
+          "quote": "Commission No",
+          "url": "https://www.hfm.com/int/en/trading-accounts/premium-account"
+        },
+        "min_deposit": {
+          "quote": "Minimum opening deposit: $0/ €0",
+          "url": "https://www.hfm.com/int/en/trading-accounts/premium-account"
+        },
+        "max_leverage": {
+          "quote": "Maximum Leverage: 1:2000",
+          "url": "https://www.hfm.com/int/en/trading-accounts/premium-account"
+        },
+        "platforms": {
+          "quote": "Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform",
+          "url": "https://www.hfm.com/int/en/trading-accounts"
         }
       }
     }
   ],
   "news": [
     {
-      "category": "regulation",
-      "title": "Exness announced an updated Client Agreement",
-      "body": "On December 7, 2026, Exness announced an updated Client Agreement for Exness (SC) Ltd, Exness (VG) Ltd and Exness B.V. The announcement said it would take effect automatically in five business days and that no immediate action was required.",
-      "source_url": "https://www.exness.com/legal-documents/"
+      "category": "brokers",
+      "title": "HFM expands its Loyalty Program with the Loyalty Marketplace",
+      "body": "On November 27, 2026, HFM announced the addition of a Loyalty Marketplace. Clients can use Trophy Road Points to claim cash, trading tools, lifestyle rewards and other benefits.",
+      "source_url": "https://www.hfm.com/int/en/about/company-news"
+    },
+    {
+      "category": "brokers",
+      "title": "HFM launches XAUUSD247 for 24/7 Gold trading",
+      "body": "On September 3, 2026, HFM announced XAUUSD247, a Gold CFD available for trading 24 hours a day, 7 days a week, subject to scheduled breaks and jurisdiction-specific availability.",
+      "source_url": "https://www.hfm.com/int/en/about/company-news"
+    },
+    {
+      "category": "brokers",
+      "title": "HFM integrates TradingView charts into HFM WebTrader",
+      "body": "On June 8, 2026, HFM announced the integration of TradingView charting and technical-analysis tools into its HFM WebTrader platform.",
+      "source_url": "https://www.hfm.com/int/en/about/company-news"
+    },
+    {
+      "category": "brokers",
+      "title": "HFM introduced InfinityX",
+      "body": "On April 2, 2026, HFM announced InfinityX, an account with unlimited leverage within defined lot thresholds and zero margin on specified initial position sizes.",
+      "source_url": "https://www.hfm.com/int/en/about/company-news"
     }
   ]
 }
