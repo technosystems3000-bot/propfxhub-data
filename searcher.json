@@ -1,379 +1,629 @@
 {
   "role": "searcher",
-  "run_id": "20261214T181324-hyrotrader",
-  "finished_at": "2026-12-14T19:05:50.076Z",
-  "status": "ok",
-  "notes": "Full rendered-page audit of HyroTrader current catalog. Known programs: 23; programs written: 23; verified entry_price: 23. Browser Use/Chrome succeeded (cua.getState). Opened official homepage and public checkout; selected Hyro Core, One-Step, Two-Step and Hyro Instant, then read every visible trading-capital button and summary without login or purchase completion. Checkout states that platform is chosen during challenge setup. Homepage/footer identifies HYRO TECHNOLOGIES FZ-LLC (RAKEZ, Ras Al Khaimah, UAE) as operator and HYROTRADER TECHNOLOGIES LTD (British Virgin Islands) as provider; EEA/UK card payments handled by Hyro Finance j. s. a. Prices were taken from the rendered checkout only. Family rules visible on the official checkout: Hyro Core max loss 5%, daily loss 3%, target 10%, minimum 4 days, 80% split; One-Step max loss 8%, daily loss 4%, target 10%, minimum 3 days, split starts 80%; Two-Step max loss 10%, daily loss 5%, targets 10% + 5%, minimum 4 + 4 days, split starts 80%; Hyro Instant max loss 5%, daily loss 3%, max loss per trade 2%, no target, minimum 3 days, split starts 80%. These non-price conditions were not added as row fields because the exact field-level evidence was not captured per size. No source conflicts or active coupon were visible. No Firecrawl or search was used because the cloud browser and public checkout succeeded.",
+  "run_id": "20261214T191332-lmi",
+  "finished_at": "2026-12-14T20:03:56Z",
+  "status": "partial",
+  "notes": "Full rendered-page audit of current LMI catalog. Known programs: 18; programs written: 18; verified entry_price: 18. Browser Use/Chrome succeeded (cua.getState and official site loaded). Opened English homepage, Learn How page, all three program selectors (Standard, No Activation Fee, Direct Funded), all six size columns (10K, 30K, 50K, 100K, 150K, 300K), public exact-configuration GET/order links, and English official blog. Homepage and Learn How identify Liberty Market Investment Ltd, 50 Princes Street, Ipswich, England, IP1 1RJ; VolFix is the listed platform. Promotion: automatic 20% discount on new accounts; Standard/No Activation Fee also state account extensions; displayed valid until 27 December. Direct account costs: $125/$240/$360/$488/$584/$800. Standard prices: $40/$40/$45/$89/$149/$169. No Activation Fee prices: $40/$60/$65/$120/$169/$249. EOD trailing drawdown values read for each size. Daily Pause was not mapped to dll_usd because the page labels it Daily Pause/temporary lock, not Daily Loss Limit. Evaluation target_pct calculated only from displayed target and size: 7, 5, 6, 6, 6, 6.666666666666667. Direct page states no profit target, restart cost, activation fee or subscription duration; consistency target is 20%. Payout text states 100% on withdrawals up to $30,000 total earned and 90/10 above; split_pct omitted because tiered. Restart-cost and activation-fee rows were visible, but their per-row evidence was not retained at required exact-size quote granularity, so those fields were omitted; monthly_fee omitted because LMI labels the charge Subscription Cost for a 30-day subscription rather than a monthly recurring fee. Official blog checked; current posts were market-analysis articles and no qualifying price/rule/program/payout/platform announcement was added to news. No source conflicts. Tools by family: cloud Browser Use/Chrome for homepage, selector states, Learn How, order links and blog; GitHub connector for task/result delivery. Firecrawl and web search were not used because cloud browser and public pages succeeded. started_at: 2026-12-14T19:13:32Z. finished_at: 2026-12-14T20:03:56Z.",
   "discontinued": [],
-  "site_url": "https://www.hyrotrader.com/",
+  "site_url": "https://lmitrade.com/",
   "programs": [
     {
-      "row_id": 653,
-      "category": "crypto",
-      "size": 2500,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "entry_price": 9,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "row_id": 76,
+      "category": "futures",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "entry_price": 125,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 450,
+      "source_url": "https://lmitrade.com/en/learn_how/",
       "evidence": {
         "entry_price": {
-          "quote": "Trading capital 2,500 USDT $9",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Account Cost $125",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingDirect_10K&price=125"
+        },
+        "discount_pct": {
+          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_type": {
+          "quote": "Account size $10,000 — Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $10,000 — Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/en/learn_how/"
         }
       }
     },
     {
-      "row_id": 656,
-      "category": "crypto",
-      "size": 5000,
+      "row_id": 70,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "entry_price": 40,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 450,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 10K No Activation Fee $40",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_10K&price=40"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $10,000 — Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $10,000 — Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "10K Profit Target $700",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.07
+    },
+    {
+      "row_id": 64,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "entry_price": 40,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 450,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 10K Standard $40",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_10KActFee&price=40"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $10,000 — Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $10,000 — Max. Trailing Drawdown (EOD) $450",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "10K Profit Target $700",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.07
+    },
+    {
+      "row_id": 77,
+      "category": "futures",
+      "size": 30000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "entry_price": 240,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "source_url": "https://lmitrade.com/en/learn_how/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Cost $240",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingDirect_30K&price=240"
+        },
+        "discount_pct": {
+          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_type": {
+          "quote": "Account size $30,000 — Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $30,000 — Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      }
+    },
+    {
+      "row_id": 71,
+      "category": "futures",
+      "size": 30000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "entry_price": 60,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 30K No Activation Fee $60",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_30K&price=60"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $30,000 — Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $30,000 — Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "30K Profit Target $1,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.05
+    },
+    {
+      "row_id": 65,
+      "category": "futures",
+      "size": 30000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "entry_price": 40,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 30K Standard $40",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_30KActFee&price=40"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $30,000 — Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $30,000 — Max. Trailing Drawdown (EOD) $1,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "30K Profit Target $1,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.05
+    },
+    {
+      "row_id": 78,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "entry_price": 360,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "source_url": "https://lmitrade.com/en/learn_how/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Cost $360",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingDirect_50K&price=360"
+        },
+        "discount_pct": {
+          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_type": {
+          "quote": "Account size $50,000 — Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $50,000 — Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      }
+    },
+    {
+      "row_id": 72,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "entry_price": 65,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 50K No Activation Fee $65",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_50K&price=65"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $50,000 — Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $50,000 — Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "50K Profit Target $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.06
+    },
+    {
+      "row_id": 66,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "entry_price": 45,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 50K Standard $45",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_50KActFee&price=45"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $50,000 — Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $50,000 — Max. Trailing Drawdown (EOD) $2,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "50K Profit Target $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.06
+    },
+    {
+      "row_id": 79,
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "entry_price": 488,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "source_url": "https://lmitrade.com/en/learn_how/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Cost $488",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingDirect_100K&price=488"
+        },
+        "discount_pct": {
+          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_type": {
+          "quote": "Account size $100,000 — Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $100,000 — Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      }
+    },
+    {
+      "row_id": 73,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
+      "entry_price": 120,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 100K No Activation Fee $120",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_100K&price=120"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $100,000 — Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $100,000 — Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "100K Profit Target $6,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.06
+    },
+    {
+      "row_id": 67,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "entry_price": 89,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "source_url": "https://lmitrade.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "QualifyingPro 100K Standard $89",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_100KActFee&price=89"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $100,000 — Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $100,000 — Max. Trailing Drawdown (EOD) $3,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "100K Profit Target $6,000",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      },
+      "target_pct": 0.06
+    },
+    {
+      "row_id": 80,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "entry_price": 584,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "source_url": "https://lmitrade.com/en/learn_how/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Cost $584",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingDirect_150K&price=584"
+        },
+        "discount_pct": {
+          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_type": {
+          "quote": "Account size $150,000 — Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $150,000 — Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        }
+      }
+    },
+    {
+      "row_id": 74,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
       "entry_price": 169,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "source_url": "https://lmitrade.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Trading capital 5,000 USDT $169",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "QualifyingPro 150K No Activation Fee $169",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_150K&price=169"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $150,000 — Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $150,000 — Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "150K Profit Target $9,000",
+          "url": "https://lmitrade.com/en/learn_how/"
         }
-      }
+      },
+      "target_pct": 0.06
     },
     {
-      "row_id": 657,
-      "category": "crypto",
-      "size": 5000,
+      "row_id": 68,
+      "category": "futures",
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "entry_price": 19,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "entry_price": 149,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "source_url": "https://lmitrade.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Trading capital 5,000 USDT $19",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "QualifyingPro 150K Standard $149",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_150KActFee&price=149"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $150,000 — Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $150,000 — Max. Trailing Drawdown (EOD) $4,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "150K Profit Target $9,000",
+          "url": "https://lmitrade.com/en/learn_how/"
         }
-      }
+      },
+      "target_pct": 0.06
     },
     {
-      "row_id": 328,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "entry_price": 69,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 5,000 USDT $69",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 334,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "entry_price": 59,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 5,000 USDT $59",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 649,
-      "category": "crypto",
-      "size": 10000,
+      "row_id": 81,
+      "category": "futures",
+      "size": 300000,
       "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "entry_price": 319,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "platform": "Volfix",
+      "variant_name": "Direct Funded",
+      "entry_price": 800,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 6500,
+      "source_url": "https://lmitrade.com/en/learn_how/",
       "evidence": {
         "entry_price": {
-          "quote": "Trading capital 10,000 USDT $319",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "Account Cost $800",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingDirect_300K&price=800"
+        },
+        "discount_pct": {
+          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_type": {
+          "quote": "Account size $300,000 — Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $300,000 — Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/en/learn_how/"
         }
       }
     },
     {
-      "row_id": 650,
-      "category": "crypto",
-      "size": 10000,
+      "row_id": 75,
+      "category": "futures",
+      "size": 300000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "entry_price": 39,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $39",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 329,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "entry_price": 129,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $129",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 335,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "entry_price": 119,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 10,000 USDT $119",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 654,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "entry_price": 699,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $699",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 655,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "entry_price": 99,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $99",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 330,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "entry_price": 299,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 25,000 USDT $299",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 336,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
+      "platform": "Volfix",
+      "variant_name": "No Activation Fee",
       "entry_price": 249,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 6500,
+      "source_url": "https://lmitrade.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Trading capital 25,000 USDT $249",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "QualifyingPro 300K No Activation Fee $249",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_300K&price=249"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $300,000 — Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $300,000 — Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "300K Profit Target $20,000",
+          "url": "https://lmitrade.com/en/learn_how/"
         }
-      }
+      },
+      "target_pct": 0.06666666666666667
     },
     {
-      "row_id": 658,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "entry_price": 1399,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $1,399",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 659,
-      "category": "crypto",
-      "size": 50000,
+      "row_id": 69,
+      "category": "futures",
+      "size": 300000,
       "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "entry_price": 189,
-      "source_url": "https://www.hyrotrader.com/checkout/",
+      "platform": "Volfix",
+      "variant_name": "Standard",
+      "entry_price": 169,
+      "discount_pct": 20,
+      "dd_type": "EOD",
+      "dd_usd": 6500,
+      "source_url": "https://lmitrade.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Trading capital 50,000 USDT $189",
-          "url": "https://www.hyrotrader.com/checkout/"
+          "quote": "QualifyingPro 300K Standard $169",
+          "url": "https://lmitrade.com/en/get_started/?practice=QualifyingPro_300KActFee&price=169"
+        },
+        "discount_pct": {
+          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
+          "url": "https://lmitrade.com/"
+        },
+        "dd_type": {
+          "quote": "Account size $300,000 — Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "dd_usd": {
+          "quote": "Account size $300,000 — Max. Trailing Drawdown (EOD) $6,500",
+          "url": "https://lmitrade.com/en/learn_how/"
+        },
+        "target_pct": {
+          "quote": "300K Profit Target $20,000",
+          "url": "https://lmitrade.com/en/learn_how/"
         }
-      }
-    },
-    {
-      "row_id": 331,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "entry_price": 499,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $499",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 337,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "entry_price": 379,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 50,000 USDT $379",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 651,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Instant",
-      "entry_price": 2799,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $2,799",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 652,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Hyro Core",
-      "entry_price": 349,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $349",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 332,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "entry_price": 749,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $749",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 338,
-      "category": "crypto",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "entry_price": 579,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 100,000 USDT $579",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 333,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "One-Step",
-      "entry_price": 1299,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 200,000 USDT $1,299",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
-    },
-    {
-      "row_id": 339,
-      "category": "crypto",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "HyroTrader platform",
-      "variant_name": "Two-Step",
-      "entry_price": 969,
-      "source_url": "https://www.hyrotrader.com/checkout/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Trading capital 200,000 USDT $969",
-          "url": "https://www.hyrotrader.com/checkout/"
-        }
-      }
+      },
+      "target_pct": 0.06666666666666667
     }
   ],
   "news": []
