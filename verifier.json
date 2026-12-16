@@ -1,334 +1,300 @@
 {
   "role": "verifier",
-  "run_id": "20261216T214056-take-profit-trader",
-  "finished_at": "2026-12-16T22:32:00Z",
-  "status": "ok",
-  "notes": "Total known programs: 9. Programs written: 9; programs with verified entry_price: 9. NO_PRICE_ROWS: none. Cloud Chrome Browser Use succeeded on the required standalone getState call. Official rendered homepage https://takeprofittrader.com/ was fully scrolled and all three visible plan cards were audited: Classic, EOD, Intraday; each $25K, $50K and $150K size selector was clicked and reread. Uncrossed/list entry prices recorded: Classic $150/$170/$465; EOD $160/$209/$499; Intraday $110/$150/$360. The visible second prices were 40%-discounted subscription amounts ($90/$102/$279; $96/$125.40/$299.40; $66/$90/$216). The homepage banner says 'Get 40% Off + No Activation Fee On Any Plan. Use Code: NOFEE40'; because the reduction requires a coupon, discount_pct was omitted and no activation_fee was inferred. Test Reset Price was read per exact plan/size and recorded as reset_fee. Intraday and EOD drawdown types, drawdown amounts, targets and EOD daily-loss limits were read per selected size. Classic rendered 'Drawdown Type Mixed', so dd_type was omitted rather than forcing one allowed type; its drawdown amount and target remain reported. Profit targets were converted to target_pct only from the displayed dollar target and account size. Platform list on the official page visibly includes NinjaTrader, TradingView, Tradovate and RTrader; this matches the assigned platform string. No discontinued or additional currently sold plan family was found. No source conflicts. No Firecrawl or search used because cloud browser was available. GitHub connector used for tasks/README and final delivery. Started_at: 2026-12-16T21:40:56Z; finished_at: 2026-12-16T22:32:00Z; tools used for all families: Cloud Chrome Browser Use for rendered selectors, GitHub connector for repository read/write.",
-  "site_url": "https://takeprofittrader.com/",
+  "run_id": "20261216T224103-topstep",
+  "finished_at": "2026-12-17T00:29:00Z",
+  "status": "partial",
+  "notes": "Total known programs: 16. Programs written: 10; programs with verified entry_price: 10. Unresolved known row_ids: 671 ($500), 703 ($1.5K), 714 ($3K), 715 ($6K), 672 ($9K), 8 ($250K Freedom). These were not exposed with a verified current price in the rendered official current/active selectors; no values were guessed. NO_PRICE_ROWS: 671, 703, 714, 715, 672, 8. Official rendered Cloud Chrome Browser Use succeeded on the required standalone getState call. Opened and fully read https://www.topstep.com/topstep-prop and https://www.topstep.com/labs, including all visible plan selectors, the Standard and No activation fee radio states, Labs $5K/$10K size tabs, current $100K and $150K Static MLL panels, footer products/legal links and the visible Labs history/current availability sections. Current verified prices: Standard $50K/$100K/$150K = $49/$99/$199 monthly; No Activation Fee path = $95/$149/$229 displayed list prices (the page also showed lower/current figures for some cards); Labs $5K/$10K = $79/$159 one-time; Labs $100K/$150K Static MLL = $199/$279 one-time. The Labs page explicitly showed $100K and $150K Static MLL rules, including static max-loss and daily-loss amounts. Standard/no-fee page showed exact $100K reset and activation amounts; fields not shown for other sizes were omitted. No automatic discount_pct was recorded: no coupon-free discount was established, and the Labs starter offer was email-gated. No source conflicts. No Firecrawl or search used because cloud browser was available. GitHub connector used for repository read, final write and read-back. Started_at: 2026-12-16T22:41:03Z; finished_at: 2026-12-17T00:29:00Z; tools: Cloud Chrome Browser Use for all Topstep families, GitHub connector for tasks/README/delivery.",
+  "site_url": "https://www.topstep.com",
   "programs": [
     {
-      "row_id": 663,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Classic",
-      "entry_price": 150,
-      "reset_fee": 79,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Classic — $25K — $150.00 — $90.00 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "Classic 25K — Test Reset Price $79.00.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_usd": {
-          "quote": "Classic 25K — Drawdown Amount $1,000.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Classic 25K — Profit Target in Test $1,500 on $25,000.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 666,
+      "row_id": 2,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Classic",
-      "entry_price": 170,
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Trading Combine — No Activation Fee Path",
+      "entry_price": 95,
+      "source_url": "https://www.topstep.com/topstep-prop",
+      "evidence": {
+        "entry_price": {
+          "quote": "$50K Buying Power $85 $95 /month",
+          "url": "https://www.topstep.com/topstep-prop"
+        }
+      }
+    },
+    {
+      "row_id": 4,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Trading Combine — No Activation Fee Path",
+      "entry_price": 149,
+      "activation_fee": 0,
+      "reset_fee": 129,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "source_url": "https://www.topstep.com/topstep-prop",
+      "evidence": {
+        "entry_price": {
+          "quote": "$100K Buying Power $129 $149 /month Save $20 Double Payout Caps",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "activation_fee": {
+          "quote": "Express Funded Account Free Activation",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "reset_fee": {
+          "quote": "Reset Fee: $129",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "target_pct": {
+          "quote": "$100K Buying Power — Profit Target $6,000; account size $100K.",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "dd_usd": {
+          "quote": "$100K Buying Power — Max Loss Limit (One Rule): $3,000.",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "dll_usd": {
+          "quote": "$100K Buying Power — Daily Loss Limit $2,000.",
+          "url": "https://www.topstep.com/topstep-prop"
+        }
+      }
+    },
+    {
+      "row_id": 6,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Trading Combine — No Activation Fee Path",
+      "entry_price": 229,
+      "source_url": "https://www.topstep.com/topstep-prop",
+      "evidence": {
+        "entry_price": {
+          "quote": "$150K Buying Power $199 $229 /month",
+          "url": "https://www.topstep.com/topstep-prop"
+        }
+      }
+    },
+    {
+      "row_id": 1,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Trading Combine — Standard Path",
+      "entry_price": 49,
+      "source_url": "https://www.topstep.com/topstep-prop",
+      "evidence": {
+        "entry_price": {
+          "quote": "$50K Buying Power $49 /month",
+          "url": "https://www.topstep.com/topstep-prop"
+        }
+      }
+    },
+    {
+      "row_id": 3,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Trading Combine — Standard Path",
+      "entry_price": 99,
+      "activation_fee": 149,
       "reset_fee": 99,
-      "source_url": "https://takeprofittrader.com/",
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "dll_usd": 2000,
+      "source_url": "https://www.topstep.com/topstep-prop",
       "evidence": {
         "entry_price": {
-          "quote": "Classic — $50K — $170.00 — $102.00 /mo.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$100K Buying Power $99 /month",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "activation_fee": {
+          "quote": "Express Funded Activation Fee: $149",
+          "url": "https://www.topstep.com/topstep-prop"
         },
         "reset_fee": {
-          "quote": "Classic 50K — Test Reset Price $99.00.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_usd": {
-          "quote": "Classic 50K — Drawdown Amount $2,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "Reset Fee: $99",
+          "url": "https://www.topstep.com/topstep-prop"
         },
         "target_pct": {
-          "quote": "Classic 50K — Profit Target in Test $3,000 on $50,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$100K Buying Power — Profit Target $6,000; account size $100K.",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "dd_usd": {
+          "quote": "$100K Buying Power — Max Loss Limit (One Rule): $3,000.",
+          "url": "https://www.topstep.com/topstep-prop"
+        },
+        "dll_usd": {
+          "quote": "$100K Buying Power — Daily Loss Limit $2,000.",
+          "url": "https://www.topstep.com/topstep-prop"
         }
-      },
-      "dd_usd": 2000,
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 660,
+      "row_id": 5,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Classic",
-      "entry_price": 465,
-      "reset_fee": 249,
-      "source_url": "https://takeprofittrader.com/",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Trading Combine — Standard Path",
+      "entry_price": 199,
+      "source_url": "https://www.topstep.com/topstep-prop",
       "evidence": {
         "entry_price": {
-          "quote": "Classic — $150K — $465.00 — $279.00 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "Classic 150K — Test Reset Price $249.00.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_usd": {
-          "quote": "Classic 150K — Drawdown Amount $4,500.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Classic 150K — Profit Target in Test $9,000 on $150,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Buying Power $199 /month",
+          "url": "https://www.topstep.com/topstep-prop"
         }
-      },
-      "dd_usd": 4500,
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 664,
+      "row_id": 746,
       "category": "futures",
-      "size": 25000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "EOD",
-      "entry_price": 160,
-      "reset_fee": 89,
-      "source_url": "https://takeprofittrader.com/",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Topstep Labs — $5K Best Trading Combine",
+      "entry_price": 79,
+      "dd_type": "Static",
+      "dd_usd": 300,
+      "target_pct": 12,
+      "split_pct": 80,
+      "source_url": "https://www.topstep.com/labs",
       "evidence": {
         "entry_price": {
-          "quote": "EOD — $25K — Drawdown Type EOD — Drawdown Amount $1,000 — Daily Loss Limit $500 — $160.00 — $96.00 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "EOD 25K — Test Reset Price $89.00.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$5K Best Trading Combine — Price: $79 — One-time Fee",
+          "url": "https://www.topstep.com/labs"
         },
         "dd_type": {
-          "quote": "EOD 25K — Drawdown Type EOD.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$5K Best Trading Combine — Max Loss Limit $300 Static",
+          "url": "https://www.topstep.com/labs"
         },
         "dd_usd": {
-          "quote": "EOD 25K — Drawdown Amount $1,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$5K Best Trading Combine — Max Loss Limit $300 Static",
+          "url": "https://www.topstep.com/labs"
         },
         "target_pct": {
-          "quote": "EOD 25K — Profit Target in Test $1,500 on $25,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$5K Best Trading Combine — Profit Target $600 on $5,000.",
+          "url": "https://www.topstep.com/labs"
         },
-        "dll_usd": {
-          "quote": "EOD 25K — Daily Loss Limit $500.",
-          "url": "https://takeprofittrader.com/"
+        "split_pct": {
+          "quote": "$5K Best Trading Combine — Profit Split 80 / 20",
+          "url": "https://www.topstep.com/labs"
         }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "dll_usd": 500
+      }
     },
     {
-      "row_id": 667,
+      "row_id": 745,
       "category": "futures",
-      "size": 50000,
+      "size": 10000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "EOD",
-      "entry_price": 209,
-      "reset_fee": 109,
-      "source_url": "https://takeprofittrader.com/",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Topstep Labs — $10K Best Trading Combine",
+      "entry_price": 159,
+      "dd_type": "Static",
+      "dd_usd": 600,
+      "target_pct": 12,
+      "split_pct": 80,
+      "source_url": "https://www.topstep.com/labs",
       "evidence": {
         "entry_price": {
-          "quote": "EOD — $50K — Drawdown Type EOD — Drawdown Amount $2,000 — Daily Loss Limit $1,000 — $209.00 — $125.40 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "EOD 50K — Test Reset Price $109.00.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$10K Best Trading Combine — Price: $159 — One-time Fee",
+          "url": "https://www.topstep.com/labs"
         },
         "dd_type": {
-          "quote": "EOD 50K — Drawdown Type EOD.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$10K Best Trading Combine — Max Loss Limit $600 Static",
+          "url": "https://www.topstep.com/labs"
         },
         "dd_usd": {
-          "quote": "EOD 50K — Drawdown Amount $2,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$10K Best Trading Combine — Max Loss Limit $600 Static",
+          "url": "https://www.topstep.com/labs"
         },
         "target_pct": {
-          "quote": "EOD 50K — Profit Target in Test $3,000 on $50,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$10K Best Trading Combine — Profit Target $1,200 on $10,000.",
+          "url": "https://www.topstep.com/labs"
         },
-        "dll_usd": {
-          "quote": "EOD 50K — Daily Loss Limit $1,000.",
-          "url": "https://takeprofittrader.com/"
+        "split_pct": {
+          "quote": "$10K Best Trading Combine — Profit Split 80 / 20",
+          "url": "https://www.topstep.com/labs"
         }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "dll_usd": 1000
+      }
     },
     {
-      "row_id": 661,
+      "row_id": 673,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Topstep Labs — $100K Static MLL",
+      "entry_price": 199,
+      "dd_type": "Static",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 8,
+      "source_url": "https://www.topstep.com/labs",
+      "evidence": {
+        "entry_price": {
+          "quote": "$100K Static MLL Trading Combine — $199 One-Time Purchase",
+          "url": "https://www.topstep.com/labs"
+        },
+        "dd_type": {
+          "quote": "$100K Static MLL Trading Combine — $4,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
+        },
+        "dd_usd": {
+          "quote": "$100K Static MLL Trading Combine — $4,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
+        },
+        "dll_usd": {
+          "quote": "$100K Static MLL Trading Combine — $2,000 Daily Loss Limit",
+          "url": "https://www.topstep.com/labs"
+        },
+        "target_pct": {
+          "quote": "$100K Static MLL Trading Combine — Profit Target $8,000 on $100,000.",
+          "url": "https://www.topstep.com/labs"
+        }
+      }
+    },
+    {
+      "row_id": 674,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "EOD",
-      "entry_price": 499,
-      "reset_fee": 269,
-      "source_url": "https://takeprofittrader.com/",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Topstep Labs — $150K Static MLL",
+      "entry_price": 279,
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 3000,
+      "target_pct": 8,
+      "source_url": "https://www.topstep.com/labs",
       "evidence": {
         "entry_price": {
-          "quote": "EOD — $150K — Drawdown Type EOD — Drawdown Amount $4,500 — Daily Loss Limit $2,500 — $499.00 — $299.40 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "EOD 150K — Test Reset Price $269.00.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Static MLL Trading Combine — $279 One-Time Purchase",
+          "url": "https://www.topstep.com/labs"
         },
         "dd_type": {
-          "quote": "EOD 150K — Drawdown Type EOD.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Static MLL Trading Combine — $6,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
         "dd_usd": {
-          "quote": "EOD 150K — Drawdown Amount $4,500.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "EOD 150K — Profit Target in Test $9,000 on $150,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Static MLL Trading Combine — $6,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
         "dll_usd": {
-          "quote": "EOD 150K — Daily Loss Limit $2,500.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "dll_usd": 2500
-    },
-    {
-      "row_id": 665,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Intraday",
-      "entry_price": 110,
-      "reset_fee": 59,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Intraday — $25K — Drawdown Type Intraday — Drawdown Amount $1,000 — Daily Loss Limit None — $110.00 — $66.00 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "Intraday 25K — Test Reset Price $59.00.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_type": {
-          "quote": "Intraday 25K — Drawdown Type Intraday.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_usd": {
-          "quote": "Intraday 25K — Drawdown Amount $1,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Static MLL Trading Combine — $3,000 Daily Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
         "target_pct": {
-          "quote": "Intraday 25K — Profit Target in Test $1,500 on $25,000.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Static MLL Trading Combine — Profit Target $12,000 on $150,000.",
+          "url": "https://www.topstep.com/labs"
         }
-      },
-      "dd_type": "Intraday",
-      "dd_usd": 1000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 668,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Intraday",
-      "entry_price": 150,
-      "reset_fee": 89,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Intraday — $50K — Drawdown Type Intraday — Drawdown Amount $2,000 — Daily Loss Limit None — $150.00 — $90.00 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "Intraday 50K — Test Reset Price $89.00.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_type": {
-          "quote": "Intraday 50K — Drawdown Type Intraday.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_usd": {
-          "quote": "Intraday 50K — Drawdown Amount $2,000.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Intraday 50K — Profit Target in Test $3,000 on $50,000.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "Intraday",
-      "dd_usd": 2000,
-      "target_pct": 6
-    },
-    {
-      "row_id": 662,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Intraday",
-      "entry_price": 360,
-      "reset_fee": 199,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Intraday — $150K — Drawdown Type Intraday — Drawdown Amount $4,500 — Daily Loss Limit None — $360.00 — $216.00 /mo.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "reset_fee": {
-          "quote": "Intraday 150K — Test Reset Price $199.00.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_type": {
-          "quote": "Intraday 150K — Drawdown Type Intraday.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "dd_usd": {
-          "quote": "Intraday 150K — Drawdown Amount $4,500.",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Intraday 150K — Profit Target in Test $9,000 on $150,000.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "Intraday",
-      "dd_usd": 4500,
-      "target_pct": 6
+      }
     }
   ]
 }
