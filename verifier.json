@@ -1,343 +1,82 @@
 {
   "role": "verifier",
-  "run_id": "20261218T023756-take-profit-trader",
-  "finished_at": "2026-12-18T02:55:00Z",
+  "run_id": "20261218T033804-topstep",
+  "finished_at": "2026-12-18T04:29:56Z",
   "status": "partial",
-  "notes": "Total known programs: 9; programs written: 9; programs with verified entry_price: 9. All known rows accounted for. The official homepage was fully read and the 3 current paths were reviewed: Intraday, Classic and EOD, with size selectors 25K, 50K and 150K opened for each. Visible list prices before the displayed 40% promotion are: Intraday $110/$150/$360; Classic $150/$170/$465; EOD $160/$209/$499, each shown with '/mo'. Visible conditions: target $1,500/$3,000/$9,000 (6%); drawdown $1,000/$2,000/$4,500; Intraday drawdown type Intraday and no DLL; Classic page labels drawdown type Mixed, so dd_type omitted because Mixed is not an allowed output value; EOD drawdown type EOD with DLL $500/$1,000/$2,500. The page states 'Money is nothing until it is in your pocket... You keep 80%' and the funded journey shows 80/20 for PRO; PRO+ separately shows 90/10, so rows use split_pct 80 for the evaluation-to-PRO path. Active promotion: 'Get 40% Off + No Activation Fee On Any Plan. Use Code: NOFEE40'; coupon discount was not written to discount_pct and activation_fee was not set because the no-fee condition is coupon-dependent. Monthly prices are recorded as monthly_fee and the corresponding undiscounted published amount is also used as entry_price. Platform strings copied exactly from tasks.json; official homepage visibly lists NinjaTrader, TradingView, Tradovate, RTrader, plus Rithmic options including Quantower and MotiveWave. Plans were available during the audit, although a stale initial render briefly showed CURRENTLY UNAVAILABLE before the homepage loaded the live pricing blocks. Tools used: Cloud Chrome Browser Use for official rendered page, selectors and visible plan details; GitHub connector for tasks, README and delivery. No searcher.json, third-party sources, paid tools, logins, purchases, TinyFish or automation-management tools used. Remaining limitation: Classic drawdown is published as Mixed and cannot be mapped to the allowed dd_type enum; the site shows an optional coupon-dependent no-activation offer rather than a universal fee rule. NO_PRICE_ROWS: none. started_at: 2026-12-18T02:37:56Z; finished_at: 2026-12-18T02:55:00Z.",
-  "site_url": "https://takeprofittrader.com/",
+  "notes": "Total known programs: 16; programs written: 2; programs with verified entry_price: 2. Written exact known rows: 673 ($100K Static MLL) and 674 ($150K Static MLL). Unresolved known rows: 671, 703, 714, 746, 715, 672, 745, 2, 1, 4, 3, 6, 5, 8. The official Topstep Labs page visibly exposed the current/purchasable $100K Static MLL and $150K Static MLL configurations. The page also visibly showed a $50K Static MLL card, but its displayed configuration did not match the known Standard Path or No Activation Fee Path variants, so it was not assigned to those rows. The $250K Freedom selector was opened, but the rendered detail did not change to an exact $250K configuration, so row 8 remains unresolved. The $5K and $10K Best Trading Combine rows were not exposed as exact selectable configurations on the rendered page. Standard/no-activation legacy Trading Combine rows and the $500/$1.5K/$3K/$6K/$9K challenge rows were not exposed with exact visible pricing/configuration evidence during this audit. No discontinued rows asserted. No active coupon or promotion recorded. Browser test: succeeded; cloud Chrome Browser Use opened https://www.topstep.com/labs and rendered the page, selectors and visible product details. Tools used: Cloud Chrome Browser Use for official rendered research and selector switching; GitHub connector for tasks.json, README.md, verifier.json delivery and read-back. No searcher.json, third-party sources, paid tools, logins, purchases, TinyFish or automation-management tools used. Remaining limitation: only exact rendered evidence for the two Static MLL rows was sufficient for publication-quality fields. NO_PRICE_ROWS: 671, 703, 714, 746, 715, 672, 745, 2, 1, 4, 3, 6, 5, 8. started_at: 2026-12-18T03:38:04Z; finished_at: 2026-12-18T04:29:56Z.",
+  "site_url": "https://www.topstep.com",
   "programs": [
     {
-      "row_id": 663,
+      "row_id": 673,
       "category": "futures",
-      "size": 25000,
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Classic",
-      "entry_price": 150,
-      "monthly_fee": 150,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Topstep Labs — $100K Static MLL",
+      "entry_price": 199,
+      "dd_type": "Static",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 8,
+      "source_url": "https://www.topstep.com/labs",
       "evidence": {
         "entry_price": {
-          "quote": "Classic 25K -40% $150.00 $90.00 /mo",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$100K Trading Combine with a Static Max Loss Limit. $4,000 Static Max Loss Limit $2,000 Daily Loss Limit $10,000 Payout Cap $199 One-Time Purchase",
+          "url": "https://www.topstep.com/labs"
         },
-        "monthly_fee": {
-          "quote": "Classic 25K -40% $150.00 $90.00 /mo",
-          "url": "https://takeprofittrader.com/"
+        "dd_type": {
+          "quote": "$100K Trading Combine with a Static Max Loss Limit. $4,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
-        "conditions": {
-          "quote": "Classic 25K: Days to Pass Test 3; Profit Target in Test $1,500; Drawdown Type Mixed; Drawdown Amount $1000; Daily Loss Limit None",
-          "url": "https://takeprofittrader.com/"
+        "dd_usd": {
+          "quote": "$100K Trading Combine with a Static Max Loss Limit. $4,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
+        },
+        "dll_usd": {
+          "quote": "$100K Trading Combine with a Static Max Loss Limit. $2,000 Daily Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
         "target_pct": {
-          "quote": "Profit Target in Test $1,500 on 25,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$100K Trading Combine ... Profit Target $8,000",
+          "url": "https://www.topstep.com/labs"
         }
       }
     },
     {
-      "row_id": 664,
+      "row_id": 674,
       "category": "futures",
-      "size": 25000,
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "EOD",
-      "entry_price": 160,
-      "monthly_fee": 160,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
+      "platform": "TopstepX / supported platforms",
+      "variant_name": "Topstep Labs — $150K Static MLL",
+      "entry_price": 279,
+      "dd_type": "Static",
+      "dd_usd": 6000,
+      "dll_usd": 3000,
+      "target_pct": 8,
+      "source_url": "https://www.topstep.com/labs",
       "evidence": {
         "entry_price": {
-          "quote": "EOD 25K -40% $160.00 $96.00 /mo",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Trading Combine with a Static Max Loss Limit. $6,000 Static Max Loss Limit $3,000 Daily Loss Limit $12,000 Payout Cap $279 One-Time Purchase",
+          "url": "https://www.topstep.com/labs"
         },
-        "monthly_fee": {
-          "quote": "EOD 25K -40% $160.00 $96.00 /mo",
-          "url": "https://takeprofittrader.com/"
+        "dd_type": {
+          "quote": "$150K Trading Combine with a Static Max Loss Limit. $6,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
-        "conditions": {
-          "quote": "EOD 25K: Days to Pass Test 3; Profit Target in Test $1,500; Drawdown Type EOD; Drawdown Amount $1000; Daily Loss Limit $500",
-          "url": "https://takeprofittrader.com/"
+        "dd_usd": {
+          "quote": "$150K Trading Combine with a Static Max Loss Limit. $6,000 Static Max Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
-        "target_pct": {
-          "quote": "Profit Target in Test $1,500 on 25,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "EOD",
-      "dll_usd": 500
-    },
-    {
-      "row_id": 665,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Intraday",
-      "entry_price": 110,
-      "monthly_fee": 110,
-      "dd_usd": 1000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Intraday 25K -40% $110.00 $66.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "Intraday 25K -40% $110.00 $66.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "Intraday 25K: Days to Pass Test 3; Profit Target in Test $1,500; Drawdown Type Intraday; Drawdown Amount $1000; Daily Loss Limit None",
-          "url": "https://takeprofittrader.com/"
+        "dll_usd": {
+          "quote": "$150K Trading Combine with a Static Max Loss Limit. $3,000 Daily Loss Limit",
+          "url": "https://www.topstep.com/labs"
         },
         "target_pct": {
-          "quote": "Profit Target in Test $1,500 on 25,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 666,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Classic",
-      "entry_price": 170,
-      "monthly_fee": 170,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Classic 50K -40% $170.00 $102.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "Classic 50K -40% $170.00 $102.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "Classic 50K: Days to Pass Test 3; Profit Target in Test $3,000; Drawdown Type Mixed; Drawdown Amount $2000; Daily Loss Limit None",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target in Test $3,000 on 50,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
+          "quote": "$150K Trading Combine ... Profit Target $12,000",
+          "url": "https://www.topstep.com/labs"
         }
       }
-    },
-    {
-      "row_id": 667,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "EOD",
-      "entry_price": 209,
-      "monthly_fee": 209,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "EOD 50K -40% $209.00 $125.40 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "EOD 50K -40% $209.00 $125.40 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "EOD 50K: Days to Pass Test 3; Profit Target in Test $3,000; Drawdown Type EOD; Drawdown Amount $2000; Daily Loss Limit $1,000",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target in Test $3,000 on 50,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "EOD",
-      "dll_usd": 1000
-    },
-    {
-      "row_id": 668,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Intraday",
-      "entry_price": 150,
-      "monthly_fee": 150,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Intraday 50K -40% $150.00 $90.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "Intraday 50K -40% $150.00 $90.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "Intraday 50K: Days to Pass Test 3; Profit Target in Test $3,000; Drawdown Type Intraday; Drawdown Amount $2000; Daily Loss Limit None",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target in Test $3,000 on 50,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "Intraday"
-    },
-    {
-      "row_id": 660,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Classic",
-      "entry_price": 465,
-      "monthly_fee": 465,
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Classic 150K -40% $465.00 $279.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "Classic 150K -40% $465.00 $279.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "Classic 150K: Days to Pass Test 3; Profit Target in Test $9,000; Drawdown Type Mixed; Drawdown Amount $4500; Daily Loss Limit None",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target in Test $9,000 on 150,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      }
-    },
-    {
-      "row_id": 661,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "EOD",
-      "entry_price": 499,
-      "monthly_fee": 499,
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "EOD 150K -40% $499.00 $299.40 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "EOD 150K -40% $499.00 $299.40 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "EOD 150K: Days to Pass Test 3; Profit Target in Test $9,000; Drawdown Type EOD; Drawdown Amount $4500; Daily Loss Limit $2,500",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target in Test $9,000 on 150,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "EOD",
-      "dll_usd": 2500
-    },
-    {
-      "row_id": 662,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Tradovate / TradingView / R|Trader",
-      "variant_name": "Intraday",
-      "entry_price": 360,
-      "monthly_fee": 360,
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://takeprofittrader.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Intraday 150K -40% $360.00 $216.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "monthly_fee": {
-          "quote": "Intraday 150K -40% $360.00 $216.00 /mo",
-          "url": "https://takeprofittrader.com/"
-        },
-        "conditions": {
-          "quote": "Intraday 150K: Days to Pass Test 3; Profit Target in Test $9,000; Drawdown Type Intraday; Drawdown Amount $4500; Daily Loss Limit None",
-          "url": "https://takeprofittrader.com/"
-        },
-        "target_pct": {
-          "quote": "Profit Target in Test $9,000 on 150,000 account = 6%",
-          "url": "https://takeprofittrader.com/"
-        },
-        "split_pct": {
-          "quote": "Money is nothing until it is in your pocket. ... You keep 80%.",
-          "url": "https://takeprofittrader.com/"
-        }
-      },
-      "dd_type": "Intraday"
     }
   ]
 }
