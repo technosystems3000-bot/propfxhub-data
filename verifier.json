@@ -1,82 +1,1191 @@
 {
   "role": "verifier",
-  "run_id": "20261218T033804-topstep",
-  "finished_at": "2026-12-18T04:29:56Z",
-  "status": "partial",
-  "notes": "Total known programs: 16; programs written: 2; programs with verified entry_price: 2. Written exact known rows: 673 ($100K Static MLL) and 674 ($150K Static MLL). Unresolved known rows: 671, 703, 714, 746, 715, 672, 745, 2, 1, 4, 3, 6, 5, 8. The official Topstep Labs page visibly exposed the current/purchasable $100K Static MLL and $150K Static MLL configurations. The page also visibly showed a $50K Static MLL card, but its displayed configuration did not match the known Standard Path or No Activation Fee Path variants, so it was not assigned to those rows. The $250K Freedom selector was opened, but the rendered detail did not change to an exact $250K configuration, so row 8 remains unresolved. The $5K and $10K Best Trading Combine rows were not exposed as exact selectable configurations on the rendered page. Standard/no-activation legacy Trading Combine rows and the $500/$1.5K/$3K/$6K/$9K challenge rows were not exposed with exact visible pricing/configuration evidence during this audit. No discontinued rows asserted. No active coupon or promotion recorded. Browser test: succeeded; cloud Chrome Browser Use opened https://www.topstep.com/labs and rendered the page, selectors and visible product details. Tools used: Cloud Chrome Browser Use for official rendered research and selector switching; GitHub connector for tasks.json, README.md, verifier.json delivery and read-back. No searcher.json, third-party sources, paid tools, logins, purchases, TinyFish or automation-management tools used. Remaining limitation: only exact rendered evidence for the two Static MLL rows was sufficient for publication-quality fields. NO_PRICE_ROWS: 671, 703, 714, 746, 715, 672, 745, 2, 1, 4, 3, 6, 5, 8. started_at: 2026-12-18T03:38:04Z; finished_at: 2026-12-18T04:29:56Z.",
-  "site_url": "https://www.topstep.com",
+  "run_id": "20261218T043811-tradeify",
+  "finished_at": "2026-12-18T05:26:59Z",
+  "status": "ok",
+  "notes": "Total known programs: 29; programs written: 29; programs with verified entry_price: 29. All known rows accounted for: Growth Evaluation (25K/50K/100K/150K), Select Evaluation (25K/50K/100K/150K/300K with 30%, 40%, and 50% consistency variants), Lightning Funded (25K/50K/100K/150K), and Inter Miami Evaluation (10K/25K/50K with Soft and No DLL variants). Official homepage pricing configurator was read in rendered Cloud Chrome; Growth, Select, Lightning, and Inter Miami tabs were opened. Tradovate, WealthCharts, and Rithmic/Tradesea platform selectors were checked for Select pricing and showed the same visible prices. Current automatic promotion: GET 30% OFF WITH CODE DEC • ENDS 31 DECEMBER, 11:59PM EST; code DEC was not written to discount_pct, and list prices were used for entry_price. The page also shows a separate visible per-account discount under the same code. No source conflicts. Trading conditions: Growth/Select use visible 'Trailing Max Drawdown (EOD)' and therefore dd_type EOD; Growth daily loss limits are visible and note that they increase to trailing max drawdown at 6% profit. Select shows Daily Loss Limit None except 300K $4,000. Lightning shows Max Drawdown (EOD), 20% consistency, 5-day payout frequency and DLL None for 25K, then $1,250/$2,250/$3,000 for 50K/100K/150K. Inter Miami shows Static Drawdown, Soft or None DLL selector, and 80% profit split + 10% to Live Funds. No discontinued rows asserted. Tools used: Cloud Chrome Browser Use for official rendered page and selectors; GitHub connector for tasks.json, README.md, delivery and read-back. No searcher.json, third-party sources, paid tools, logins, purchases, TinyFish or automation-management tools used. Browser test succeeded. NO_PRICE_ROWS: none. started_at: 2026-12-18T04:38:11Z; finished_at: 2026-12-18T05:26:59Z.",
+  "site_url": "https://tradeify.co/",
   "programs": [
     {
-      "row_id": 673,
+      "row_id": 13,
       "category": "futures",
-      "size": 100000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $100K Static MLL",
-      "entry_price": 199,
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "target_pct": 8,
-      "source_url": "https://www.topstep.com/labs",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 99,
+      "reset_fee": 70,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "$100K Trading Combine with a Static Max Loss Limit. $4,000 Static Max Loss Limit $2,000 Daily Loss Limit $10,000 Payout Cap $199 One-Time Purchase",
-          "url": "https://www.topstep.com/labs"
+          "quote": "25K Evaluation $99 one time payment",
+          "url": "https://tradeify.co/"
         },
-        "dd_type": {
-          "quote": "$100K Trading Combine with a Static Max Loss Limit. $4,000 Static Max Loss Limit",
-          "url": "https://www.topstep.com/labs"
+        "reset_fee": {
+          "quote": "25K Evaluation Reset Fee $70",
+          "url": "https://tradeify.co/"
         },
-        "dd_usd": {
-          "quote": "$100K Trading Combine with a Static Max Loss Limit. $4,000 Static Max Loss Limit",
-          "url": "https://www.topstep.com/labs"
+        "activation_fee": {
+          "quote": "25K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
         },
-        "dll_usd": {
-          "quote": "$100K Trading Combine with a Static Max Loss Limit. $2,000 Daily Loss Limit",
-          "url": "https://www.topstep.com/labs"
+        "conditions": {
+          "quote": "25K Evaluation Profit Target $1500 Trailing Max Drawdown (EOD) $1000 Daily Loss Limit $600",
+          "url": "https://tradeify.co/"
         },
         "target_pct": {
-          "quote": "$100K Trading Combine ... Profit Target $8,000",
-          "url": "https://www.topstep.com/labs"
+          "quote": "Profit Target $1500 on 25K Evaluation",
+          "url": "https://tradeify.co/"
         }
       }
     },
     {
-      "row_id": 674,
+      "row_id": 14,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 145,
+      "reset_fee": 95,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "dll_usd": 1250,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation $145 one time payment",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation Reset Fee $95",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "conditions": {
+          "quote": "50K Evaluation Profit Target $3000 Trailing Max Drawdown (EOD) $2000 Daily Loss Limit $1250",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000 on 50K Evaluation",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 15,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 255,
+      "reset_fee": 169,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3500,
+      "dll_usd": 2500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation $255 one time payment",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation Reset Fee $169",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "conditions": {
+          "quote": "100K Evaluation Profit Target $6000 Trailing Max Drawdown (EOD) $3500 Daily Loss Limit $2500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6000 on 100K Evaluation",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 16,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $150K Static MLL",
-      "entry_price": 279,
-      "dd_type": "Static",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 8,
-      "source_url": "https://www.topstep.com/labs",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 369,
+      "reset_fee": 229,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 5000,
+      "dll_usd": 3750,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "$150K Trading Combine with a Static Max Loss Limit. $6,000 Static Max Loss Limit $3,000 Daily Loss Limit $12,000 Payout Cap $279 One-Time Purchase",
-          "url": "https://www.topstep.com/labs"
+          "quote": "150K Evaluation $369 one time payment",
+          "url": "https://tradeify.co/"
         },
-        "dd_type": {
-          "quote": "$150K Trading Combine with a Static Max Loss Limit. $6,000 Static Max Loss Limit",
-          "url": "https://www.topstep.com/labs"
+        "reset_fee": {
+          "quote": "150K Evaluation Reset Fee $229",
+          "url": "https://tradeify.co/"
         },
-        "dd_usd": {
-          "quote": "$150K Trading Combine with a Static Max Loss Limit. $6,000 Static Max Loss Limit",
-          "url": "https://www.topstep.com/labs"
+        "activation_fee": {
+          "quote": "150K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
         },
-        "dll_usd": {
-          "quote": "$150K Trading Combine with a Static Max Loss Limit. $3,000 Daily Loss Limit",
-          "url": "https://www.topstep.com/labs"
+        "conditions": {
+          "quote": "150K Evaluation Profit Target $9000 Trailing Max Drawdown (EOD) $5000 Daily Loss Limit $3750",
+          "url": "https://tradeify.co/"
         },
         "target_pct": {
-          "quote": "$150K Trading Combine ... Profit Target $12,000",
-          "url": "https://www.topstep.com/labs"
+          "quote": "Profit Target $9000 on 150K Evaluation",
+          "url": "https://tradeify.co/"
         }
       }
+    },
+    {
+      "row_id": 710,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 99,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation $99 one time payment — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "25K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation Trailing Max Drawdown (EOD) $1000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1500 on 25K Evaluation — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "25K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "25K Evaluation Reset Fee $67",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 67
+    },
+    {
+      "row_id": 17,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 109,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation $109 one time payment — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "25K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation Trailing Max Drawdown (EOD) $1000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1500 on 25K Evaluation — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "25K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "25K Evaluation Reset Fee $73",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 73
+    },
+    {
+      "row_id": 22,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 135,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation $135 one time payment — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "25K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation Trailing Max Drawdown (EOD) $1000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1500 on 25K Evaluation — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "25K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "25K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "25K Evaluation Reset Fee $92",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 92
+    },
+    {
+      "row_id": 711,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 145,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation $145 one time payment — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "50K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation Trailing Max Drawdown (EOD) $2000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000 on 50K Evaluation — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "50K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation Reset Fee $99",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 99
+    },
+    {
+      "row_id": 18,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 174,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation $174 one time payment — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "50K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation Trailing Max Drawdown (EOD) $2000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000 on 50K Evaluation — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "50K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation Reset Fee $119",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 119
+    },
+    {
+      "row_id": 23,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 216,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation $216 one time payment — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "50K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation Trailing Max Drawdown (EOD) $2000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3000 on 50K Evaluation — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "50K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "50K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "50K Evaluation Reset Fee $149",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 149
+    },
+    {
+      "row_id": 708,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 229,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation $229 one time payment — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "100K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "100K Evaluation Trailing Max Drawdown (EOD) $3000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6000 on 100K Evaluation — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "100K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation Reset Fee $157",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 157
+    },
+    {
+      "row_id": 19,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 265,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation $265 one time payment — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "100K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "100K Evaluation Trailing Max Drawdown (EOD) $3000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6000 on 100K Evaluation — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "100K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation Reset Fee $179",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 179
+    },
+    {
+      "row_id": 24,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 329,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Evaluation $329 one time payment — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "100K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "100K Evaluation Trailing Max Drawdown (EOD) $3000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $6000 on 100K Evaluation — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "100K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "100K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "100K Evaluation Reset Fee $227",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 227
+    },
+    {
+      "row_id": 709,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 319,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Evaluation $319 one time payment — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "150K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "150K Evaluation Trailing Max Drawdown (EOD) $4500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000 on 150K Evaluation — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "150K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "150K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "150K Evaluation Reset Fee $219",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 219
+    },
+    {
+      "row_id": 20,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 369,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Evaluation $369 one time payment — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "150K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "150K Evaluation Trailing Max Drawdown (EOD) $4500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000 on 150K Evaluation — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "150K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "150K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "150K Evaluation Reset Fee $253",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 253
+    },
+    {
+      "row_id": 25,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 459,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Evaluation $459 one time payment — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "150K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "150K Evaluation Trailing Max Drawdown (EOD) $4500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $9000 on 150K Evaluation — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "150K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "150K Evaluation Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        },
+        "reset_fee": {
+          "quote": "150K Evaluation Reset Fee $319",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "reset_fee": 319
+    },
+    {
+      "row_id": 786,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 449,
+      "dd_type": "EOD",
+      "dd_usd": 8000,
+      "target_pct": 4.666666666666667,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "300K Evaluation $449 one time payment — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "300K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "300K Evaluation Trailing Max Drawdown (EOD) $8000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $14000 on 300K Evaluation — Consistency 30%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "300K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "300K Evaluation Daily Loss Limit $4000",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 4000
+    },
+    {
+      "row_id": 21,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 525,
+      "dd_type": "EOD",
+      "dd_usd": 8000,
+      "target_pct": 4.666666666666667,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "300K Evaluation $525 one time payment — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "300K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "300K Evaluation Trailing Max Drawdown (EOD) $8000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $14000 on 300K Evaluation — Consistency 40%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "300K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "300K Evaluation Daily Loss Limit $4000",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 4000
+    },
+    {
+      "row_id": 787,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 629,
+      "dd_type": "EOD",
+      "dd_usd": 8000,
+      "target_pct": 4.666666666666667,
+      "activation_fee": 0,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "300K Evaluation $629 one time payment — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "300K Evaluation Trailing Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "300K Evaluation Trailing Max Drawdown (EOD) $8000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $14000 on 300K Evaluation — Consistency 50%",
+          "url": "https://tradeify.co/"
+        },
+        "activation_fee": {
+          "quote": "300K Evaluation Activation Fee None",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "300K Evaluation Daily Loss Limit $4000",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 4000
+    },
+    {
+      "row_id": 26,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 345,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Funded $345 one time payment",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "25K Funded Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "25K Funded Max Drawdown (EOD) $1000",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "25K Funded Daily Loss Limit None",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 27,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 492,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Funded $492 one time payment",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "50K Funded Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "50K Funded Max Drawdown (EOD) $2000",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "50K Funded Daily Loss Limit $1250",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 1250
+    },
+    {
+      "row_id": 28,
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 660,
+      "dd_type": "EOD",
+      "dd_usd": 3500,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Funded $660 one time payment",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "100K Funded Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "100K Funded Max Drawdown (EOD) $3500",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "100K Funded Daily Loss Limit $2250",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 2250
+    },
+    {
+      "row_id": 29,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 796,
+      "dd_type": "EOD",
+      "dd_usd": 5250,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Funded $796 one time payment",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "150K Funded Max Drawdown (EOD)",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "150K Funded Max Drawdown (EOD) $5250",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "150K Funded Daily Loss Limit $3000",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 3000
+    },
+    {
+      "row_id": 734,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "entry_price": 191,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "10K Evaluation $191 per evaluation — DLL Type None",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "10K Evaluation Static Drawdown",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "10K Evaluation Static Drawdown $500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1000 on 10K Evaluation",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "80% profit split + 10% to Live Funds",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "10K Evaluation Daily Loss Limit",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 675,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "entry_price": 113,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "10K Evaluation $113 per evaluation — DLL Type Soft",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "10K Evaluation Static Drawdown",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "10K Evaluation Static Drawdown $500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $1000 on 10K Evaluation",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "80% profit split + 10% to Live Funds",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "10K Evaluation Daily Loss Limit $300",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 300
+    },
+    {
+      "row_id": 735,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "entry_price": 219,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation $219 per evaluation — DLL Type None",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "25K Evaluation Static Drawdown",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation Static Drawdown $1000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $2000 on 25K Evaluation",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "80% profit split + 10% to Live Funds",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "25K Evaluation Daily Loss Limit",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 676,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "entry_price": 219,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "target_pct": 8,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Evaluation $219 per evaluation — DLL Type Soft",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "25K Evaluation Static Drawdown",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "25K Evaluation Static Drawdown $1000",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $2000 on 25K Evaluation",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "80% profit split + 10% to Live Funds",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "25K Evaluation Daily Loss Limit $600",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 600
+    },
+    {
+      "row_id": 736,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "entry_price": 376,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "target_pct": 7.000000000000001,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation $376 per evaluation — DLL Type None",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "50K Evaluation Static Drawdown",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation Static Drawdown $1500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3500 on 50K Evaluation",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "80% profit split + 10% to Live Funds",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "50K Evaluation Daily Loss Limit",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 677,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "entry_price": 376,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "target_pct": 7.000000000000001,
+      "split_pct": 80,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Evaluation $376 per evaluation — DLL Type Soft",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "50K Evaluation Static Drawdown",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "50K Evaluation Static Drawdown $1500",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Profit Target $3500 on 50K Evaluation",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "80% profit split + 10% to Live Funds",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "50K Evaluation Daily Loss Limit $900",
+          "url": "https://tradeify.co/"
+        }
+      },
+      "dll_usd": 900
     }
   ]
 }
