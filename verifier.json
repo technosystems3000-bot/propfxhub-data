@@ -1,704 +1,766 @@
 {
   "role": "verifier",
-  "run_id": "20261218T190953-lucid-trading",
-  "finished_at": "2026-12-18T19:45:00Z",
-  "status": "partial",
-  "notes": "Total known programs: 20; programs written: 20; programs with verified entry_price: 4. Current official homepage rendered only the PRO EVAL pricing block in the cloud-browser-visible fallback; exact list prices for LucidDirect, LucidFlex, and LucidDaily configurations were not exposed there. For each no-price row, three full-page checks and two additional official configurator/product attempts were performed: (1) cloud Chrome homepage, which remained on Cloudflare “Performing security verification”; (2) Firecrawl live homepage scrape, whose visible pricing block exposed PRO EVAL only; (3) official product pages for LucidFlex 50K, LucidDirect 50K, LucidDaily 50K EOD and LucidDaily 50K Intraday, which exposed title/sign-up state but not a visible price; (4) official registration page, which exposed only account creation and stated “Sorry, but you do not have permission to view this content.” No values were guessed or copied across families. Current official families discovered: LucidPro Evaluation, LucidFlex Evaluation, LucidDaily Evaluation with EOD or Intraday evaluation drawdown, and LucidDirect/Straight-to-Funded; all four account sizes 25K/50K/100K/150K. Platforms: official FAQ states all listed platforms work with all Lucid account types: CQG—NinjaTrader, Tradovate, TradingView; Rithmic—Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro, MultiCharts. LucidPro exact homepage values: list prices $117.43/$181.43/$280.16/$375.96; visible lower values $82.20/$127/$196.11/$263.17 are coupon-at-checkout prices and were not placed in entry_price; reset fee labels equal the visible lower amounts; activation fee FREE; targets $1,250/$3,000/$6,000/$9,000; MLL $1,000/$2,000/$3,000/$4,500; EOD. LucidPro DLL official table: none/$1,200/$1,800/$2,700. LucidFlex rules confirm target/MLL and EOD, but DLL and consistency are checkout-dependent; rows omit those unresolved fields. LucidDaily rules confirm target/MLL, configurable EOD or Intraday drawdown, and DLL is checkout-dependent; rows omit DLL. LucidDirect rules confirm EOD and MLL $1,000/$2,000/$3,500/$5,000; fixed DLL none/$1,200/$2,100/$3,000 before LucidScale transition. Official platform FAQ states 90% profit split. No source conflicts and no discontinued rows established. Active promotion text: homepage says “w/ coupon at checkout” and “FOR THE BEST DEAL USE CODE: VAULT”; no expiry shown, so no discount_pct. Tools: cloud Chrome Browser Use first (successful getState; official site blocked by Cloudflare security verification after wait); Firecrawl live scrape/search used only after browser failure for official homepage, product pages, support collections/articles, and registration page. Methods that failed: browser stayed on Cloudflare; product/registration pages did not expose visible prices. Remaining limitation: 16 known configurations have no exact visible entry_price. started_at: 2026-12-18T19:09:53Z; finished_at: 2026-12-18T19:45:00Z; cloud-browser test: passed getState, official site blocked by Cloudflare. NO_PRICE_ROWS: 116,124,730,120,117,125,731,121,118,126,728,122,119,127,729,123.",
-  "site_url": "https://lucidtrading.com/",
+  "run_id": "20261218T201500-myfundedfutures",
+  "finished_at": "2026-12-18T20:32:00Z",
+  "status": "ok",
+  "notes": "Total known programs: 16; programs written: 16; programs with verified entry_price: 16. The current official homepage exposes five plan families and all selectors: Builder (25K/50K/100K/150K), Rapid (25K/50K/100K/150K), Signature (5K/10K/20K), Rapid EOD (25K/50K), and Pro (50K/100K/150K); no additional currently purchasable family or size was exposed. Prices are list prices: the page shows a lower current-promotion price and a higher “Based on current promotions” amount; the higher amount is in entry_price. The active promotion is coupon code CLUB (“Save 40% On Any Plan With Code CLUB. New to MFFU? Get 50% off your first eval.”); no discount_pct was written because the discount requires a code. Signature page also shows “Get paid up to $100K · until Dec 31”; no year was shown, so this was noted only, not treated as an expired or automatic discount. Exact visible list/current prices: Builder 25K $105/$63, 50K $153/$92, 100K $282/$169, 150K $398/$239; Rapid 25K $145/$87, 50K $209/$125, 100K $356/$214, 150K $463/$278; Rapid EOD 25K and 50K $275/$165; Pro 50K $265/$159, 100K $401/$241, 150K $557/$334; Signature 5K $125/$75, 10K $233/$139.80, 20K $467/$280.20. All plans show one-time payment/no renewals and $0 activation fee; monthly_fee 0 is supported by the official “No monthly subscription or funded account activation fees” / “One-time payment. No activation fee. No renewals” wording. Trading conditions verified from the rendered homepage and family rules pages: Builder target 6% at all sizes, EOD trailing, 80/20, MLL $1,000/$2,000/$3,000/$4,500, DLL $600/$1,000/$1,750/$2,500 soft pause. Builder 50K MLL is $2,000 standard, with a visible $1,500 add-on alternative; the standard $2,000 is reported. Rapid target 6% at all sizes, MLL $1,000/$2,000/$3,000/$4,500, 90/10, no DLL; official Rapid full-rules table states evaluation drawdown EOD and funded drawdown Intraday Trailing, while the homepage card labels the plan Drawdown Type Intraday. The row uses Intraday as the primary variant name; this state distinction is recorded here. Rapid EOD target is $3,000 for both visible 25K/50K rows, so target_pct is 12% for 25K and 6% for 50K; MLL $2,000, EOD trailing, 90/10. Pro target 6% at all sizes, MLL $2,000/$3,000/$4,500, EOD trailing, 80/20, no DLL and no funded consistency rule. Signature target 10% at 5K/10K/20K, static MLL $250/$500/$1,000, 80/20, no DLL and no consistency. Tools: cloud Chrome Browser Use first (successful standalone getState; official homepage and Builder/Rapid/Pro plan pages rendered; every exposed plan-size selector inspected). No fallback tool was needed. started_at: 2026-12-18T20:24:58Z; finished_at: 2026-12-18T20:32:00Z; cloud-browser test: passed. No source conflicts and no discontinued rows. NO_PRICE_ROWS: none.",
+  "site_url": "https://myfundedfutures.com/",
   "programs": [
     {
-      "row_id": 116,
+      "row_id": 704,
       "category": "futures",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
-      "evidence": {
-        "dd_usd": {
-          "quote": "$25,000 | $1,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
-        },
-        "dd_type": {
-          "quote": "LucidDirect funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
-        },
-        "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "dd_usd": 1000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 124,
-      "category": "futures",
-      "size": 25000,
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$25,000 | $1,250 | $1,000 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$25,000 | $1,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses End-of-Day (EOD) Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 5,
-      "dd_usd": 1000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 730,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
-      "dd_type": "Intraday",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$25,000 | $1,250 | $1,000 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$25,000 | $1,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses Intraday Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 5,
-      "dd_usd": 1000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 120,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
-      "evidence": {
-        "target_pct": {
-          "quote": "$25,000 | $1,250 | $1,000 | 40% (50% with add-on)",
-          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
-        },
-        "dd_usd": {
-          "quote": "$25,000 | $1,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "dd_type": {
-          "quote": "LucidFlex evaluation and funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "target_pct": 5,
-      "dd_usd": 1000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 112,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "source_url": "https://myfundedfutures.com/",
       "evidence": {
         "entry_price": {
-          "quote": "25K PRO EVAL Profit Target$1,250 Daily Loss Limit Max Loss Limit$1,000 Drawdown TypeEOD One Time Fee$117.43$82.2 w/ coupon at checkout Reset Fee$82.2 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "25K PRO EVAL Profit Target$1,250 Daily Loss Limit Max Loss Limit$1,000 Drawdown TypeEOD One Time Fee$117.43$82.2 w/ coupon at checkout Reset Fee$82.2 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "Signature $5K One-time payment $75 Based on current promotions $125",
+          "url": "https://myfundedfutures.com/"
         },
         "activation_fee": {
-          "quote": "25K PRO EVAL Profit Target$1,250 Daily Loss Limit Max Loss Limit$1,000 Drawdown TypeEOD One Time Fee$117.43$82.2 w/ coupon at checkout Reset Fee$82.2 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "$0 Activation fee on any MFFU plan",
+          "url": "https://myfundedfutures.com/"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
         },
         "target_pct": {
-          "quote": "$25,000 PRO EVAL Profit Target$1,250",
-          "url": "https://lucidtrading.com/"
+          "quote": "Signature $5K Profit Target $500",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_usd": {
-          "quote": "$25,000 PRO EVAL Max Loss Limit$1,000 Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "$25,000 PRO EVAL Daily Loss Limit",
-          "url": "https://lucidtrading.com/"
+          "quote": "Signature $5K Max Drawdown $250",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_type": {
-          "quote": "$25,000 PRO EVAL Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Drawdown Type Static",
+          "url": "https://myfundedfutures.com/"
         },
         "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
         }
       },
-      "entry_price": 117.43,
-      "reset_fee": 82.2,
+      "entry_price": 125,
       "activation_fee": 0,
-      "target_pct": 5,
-      "dd_usd": 1000,
-      "split_pct": 90
+      "monthly_fee": 0,
+      "target_pct": 10,
+      "dd_usd": 250,
+      "split_pct": 80,
+      "dd_type": "Static"
     },
     {
-      "row_id": 117,
+      "row_id": 712,
       "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "source_url": "https://myfundedfutures.com/",
       "evidence": {
+        "entry_price": {
+          "quote": "Signature $10K One-time payment $139.8 Based on current promotions $233",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "$0 Activation fee on any MFFU plan",
+          "url": "https://myfundedfutures.com/"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Signature $10K Profit Target $1,000",
+          "url": "https://myfundedfutures.com/"
+        },
         "dd_usd": {
-          "quote": "$50,000 | $2,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
+          "quote": "Signature $10K Max Drawdown $500",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_type": {
-          "quote": "LucidDirect funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
-        },
-        "dll_usd": {
-          "quote": "$50,000 | $1,200",
-          "url": "https://support.lucidtrading.com/en/articles/12890185-luciddirect-daily-loss-limit"
+          "quote": "Drawdown Type Static",
+          "url": "https://myfundedfutures.com/"
         },
         "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
         }
       },
+      "entry_price": 233,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 10,
+      "dd_usd": 500,
+      "split_pct": 80,
+      "dd_type": "Static"
+    },
+    {
+      "row_id": 713,
+      "category": "futures",
+      "size": 20000,
+      "type": "Evaluation",
+      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
+      "variant_name": "Signature",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Signature $20K One-time payment $280.2 Based on current promotions $467",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "$0 Activation fee on any MFFU plan",
+          "url": "https://myfundedfutures.com/"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Signature $20K Profit Target $2,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Signature $20K Max Drawdown $1,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Static",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 467,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 10,
+      "dd_usd": 1000,
+      "split_pct": 80,
+      "dd_type": "Static"
+    },
+    {
+      "row_id": 95,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Builder One-time payment $63 Based on current promotions $105",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Builder Profit Target $1,500",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Builder Max Drawdown $1,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dll_usd": {
+          "quote": "Builder - $25K Daily Loss Limit $600 - soft pause",
+          "url": "https://myfundedfutures.com/plans/builder"
+        }
+      },
+      "entry_price": 105,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 1000,
+      "split_pct": 80,
+      "dd_type": "EOD",
+      "dll_usd": 600
+    },
+    {
+      "row_id": 99,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Rapid One-time payment $87 Based on current promotions $145",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Rapid Profit Target $1,500",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Rapid Max Drawdown $1,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Intraday",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 90/10",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 145,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 1000,
+      "split_pct": 90,
+      "dd_type": "Intraday"
+    },
+    {
+      "row_id": 732,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Rapid EOD One-time payment $165 Based on current promotions $275",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Rapid EOD Profit Target $1,500",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Rapid EOD Max Drawdown $2,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 90/10",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 275,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
       "dd_usd": 2000,
       "split_pct": 90,
-      "dll_usd": 1200
+      "dd_type": "EOD"
     },
     {
-      "row_id": 125,
+      "row_id": 96,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$50,000 | $3,000 | $2,000 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$50,000 | $2,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses End-of-Day (EOD) Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 2000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 731,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
-      "dd_type": "Intraday",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$50,000 | $3,000 | $2,000 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$50,000 | $2,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses Intraday Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 2000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 121,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
-      "evidence": {
-        "target_pct": {
-          "quote": "$50,000 | $3,000 | $2,000 | 40% (50% with add-on)",
-          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
-        },
-        "dd_usd": {
-          "quote": "$50,000 | $2,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "dd_type": {
-          "quote": "LucidFlex evaluation and funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 2000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 113,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "source_url": "https://myfundedfutures.com/",
       "evidence": {
         "entry_price": {
-          "quote": "50K PRO EVAL Profit Target$3,000 Daily Loss Limit$1,200 Max Loss Limit$2,000 Drawdown TypeEOD One Time Fee$181.43$127 w/ coupon at checkout Reset Fee$127 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "50K PRO EVAL Profit Target$3,000 Daily Loss Limit$1,200 Max Loss Limit$2,000 Drawdown TypeEOD One Time Fee$181.43$127 w/ coupon at checkout Reset Fee$127 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "Builder One-time payment $92 Based on current promotions $153",
+          "url": "https://myfundedfutures.com/"
         },
         "activation_fee": {
-          "quote": "50K PRO EVAL Profit Target$3,000 Daily Loss Limit$1,200 Max Loss Limit$2,000 Drawdown TypeEOD One Time Fee$181.43$127 w/ coupon at checkout Reset Fee$127 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
         },
         "target_pct": {
-          "quote": "$50,000 PRO EVAL Profit Target$3,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Builder Profit Target $3,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_usd": {
-          "quote": "$50,000 PRO EVAL Max Loss Limit$2,000 Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "$50,000 PRO EVAL Daily Loss Limit$1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "Builder Max Drawdown $2,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_type": {
-          "quote": "$50,000 PRO EVAL Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
         },
         "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dll_usd": {
+          "quote": "Builder - $50K Daily Loss Limit $1,000 - soft pause",
+          "url": "https://myfundedfutures.com/plans/builder"
         }
       },
-      "entry_price": 181.43,
-      "reset_fee": 127,
+      "entry_price": 153,
       "activation_fee": 0,
+      "monthly_fee": 0,
       "target_pct": 6,
       "dd_usd": 2000,
-      "dll_usd": 1200,
-      "split_pct": 90
+      "split_pct": 80,
+      "dd_type": "EOD",
+      "dll_usd": 1000
     },
     {
-      "row_id": 118,
+      "row_id": 106,
       "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "source_url": "https://myfundedfutures.com/",
       "evidence": {
+        "entry_price": {
+          "quote": "Pro One-time payment $159 Based on current promotions $265",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Pro Profit Target $3,000",
+          "url": "https://myfundedfutures.com/"
+        },
         "dd_usd": {
-          "quote": "$100,000 | $3,500 |",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
+          "quote": "Pro Max Drawdown $2,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_type": {
-          "quote": "LucidDirect funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
-        },
-        "dll_usd": {
-          "quote": "$100,000 | $2,100",
-          "url": "https://support.lucidtrading.com/en/articles/12890185-luciddirect-daily-loss-limit"
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
         },
         "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
         }
       },
-      "dd_usd": 3500,
+      "entry_price": 265,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 2000,
+      "split_pct": 80,
+      "dd_type": "EOD"
+    },
+    {
+      "row_id": 100,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Rapid One-time payment $125 Based on current promotions $209",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Rapid Profit Target $3,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Rapid Max Drawdown $2,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Intraday",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 90/10",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 209,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 2000,
       "split_pct": 90,
-      "dll_usd": 2100
+      "dd_type": "Intraday"
     },
     {
-      "row_id": 126,
+      "row_id": 103,
       "category": "futures",
-      "size": 100000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$100,000 | $6,000 | $3,000 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$100,000 | $3,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses End-of-Day (EOD) Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 3000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 728,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
-      "dd_type": "Intraday",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$100,000 | $6,000 | $3,000 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$100,000 | $3,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses Intraday Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 3000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 122,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
-      "evidence": {
-        "target_pct": {
-          "quote": "$100,000 | $6,000 | $3,000 | 40% (50% with add-on)",
-          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
-        },
-        "dd_usd": {
-          "quote": "$100,000 | $3,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "dd_type": {
-          "quote": "LucidFlex evaluation and funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 3000,
-      "split_pct": 90
-    },
-    {
-      "row_id": 114,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid EOD",
+      "source_url": "https://myfundedfutures.com/",
       "evidence": {
         "entry_price": {
-          "quote": "100K PRO EVAL Profit Target$6,000 Daily Loss Limit$1,800 Max Loss Limit$3,000 Drawdown TypeEOD One Time Fee$280.16$196.11 w/ coupon at checkout Reset Fee$196.11 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "100K PRO EVAL Profit Target$6,000 Daily Loss Limit$1,800 Max Loss Limit$3,000 Drawdown TypeEOD One Time Fee$280.16$196.11 w/ coupon at checkout Reset Fee$196.11 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "Rapid EOD One-time payment $165 Based on current promotions $275",
+          "url": "https://myfundedfutures.com/"
         },
         "activation_fee": {
-          "quote": "100K PRO EVAL Profit Target$6,000 Daily Loss Limit$1,800 Max Loss Limit$3,000 Drawdown TypeEOD One Time Fee$280.16$196.11 w/ coupon at checkout Reset Fee$196.11 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/rapid-eod"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
         },
         "target_pct": {
-          "quote": "$100,000 PRO EVAL Profit Target$6,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Rapid EOD Profit Target $3,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_usd": {
-          "quote": "$100,000 PRO EVAL Max Loss Limit$3,000 Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "$100,000 PRO EVAL Daily Loss Limit$1,800",
-          "url": "https://lucidtrading.com/"
+          "quote": "Rapid EOD Max Drawdown $2,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_type": {
-          "quote": "$100,000 PRO EVAL Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
         },
         "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Profit Split 90/10",
+          "url": "https://myfundedfutures.com/"
         }
       },
-      "entry_price": 280.16,
-      "reset_fee": 196.11,
+      "entry_price": 275,
       "activation_fee": 0,
+      "monthly_fee": 0,
       "target_pct": 6,
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "split_pct": 90
-    },
-    {
-      "row_id": 119,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account",
-      "evidence": {
-        "dd_usd": {
-          "quote": "$150,000 | $5,000 |",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
-        },
-        "dd_type": {
-          "quote": "LucidDirect funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown"
-        },
-        "dll_usd": {
-          "quote": "$150,000 | $3,000",
-          "url": "https://support.lucidtrading.com/en/articles/12890185-luciddirect-daily-loss-limit"
-        },
-        "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "dd_usd": 5000,
+      "dd_usd": 2000,
       "split_pct": 90,
-      "dll_usd": 3000
+      "dd_type": "EOD"
     },
     {
-      "row_id": 127,
+      "row_id": 97,
       "category": "futures",
-      "size": 150000,
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$150,000 | $9,000 | $4,500 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$150,000 | $4,500 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses End-of-Day (EOD) Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 4500,
-      "split_pct": 90
-    },
-    {
-      "row_id": 729,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
-      "dd_type": "Intraday",
-      "source_url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
-      "evidence": {
-        "target_pct": {
-          "quote": "$150,000 | $9,000 | $4,500 | 50%",
-          "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation"
-        },
-        "dd_usd": {
-          "quote": "$150,000 | $4,500 |",
-          "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown"
-        },
-        "dd_type": {
-          "quote": "Evaluation uses Intraday Drawdown",
-          "url": "https://support.lucidtrading.com/en/articles/16033858-luciddaily-customization"
-        },
-        "split_pct": {
-          "quote": "All LucidDaily funded account payouts are split 90% to the trader and 10% to Lucid Trading.",
-          "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 4500,
-      "split_pct": 90
-    },
-    {
-      "row_id": 123,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
-      "evidence": {
-        "target_pct": {
-          "quote": "$150,000 | $9,000 | $4,500 | 40% (50% with add-on)",
-          "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account"
-        },
-        "dd_usd": {
-          "quote": "$150,000 | $4,500 |",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "dd_type": {
-          "quote": "LucidFlex evaluation and funded accounts use an End of Day Drawdown (EOD Drawdown) system",
-          "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
-        },
-        "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
-        }
-      },
-      "target_pct": 6,
-      "dd_usd": 4500,
-      "split_pct": 90
-    },
-    {
-      "row_id": 115,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "source_url": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "source_url": "https://myfundedfutures.com/",
       "evidence": {
         "entry_price": {
-          "quote": "150K PRO EVAL Profit Target$9,000 Daily Loss Limit$2,700 Max Loss Limit$4,500 Drawdown TypeEOD One Time Fee$375.96$263.17 w/ coupon at checkout Reset Fee$263.17 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "150K PRO EVAL Profit Target$9,000 Daily Loss Limit$2,700 Max Loss Limit$4,500 Drawdown TypeEOD One Time Fee$375.96$263.17 w/ coupon at checkout Reset Fee$263.17 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "Builder One-time payment $169 Based on current promotions $282",
+          "url": "https://myfundedfutures.com/"
         },
         "activation_fee": {
-          "quote": "150K PRO EVAL Profit Target$9,000 Daily Loss Limit$2,700 Max Loss Limit$4,500 Drawdown TypeEOD One Time Fee$375.96$263.17 w/ coupon at checkout Reset Fee$263.17 Account Activation Fee:FREE",
-          "url": "https://lucidtrading.com/"
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
         },
         "target_pct": {
-          "quote": "$150,000 PRO EVAL Profit Target$9,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Builder Profit Target $6,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_usd": {
-          "quote": "$150,000 PRO EVAL Max Loss Limit$4,500 Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "$150,000 PRO EVAL Daily Loss Limit$2,700",
-          "url": "https://lucidtrading.com/"
+          "quote": "Builder Max Drawdown $3,000",
+          "url": "https://myfundedfutures.com/"
         },
         "dd_type": {
-          "quote": "$150,000 PRO EVAL Drawdown TypeEOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
         },
         "split_pct": {
-          "quote": "90% profit split",
-          "url": "https://support.lucidtrading.com/en/articles/11404614-lucid-trading-supported-platforms"
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dll_usd": {
+          "quote": "Builder - $100K Daily Loss Limit $1,750 - soft pause",
+          "url": "https://myfundedfutures.com/plans/builder"
         }
       },
-      "entry_price": 375.96,
-      "reset_fee": 263.17,
+      "entry_price": 282,
       "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "split_pct": 80,
+      "dd_type": "EOD",
+      "dll_usd": 1750
+    },
+    {
+      "row_id": 107,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Pro One-time payment $241 Based on current promotions $401",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Pro Profit Target $6,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Pro Max Drawdown $3,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 401,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "split_pct": 80,
+      "dd_type": "EOD"
+    },
+    {
+      "row_id": 101,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Rapid One-time payment $214 Based on current promotions $356",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Rapid Profit Target $6,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Rapid Max Drawdown $3,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Intraday",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 90/10",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 356,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "split_pct": 90,
+      "dd_type": "Intraday"
+    },
+    {
+      "row_id": 98,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Builder",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Builder One-time payment $239 Based on current promotions $398",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/builder"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Builder Profit Target $9,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Builder Max Drawdown $4,500",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dll_usd": {
+          "quote": "Builder - $150K Daily Loss Limit $2,500 - soft pause",
+          "url": "https://myfundedfutures.com/plans/builder"
+        }
+      },
+      "entry_price": 398,
+      "activation_fee": 0,
+      "monthly_fee": 0,
       "target_pct": 6,
       "dd_usd": 4500,
-      "dll_usd": 2700,
-      "split_pct": 90
+      "split_pct": 80,
+      "dd_type": "EOD",
+      "dll_usd": 2500
+    },
+    {
+      "row_id": 108,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Pro",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Pro One-time payment $334 Based on current promotions $557",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/pro"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Pro Profit Target $9,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Pro Max Drawdown $4,500",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type EOD Trailing",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 80/20",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 557,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 4500,
+      "split_pct": 80,
+      "dd_type": "EOD"
+    },
+    {
+      "row_id": 102,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
+      "variant_name": "Rapid",
+      "source_url": "https://myfundedfutures.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Rapid One-time payment $278 Based on current promotions $463",
+          "url": "https://myfundedfutures.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee · One-time payment, no renewals",
+          "url": "https://myfundedfutures.com/plans/rapid"
+        },
+        "monthly_fee": {
+          "quote": "One-time payment. No activation fee. No renewals.",
+          "url": "https://myfundedfutures.com/"
+        },
+        "target_pct": {
+          "quote": "Rapid Profit Target $9,000",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_usd": {
+          "quote": "Rapid Max Drawdown $4,500",
+          "url": "https://myfundedfutures.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown Type Intraday",
+          "url": "https://myfundedfutures.com/"
+        },
+        "split_pct": {
+          "quote": "Profit Split 90/10",
+          "url": "https://myfundedfutures.com/"
+        }
+      },
+      "entry_price": 463,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "target_pct": 6,
+      "dd_usd": 4500,
+      "split_pct": 90,
+      "dd_type": "Intraday"
     }
   ]
 }
