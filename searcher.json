@@ -1,75 +1,1333 @@
 {
   "role": "searcher",
-  "run_id": "20261219T051605-bitfunded",
-  "finished_at": "2026-12-19T05:32:00Z",
+  "run_id": "20261219T061113-breakout",
+  "finished_at": "2026-12-19T06:25:00Z",
   "status": "partial",
-  "notes": "Total known programs: 30; programs written: 3; programs with verified entry_price: 3. Unresolved row_ids: 529, 528, 404, 738, 517, 516, 405, 739, 521, 520, 406, 740, 526, 525, 407, 741, 531, 530, 408, 742, 519, 518, 409, 743, 523, 522, 744. The homepage's Challenges section did not render pricing in the cloud browser; the official trader portal redirected to sign-in. Current official category pages for 1-Step and 2-Step/Flex returned “No products were found matching your selection” after a reload; the legacy/seasonal search results were not used as current evidence. Instant Funding recovery: opened the official Instant Funding category, each of the three product cards, reread the rendered product text, and visually inspected the account-balance card. Kickstart visibly shows $2,500, Base $5,000, Starter $10,000. Kickstart has a material internal conflict: the product card price is $129 but its description says “$149 Audition Fee”; entry_price follows the visible product price and the conflict is recorded here. Rules reviewed on official BitFunded pages: Instant cards show unlimited trading period, Instant Funding, and “Up to 60% Profit Split”; no exact visible drawdown amount/type was exposed on the product cards, so dd_usd/dll_usd/dd_type were omitted. The official FAQ/blog pages describe general rules and tier mapping but are not used to invent exact product prices. Official catalog/tier pages were opened: homepage, challenge selector, trader portal, Instant Funding category, Kickstart/Base/Starter product pages, one-step category, Flex category, FAQ, About, Blogs, terms link and official tier-mapping article. No qualifying current price-change/rule-change announcement was added to news. Tools used: required cloud-browser getState succeeded; Browser Use/Cloud Browser was used for every official page and product card. Web search was used only to discover official URLs after the browser-rendered homepage lacked the challenge widget; no third-party source was used as evidence. Firecrawl was not used because the cloud browser remained available. TinyFish and scheduling/automation tools were not used. NO_PRICE_ROWS: 529, 528, 404, 738, 517, 516, 405, 739, 521, 520, 406, 740, 526, 525, 407, 741, 531, 530, 408, 742, 519, 518, 409, 743, 523, 522, 744",
+  "notes": "Total known programs: 33; programs written: 34 (including one newly discovered current configuration); programs with verified entry_price: 17. Catalog: 1-Step Classic, 1-Step Pro and 1-Step Turbo across $5K, $10K, $25K, $50K, $100K and $200K selectors. Classic is not available at $200K; Pro and Turbo are available there. All current products use the Breakout / Kraken environment. Upgrade variants: the rendered pricing page shows a separate “Upgrade to 90/10 split” add-on ($54, $102, $258, $480, $960 for Classic; $39.60, $78, $180, $336, $654, $1,308 for Pro; $24, $48, $114, $216, $396, $792 for Turbo). These are not summed into entry_price because the task forbids reconstructing prices and the page does not display a combined total. The upgrade rows therefore omit entry_price and list the exact add-on in evidence/notes. Visible common rules: one-time fee, no subscriptions/recurring charges/hidden fees; if passed, funded status is provided at no additional cost; no time limits and no minimum trading days. The pricing page shows profit targets of 10%/12%/9%, max daily loss 3%, static max drawdown 6%/5%/3%, one phase and 10x leverage. No dd_usd or dll_usd entered: the official pricing page publishes those limits as percentages only, and the task permits calculations only for target_pct, not dollar conversion of drawdown limits. Tools: required cloud-browser getState succeeded; Browser Use/Cloud Browser read the rendered pricing page, clicked every size tab ($5K, $10K, $25K, $50K, $100K, $200K), and read the official blog and payout/update articles. Web search/Firecrawl were not needed. No third-party sources, TinyFish or scheduling tools used. Official disclosure on pricing page: Payward Oceanic Ltd. (“POL”) is named for market-facing transactions; footer identifies © 2026 BREAKOUT TRADING GROUP, LLC. The page links Kraken/Kraken Pro. No additional legal profile fields were written because the output schema has no profile object. News added from official Breakout blog: December 18, 2026 platform/product update and December 7, 2026 payout report. NO_PRICE_ROWS: 543, 544, 532, 533, 534, 540, 541, 542, 545, 546, 547, 535, 536, 537, 538, 539, 1-Step Pro (90/10 profit split upgrade)",
   "discontinued": [],
-  "site_url": "https://www.bitfunded.com/",
+  "site_url": "https://www.breakoutprop.com/",
   "programs": [
     {
-      "row_id": 524,
-      "category": "crypto",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "entry_price": 129,
-      "split_pct": 60,
-      "source_url": "https://trader.bitfunded.com/shop/kickstart-instant/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Kickstart $2,500 Account Balance; Challenge Fee $129; Instant Funding",
-          "url": "https://trader.bitfunded.com/shop/kickstart-instant/"
-        },
-        "split_pct": {
-          "quote": "Instant Funding; Up to 60% Profit Split",
-          "url": "https://trader.bitfunded.com/shop/kickstart-instant/"
-        }
-      }
-    },
-    {
-      "row_id": 527,
+      "row_id": 306,
       "category": "crypto",
       "size": 5000,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "entry_price": 249,
-      "split_pct": 60,
-      "source_url": "https://trader.bitfunded.com/shop/base-instant-2/",
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
-        "entry_price": {
-          "quote": "Base $5,000 Account Balance; Challenge Fee $249; Instant Funding",
-          "url": "https://trader.bitfunded.com/shop/base-instant-2/"
+        "dd_type": {
+          "quote": "SIZE $5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Instant Funding; Up to 60% Profit Split",
-          "url": "https://trader.bitfunded.com/shop/base-instant-2/"
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $5K 1-Step Classic $45 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 45
+    },
+    {
+      "row_id": 543,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $5K 1-Step Classic Upgrade to 90/10 split: $54 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $5K 1-Step Classic Upgrade to 90/10 split: $54 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $5K 1-Step Classic Upgrade to 90/10 split: $54 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $54",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     },
     {
-      "row_id": 515,
+      "row_id": 311,
       "category": "crypto",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "BitFunded platform (web/app)",
-      "variant_name": "Instant Funding",
-      "entry_price": 449,
-      "split_pct": 60,
-      "source_url": "https://trader.bitfunded.com/shop/starter-instant/",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
       "evidence": {
-        "entry_price": {
-          "quote": "Starter $10,000 Account Balance; Challenge Fee $449; Instant Funding",
-          "url": "https://trader.bitfunded.com/shop/starter-instant/"
+        "dd_type": {
+          "quote": "SIZE $5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
         },
         "split_pct": {
-          "quote": "Instant Funding; Up to 60% Profit Split",
-          "url": "https://trader.bitfunded.com/shop/starter-instant/"
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $5K 1-Step Pro $33 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 33
+    },
+    {
+      "row_id": 317,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $5K 1-Step Turbo $20 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 20
+    },
+    {
+      "row_id": 544,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $5K 1-Step Turbo Upgrade to 90/10 split: $24 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $5K 1-Step Turbo Upgrade to 90/10 split: $24 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $5K 1-Step Turbo Upgrade to 90/10 split: $24 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $24",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 307,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $10K 1-Step Classic $85 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 85
+    },
+    {
+      "row_id": 532,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $10K 1-Step Classic Upgrade to 90/10 split: $102 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $10K 1-Step Classic Upgrade to 90/10 split: $102 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $10K 1-Step Classic Upgrade to 90/10 split: $102 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $102",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 312,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $10K 1-Step Pro $65 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 65
+    },
+    {
+      "row_id": 533,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $10K 1-Step Pro Upgrade to 90/10 split: $78 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $10K 1-Step Pro Upgrade to 90/10 split: $78 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $10K 1-Step Pro Upgrade to 90/10 split: $78 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $78",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 318,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $10K 1-Step Turbo $40 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 40
+    },
+    {
+      "row_id": 534,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $10K 1-Step Turbo Upgrade to 90/10 split: $48 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $10K 1-Step Turbo Upgrade to 90/10 split: $48 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $10K 1-Step Turbo Upgrade to 90/10 split: $48 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $48",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 308,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $25K 1-Step Classic $215 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 215
+    },
+    {
+      "row_id": 540,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $25K 1-Step Classic Upgrade to 90/10 split: $258 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $25K 1-Step Classic Upgrade to 90/10 split: $258 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $25K 1-Step Classic Upgrade to 90/10 split: $258 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $258",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 313,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $25K 1-Step Pro $150 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 150
+    },
+    {
+      "row_id": 541,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $25K 1-Step Pro Upgrade to 90/10 split: $180 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $25K 1-Step Pro Upgrade to 90/10 split: $180 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $25K 1-Step Pro Upgrade to 90/10 split: $180 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $180",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 319,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $25K 1-Step Turbo $95 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 95
+    },
+    {
+      "row_id": 542,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $25K 1-Step Turbo Upgrade to 90/10 split: $114 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $25K 1-Step Turbo Upgrade to 90/10 split: $114 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $25K 1-Step Turbo Upgrade to 90/10 split: $114 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $114",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 309,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $50K 1-Step Classic $400 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 400
+    },
+    {
+      "row_id": 545,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $50K 1-Step Classic Upgrade to 90/10 split: $480 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $50K 1-Step Classic Upgrade to 90/10 split: $480 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $50K 1-Step Classic Upgrade to 90/10 split: $480 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $480",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 314,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $50K 1-Step Pro $280 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 280
+    },
+    {
+      "row_id": 546,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $50K 1-Step Pro Upgrade to 90/10 split: $336 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $50K 1-Step Pro Upgrade to 90/10 split: $336 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $50K 1-Step Pro Upgrade to 90/10 split: $336 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $336",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 320,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $50K 1-Step Turbo $180 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 180
+    },
+    {
+      "row_id": 547,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $50K 1-Step Turbo Upgrade to 90/10 split: $216 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $50K 1-Step Turbo Upgrade to 90/10 split: $216 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $50K 1-Step Turbo Upgrade to 90/10 split: $216 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $216",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 310,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $100K 1-Step Classic $800 ONE-TIME, 80/20 SPLIT Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 800
+    },
+    {
+      "row_id": 535,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Classic (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 10,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $100K 1-Step Classic Upgrade to 90/10 split: $960 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $100K 1-Step Classic Upgrade to 90/10 split: $960 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $100K 1-Step Classic Upgrade to 90/10 split: $960 Profit target 10% Max daily loss 3% Max drawdown 6% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $960",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 315,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $100K 1-Step Pro $545 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 545
+    },
+    {
+      "row_id": 536,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $100K 1-Step Pro Upgrade to 90/10 split: $654 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $100K 1-Step Pro Upgrade to 90/10 split: $654 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $100K 1-Step Pro Upgrade to 90/10 split: $654 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $654",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 321,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $100K 1-Step Turbo $330 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 330
+    },
+    {
+      "row_id": 537,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $100K 1-Step Turbo Upgrade to 90/10 split: $396 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $100K 1-Step Turbo Upgrade to 90/10 split: $396 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $100K 1-Step Turbo Upgrade to 90/10 split: $396 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $396",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 316,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $200K 1-Step Pro $1090 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $200K 1-Step Pro $1090 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $200K 1-Step Pro $1090 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $200K 1-Step Pro $1090 ONE-TIME, 80/20 SPLIT Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 1090
+    },
+    {
+      "row_id": 538,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $200K 1-Step Pro Upgrade to 90/10 split: $1308 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $200K 1-Step Pro Upgrade to 90/10 split: $1308 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $200K 1-Step Pro Upgrade to 90/10 split: $1308 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $1308",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "row_id": 322,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 80,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "ONE-TIME, 80/20 SPLIT",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "entry_price": {
+          "quote": "SIZE $200K 1-Step Turbo $660 ONE-TIME, 80/20 SPLIT Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      },
+      "entry_price": 660
+    },
+    {
+      "row_id": 539,
+      "category": "crypto",
+      "size": 200000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Turbo (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 9,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $200K 1-Step Turbo Upgrade to 90/10 split: $792 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $200K 1-Step Turbo Upgrade to 90/10 split: $792 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $200K 1-Step Turbo Upgrade to 90/10 split: $792 Profit target 9% Max daily loss 3% Max drawdown 3% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $792",
+          "url": "https://www.breakoutprop.com/pricing/"
+        }
+      }
+    },
+    {
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Breakout / Kraken environment",
+      "variant_name": "1-Step Pro (90/10 profit split upgrade)",
+      "dd_type": "Static",
+      "target_pct": 12,
+      "activation_fee": 0,
+      "monthly_fee": 0,
+      "split_pct": 90,
+      "source_url": "https://www.breakoutprop.com/pricing/",
+      "evidence": {
+        "dd_type": {
+          "quote": "SIZE $5K 1-Step Pro Upgrade to 90/10 split: $39.6 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "target_pct": {
+          "quote": "SIZE $5K 1-Step Pro Upgrade to 90/10 split: $39.6 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "activation_fee": {
+          "quote": "If you pass, your account upgrades to funded status at no additional cost. SIZE $5K 1-Step Pro Upgrade to 90/10 split: $39.6 Profit target 12% Max daily loss 3% Max drawdown 5% static Phases 1 Max leverage 10x",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "monthly_fee": {
+          "quote": "Yes. There are no subscriptions, recurring charges, or hidden fees. You pay once for the evaluation.",
+          "url": "https://www.breakoutprop.com/pricing/"
+        },
+        "split_pct": {
+          "quote": "Upgrade to 90/10 split: $39.60",
+          "url": "https://www.breakoutprop.com/pricing/"
         }
       }
     }
   ],
-  "news": []
+  "news": [
+    {
+      "category": "prop_trading",
+      "title": "Breakout Updates December: Single Stocks, iOS Redesign, & More",
+      "body": "Breakout announced 16 single-stock markets on December 15, 2026, with 24/7 access and no news restrictions across Breakout accounts, subject to U.S. availability restrictions. The update also covered a redesigned iOS app, live web chart updates and improved account selection on the Payouts page.",
+      "source_url": "https://www.breakoutprop.com/article/breakout-updates-2026-12-18/"
+    },
+    {
+      "category": "prop_trading",
+      "title": "The Heat Sheet: November 2026 on Breakout",
+      "body": "Breakout reported more than $12 million paid to traders in November 2026, over 9,700 payouts and more than 13,600 new funded accounts. It also reported that Breakout had paid traders more than $90 million since launch.",
+      "source_url": "https://www.breakoutprop.com/article/the-heat-sheet-november-2026/"
+    }
+  ]
 }
