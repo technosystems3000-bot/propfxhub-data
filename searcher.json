@@ -1,59 +1,114 @@
 {
   "role": "searcher",
-  "run_id": "20261219T141209-ig",
-  "finished_at": "2026-12-19T15:00:29.247Z",
-  "status": "ok",
-  "notes": "International English site used: IG International at ig.com/en; no regional redirect was observed. Total known account types: 1; account types written: 1. Browser Use/cloud Chrome passed the mandatory test (await cua.getState() succeeded). Opened the supplied CFD account page first, scrolled/read the rendered page, then read the official international Forex specification page and legal/footer information. The CFD page publishes Forex minimum spread 0.6 and leverage equivalent 1:200, states no minimum balance is required, and names the official trading platforms in its platform navigation. The Forex page states no commission is charged for trading forex CFDs and the cost is built into the spread. No other current account type was exposed on the international account page. Tools used: Browser Use/cloud Chrome for all official-site research; GitHub connector for task/schema read, delivery, and read-back. Firecrawl was not used because the cloud browser succeeded. No source conflicts and no news item was added because no qualifying current official announcement was identified. Legal/profile evidence: IG International Limited; Bermuda; IG Group established in London in 1974. Remaining limitation: the public international page presents the account as a spread-based CFD account rather than publishing a separate branded account-type comparison table.",
+  "run_id": "20261219T150715-oanda",
+  "finished_at": "2026-12-19T15:59:21.662Z",
+  "status": "partial",
+  "notes": "International English/BVI site used: OANDA Global Markets at oanda.com/bvi-en; no redirect away from the supplied international account page was observed. Total known account types: 6; current account types written: 3 (Standard, Premium, Premium Plus). The supplied account-comparison page visibly publishes a table with Standard, Premium and Premium Plus, despite also saying 'We offer four different account types'. The known names Raw, Premium Spreads, Premium Commission, Professional and Professional Plus were not present in the complete rendered account-comparison page; they were not mapped to current names and were not marked discontinued because the official page does not explicitly say discontinued. Recovery pages checked: supplied account comparison, official spreads-and-margin page, official deposits-and-withdrawals page, and the visible platform/account navigation. Standard, Premium and Premium Plus all show commission US$0, platforms MT5/fxTrade/TradingView, and the account comparison spread values 0.6 (10 major instruments only), 0.7 and 0.1 respectively. The spreads-and-margin page states 200:1 leverage. A minimum deposit was not published on the account-comparison or deposit page, so it is omitted. Profile from the official footer: OANDA Global Markets Ltd, British Virgin Islands; no exact founded-year statement was published (copyright 1996 was not treated as a founded year). Tools used: Browser Use/cloud Chrome for rendered official pages and recovery checks; GitHub connector for task/schema read, delivery, and read-back. Firecrawl was not used because the cloud browser succeeded. No qualifying current official news item was added.",
   "discontinued": [],
-  "site_url": "https://www.ig.com",
+  "site_url": "https://www.oanda.com",
   "profile": {
-    "legal_entity": "IG International Limited",
-    "country": "Bermuda",
-    "founded_year": "1974",
-    "source_url": "https://www.ig.com/en/cfd-trading"
+    "legal_entity": "OANDA Global Markets Ltd",
+    "country": "British Virgin Islands",
+    "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
   },
   "account_types": [
     {
-      "row_id": 1,
-      "name": "Spread betting / CFD account",
-      "eurusd_spread": "from 0.6 points",
+      "row_id": 2,
+      "name": "Standard",
+      "eurusd_spread": "0.6 (10 major instruments only)",
       "eurusd_spread_num": 0.6,
-      "commission": "We do not charge commission for trading forex CFDs. The cost is built into the spread.",
+      "commission": "US$0",
       "commission_num": 0,
-      "min_deposit": "No minimum balance required",
-      "min_deposit_num": 0,
-      "max_leverage": "1:200",
-      "max_leverage_num": 200,
       "platforms": [
-        "Web trading",
-        "Mobile app",
-        "TradingView",
-        "MetaTrader 4",
-        "MetaTrader 5",
-        "ProRealTime",
-        "L2 Dealer"
+        "MT5",
+        "fxTrade",
+        "TradingView"
       ],
-      "source_url": "https://www.ig.com/en/cfd-trading",
+      "max_leverage": "200:1",
+      "max_leverage_num": 200,
+      "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
       "evidence": {
         "eurusd_spread": {
-          "quote": "Get spreads from just 0.6 points on pairs like EUR/USD",
-          "url": "https://www.ig.com/en/cfd-trading"
+          "quote": "0.6 (10 major instruments only)",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
         },
         "commission": {
-          "quote": "We do not charge commission for trading forex CFDs. The cost is built into the spread.",
-          "url": "https://www.ig.com/en/forex"
-        },
-        "min_deposit": {
-          "quote": "There’s no minimum balance required to create a CFD trading account with us.",
-          "url": "https://www.ig.com/en/cfd-trading"
+          "quote": "US$0",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
         },
         "max_leverage": {
-          "quote": "Forex ... 0.50% ... 1:200",
-          "url": "https://www.ig.com/en/cfd-trading"
+          "quote": "Take advantage of 200:1 leverage and choose the account that’s right for you:",
+          "url": "https://www.oanda.com/bvi-en/cfds/spreads-margin/"
         },
         "platforms": {
-          "quote": "Trade forex using CFDs on these platforms",
-          "url": "https://www.ig.com/en/forex"
+          "quote": "MT5, fxTrade, TradingView",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        }
+      }
+    },
+    {
+      "name": "Premium",
+      "eurusd_spread": "0.7",
+      "eurusd_spread_num": 0.7,
+      "commission": "US$0",
+      "commission_num": 0,
+      "platforms": [
+        "MT5",
+        "fxTrade",
+        "TradingView"
+      ],
+      "max_leverage": "200:1",
+      "max_leverage_num": 200,
+      "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "0.7",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        },
+        "commission": {
+          "quote": "US$0",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Take advantage of 200:1 leverage and choose the account that’s right for you:",
+          "url": "https://www.oanda.com/bvi-en/cfds/spreads-margin/"
+        },
+        "platforms": {
+          "quote": "MT5, fxTrade, TradingView",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        }
+      }
+    },
+    {
+      "name": "Premium Plus",
+      "eurusd_spread": "0.1",
+      "eurusd_spread_num": 0.1,
+      "commission": "US$0",
+      "commission_num": 0,
+      "platforms": [
+        "MT5",
+        "fxTrade",
+        "TradingView"
+      ],
+      "max_leverage": "200:1",
+      "max_leverage_num": 200,
+      "source_url": "https://www.oanda.com/bvi-en/cfds/account-comparison/",
+      "evidence": {
+        "eurusd_spread": {
+          "quote": "0.1",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        },
+        "commission": {
+          "quote": "US$0",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
+        },
+        "max_leverage": {
+          "quote": "Take advantage of 200:1 leverage and choose the account that’s right for you:",
+          "url": "https://www.oanda.com/bvi-en/cfds/spreads-margin/"
+        },
+        "platforms": {
+          "quote": "MT5, fxTrade, TradingView",
+          "url": "https://www.oanda.com/bvi-en/cfds/account-comparison/"
         }
       }
     }
