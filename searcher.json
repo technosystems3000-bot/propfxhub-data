@@ -1,827 +1,706 @@
 {
   "role": "searcher",
-  "run_id": "20261219T160722-lmi",
-  "finished_at": "2026-12-19T16:22:00Z",
-  "status": "ok",
-  "notes": "Audited LMI’s complete currently displayed catalog: Standard, No Activation Fee, and Direct Funded, each at $10,000, $30,000, $50,000, $100,000, $150,000 and $300,000 (18 known rows; 18 written; 18 with verified entry_price). Browser Use/cloud Chrome was the primary tool and succeeded; Firecrawl was not used because the cloud browser rendered the official pages successfully. GitHub connector was used for task/schema read, delivery, and read-back. Recovery checks covered the supplied Learn How pricing page, all three selectors and all six sizes, plus the official Help Center and English blog. The pricing page states an automatic 20% discount for new accounts/account extensions, valid until 27 December; list prices were retained in entry_price and discount_pct=20 was recorded. Standard list subscription prices: $40, $49, $56, $111, $186, $211; No Activation Fee list subscription prices: $40, $74, $81, $150, $211, $311; Direct Funded list account costs: $125, $300, $450, $610, $730, $1,000. Evaluation subscription duration is 30 days. Direct Funded page states 20% consistency target; conditional withdrawals are 100% up to $30,000 earned and 90/10 above that, so split_pct was omitted rather than flattening the condition. Official footer identifies Liberty Market Investment Ltd, 50 Princes Street, Ipswich, England, IP1 1RJ. No qualifying current official news item was added. NO_PRICE_ROWS: none.",
+  "run_id": "20261219T171231-lucid-trading",
+  "finished_at": "2026-12-19T18:25:00Z",
+  "status": "partial",
+  "notes": "Current assignment run_id/company were re-read from tasks.json immediately before delivery. Cloud Browser Use succeeded after one permitted reload: the supplied homepage initially showed Cloudflare security verification, then rendered fully. Official Lucid Trading homepage pricing carousel was read for all four selectors (Pro, Flex, Daily, Direct) and all four currently displayed sizes ($25K, $50K, $100K, $150K). Known rows written: 20/20; rows with verified entry_price: 20/20; NO_PRICE_ROWS: none. Pro, Flex and Daily were evaluated with the default EOD evaluation state; the separate LucidDaily Evaluation (Intraday) rows were re-read after setting each card’s Drawdown In Eval selector to Intraday. Direct rows use the homepage’s EOD state. Official supported-platform FAQ was opened and read: CQG platforms NinjaTrader, Tradovate, TradingView; Rithmic platforms Quantower (Lucid Partner), Tradesea, MotiveWave, Sierra Chart, Jigsaw, Bookmap, ATAS, R|Trader Pro and MultiCharts. The exact platform strings from tasks.json were copied into known rows. Entry prices retain the official list/one-time fee shown before the lower ‘W/ COUPON AT CHECKOUT’ amount; coupon code VAULT is noted here and was not put into discount_pct because it requires a code. The page states no monthly subscription and no funded-account activation fees; those non-priced/non-labeled fields were omitted. Daily/Flex pages expose consistency selectors (40% and 50%); because the known rows do not name a selector state and the schema has no consistency field, the selector was not flattened into another field. The official site footer identifies Lucid Trading at 3500 S Dupont Hwy, Dover DE 19901. No official announcement/news item meeting the permitted news categories was added. Tools used: Browser Use/cloud Chrome for rendered homepage, selector interactions and official FAQ; GitHub connector for task/schema read, final write and read-back. Firecrawl was not used because Browser Use succeeded. Remaining limitation: the homepage’s Pro/Flex/Daily carousel exposes only the four sizes assigned in tasks.json; no additional current size was visible in the complete selector views.",
   "discontinued": [],
-  "site_url": "https://lmitrade.com/",
+  "site_url": "https://lucidtrading.com/",
   "programs": [
     {
-      "row_id": 64,
+      "row_id": 112,
       "category": "futures",
-      "size": 10000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
       "dd_type": "EOD",
-      "entry_price": 40,
-      "activation_fee": 0,
-      "reset_fee": 30,
-      "monthly_fee": 40,
-      "discount_pct": 20,
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "target_pct": 7,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard account size $10,000 — Subscription Cost $40 list price (shown with current price $40 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "Standard account size $10,000 — Activation fee $0",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "Standard account size $10,000 — Restart Cost $30",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "Standard account size $10,000 — Subscription Cost $40 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Standard account size $10,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Standard account size $10,000 — Max. Trailing Drawdown (EOD) $450",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Standard account size $10,000 — Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "Standard account size $10,000 — Profit Target $700 on $10,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 70,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 40,
-      "activation_fee": 0,
-      "reset_fee": 30,
-      "monthly_fee": 40,
-      "discount_pct": 20,
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "target_pct": 7,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee account size $10,000 — Subscription Cost $40 list price (shown with current price $40 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee account size $10,000 — Activation fee No Activation Fee / $0",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "No Activation Fee account size $10,000 — Restart Cost $30",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "No Activation Fee account size $10,000 — Subscription Cost $40 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "No Activation Fee account size $10,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "No Activation Fee account size $10,000 — Max. Trailing Drawdown (EOD) $450",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "No Activation Fee account size $10,000 — Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "No Activation Fee account size $10,000 — Profit Target $700 on $10,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 76,
-      "category": "futures",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "entry_price": 125,
-      "discount_pct": 20,
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded account size $10,000 — Account Cost $125 list price (shown with current price $125 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Direct Funded account size $10,000 — Current Discount 20% discount on new accounts; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Direct Funded account size $10,000 — Max. Trailing Drawdown (EOD) $450",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Direct Funded account size $10,000 — Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 65,
-      "category": "futures",
-      "size": 30000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 49,
-      "activation_fee": 109,
-      "reset_fee": 35,
-      "monthly_fee": 49,
-      "discount_pct": 20,
+      "entry_price": 117.43,
+      "reset_fee": 82,
       "dd_usd": 1000,
-      "dll_usd": 750,
+      "dll_usd": 600,
       "target_pct": 5,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Standard account size $30,000 — Subscription Cost $49 list price (shown with current price $40 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "Standard account size $30,000 — Activation fee $109",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K LucidPro Evaluation — ONE TIME FEE $117.43 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
         },
         "reset_fee": {
-          "quote": "Standard account size $30,000 — Restart Cost $35",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "Standard account size $30,000 — Subscription Cost $49 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Standard account size $30,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K LucidPro Evaluation — Reset Fee $82",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "Standard account size $30,000 — Max. Trailing Drawdown (EOD) $1000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K LucidPro Evaluation — Max Loss Limit $1000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "Standard account size $30,000 — Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K LucidPro Evaluation — Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "Standard account size $30,000 — Profit Target $1500 on $30,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K LucidPro Evaluation — Profit Target $1250 on $25,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 71,
-      "category": "futures",
-      "size": 30000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 74,
-      "activation_fee": 0,
-      "reset_fee": 50,
-      "monthly_fee": 74,
-      "discount_pct": 20,
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "target_pct": 5,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee account size $30,000 — Subscription Cost $74 list price (shown with current price $60 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee account size $30,000 — Activation fee No Activation Fee / $0",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "No Activation Fee account size $30,000 — Restart Cost $50",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "No Activation Fee account size $30,000 — Subscription Cost $74 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "No Activation Fee account size $30,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "No Activation Fee account size $30,000 — Max. Trailing Drawdown (EOD) $1000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "No Activation Fee account size $30,000 — Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "No Activation Fee account size $30,000 — Profit Target $1500 on $30,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 77,
-      "category": "futures",
-      "size": 30000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "entry_price": 300,
-      "discount_pct": 20,
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded account size $30,000 — Account Cost $300 list price (shown with current price $240 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Direct Funded account size $30,000 — Current Discount 20% discount on new accounts; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Direct Funded account size $30,000 — Max. Trailing Drawdown (EOD) $1000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Direct Funded account size $30,000 — Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 66,
+      "row_id": 113,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
       "dd_type": "EOD",
-      "entry_price": 56,
-      "activation_fee": 129,
-      "reset_fee": 39,
-      "monthly_fee": 56,
-      "discount_pct": 20,
+      "entry_price": 181.43,
+      "reset_fee": 127,
       "dd_usd": 2000,
-      "dll_usd": 1000,
+      "dll_usd": 1200,
       "target_pct": 6,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Standard account size $50,000 — Subscription Cost $56 list price (shown with current price $45 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "Standard account size $50,000 — Activation fee $129",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidPro Evaluation — ONE TIME FEE $181.43 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
         },
         "reset_fee": {
-          "quote": "Standard account size $50,000 — Restart Cost $39",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "Standard account size $50,000 — Subscription Cost $56 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Standard account size $50,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidPro Evaluation — Reset Fee $127",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "Standard account size $50,000 — Max. Trailing Drawdown (EOD) $2000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidPro Evaluation — Max Loss Limit $2000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "Standard account size $50,000 — Daily Pause $1000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidPro Evaluation — Daily Loss Limit $1200",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "Standard account size $50,000 — Profit Target $3000 on $50,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidPro Evaluation — Profit Target $3000 on $50,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 72,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 81,
-      "activation_fee": 0,
-      "reset_fee": 55,
-      "monthly_fee": 81,
-      "discount_pct": 20,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "target_pct": 6,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee account size $50,000 — Subscription Cost $81 list price (shown with current price $65 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee account size $50,000 — Activation fee No Activation Fee / $0",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "No Activation Fee account size $50,000 — Restart Cost $55",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "No Activation Fee account size $50,000 — Subscription Cost $81 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "No Activation Fee account size $50,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "No Activation Fee account size $50,000 — Max. Trailing Drawdown (EOD) $2000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "No Activation Fee account size $50,000 — Daily Pause $1000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "No Activation Fee account size $50,000 — Profit Target $3000 on $50,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 78,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "entry_price": 450,
-      "discount_pct": 20,
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded account size $50,000 — Account Cost $450 list price (shown with current price $360 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Direct Funded account size $50,000 — Current Discount 20% discount on new accounts; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Direct Funded account size $50,000 — Max. Trailing Drawdown (EOD) $2000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Direct Funded account size $50,000 — Daily Pause $1000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 67,
+      "row_id": 114,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
       "dd_type": "EOD",
-      "entry_price": 111,
-      "activation_fee": 139,
-      "reset_fee": 69,
-      "monthly_fee": 111,
-      "discount_pct": 20,
+      "entry_price": 280.16,
+      "reset_fee": 196,
       "dd_usd": 3000,
-      "dll_usd": 1500,
+      "dll_usd": 1800,
       "target_pct": 6,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Standard account size $100,000 — Subscription Cost $111 list price (shown with current price $89 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "Standard account size $100,000 — Activation fee $139",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidPro Evaluation — ONE TIME FEE $280.16 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
         },
         "reset_fee": {
-          "quote": "Standard account size $100,000 — Restart Cost $69",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "Standard account size $100,000 — Subscription Cost $111 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Standard account size $100,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidPro Evaluation — Reset Fee $196",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "Standard account size $100,000 — Max. Trailing Drawdown (EOD) $3000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidPro Evaluation — Max Loss Limit $3000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "Standard account size $100,000 — Daily Pause $1500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidPro Evaluation — Daily Loss Limit $1800",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "Standard account size $100,000 — Profit Target $6000 on $100,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidPro Evaluation — Profit Target $6000 on $100,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 73,
+      "row_id": 115,
       "category": "futures",
-      "size": 100000,
+      "size": 150000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
       "dd_type": "EOD",
-      "entry_price": 150,
-      "activation_fee": 0,
+      "entry_price": 375.96,
+      "reset_fee": 263,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K LucidPro Evaluation — ONE TIME FEE $375.96 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K LucidPro Evaluation — Reset Fee $263",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K LucidPro Evaluation — Max Loss Limit $4500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K LucidPro Evaluation — Daily Loss Limit $2700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K LucidPro Evaluation — Profit Target $9000 on $150,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 120,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 77.43,
+      "reset_fee": 54,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K LucidFlex Evaluation — ONE TIME FEE $77.43 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "25K LucidFlex Evaluation — Reset Fee $54",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K LucidFlex Evaluation — Max Loss Limit $1000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "25K LucidFlex Evaluation — Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "25K LucidFlex Evaluation — Profit Target $1250 on $25,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 121,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 128.43,
       "reset_fee": 89,
-      "monthly_fee": 150,
-      "discount_pct": 20,
-      "dd_usd": 3000,
-      "dll_usd": 1500,
+      "dd_usd": 2000,
+      "dll_usd": 1200,
       "target_pct": 6,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "No Activation Fee account size $100,000 — Subscription Cost $150 list price (shown with current price $120 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee account size $100,000 — Activation fee No Activation Fee / $0",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidFlex Evaluation — ONE TIME FEE $128.43 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
         },
         "reset_fee": {
-          "quote": "No Activation Fee account size $100,000 — Restart Cost $89",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "No Activation Fee account size $100,000 — Subscription Cost $150 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "No Activation Fee account size $100,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidFlex Evaluation — Reset Fee $89",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "No Activation Fee account size $100,000 — Max. Trailing Drawdown (EOD) $3000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidFlex Evaluation — Max Loss Limit $2000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "No Activation Fee account size $100,000 — Daily Pause $1500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidFlex Evaluation — Daily Loss Limit $1200",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "No Activation Fee account size $100,000 — Profit Target $6000 on $100,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K LucidFlex Evaluation — Profit Target $3000 on $50,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 79,
+      "row_id": 122,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 221.46,
+      "reset_fee": 155,
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K LucidFlex Evaluation — ONE TIME FEE $221.46 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "100K LucidFlex Evaluation — Reset Fee $155",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K LucidFlex Evaluation — Max Loss Limit $3000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K LucidFlex Evaluation — Daily Loss Limit $1800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "100K LucidFlex Evaluation — Profit Target $6000 on $100,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 123,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 332.69,
+      "reset_fee": 232,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K LucidFlex Evaluation — ONE TIME FEE $332.69 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K LucidFlex Evaluation — Reset Fee $232",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K LucidFlex Evaluation — Max Loss Limit $4500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K LucidFlex Evaluation — Daily Loss Limit $2700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K LucidFlex Evaluation — Profit Target $9000 on $150,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 730,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 74.86,
+      "reset_fee": 52,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K LucidDaily Evaluation (Intraday) — ONE TIME FEE $74.86 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "25K LucidDaily Evaluation (Intraday) — Reset Fee $52",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K LucidDaily Evaluation (Intraday) — Max Loss Limit $1000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "25K LucidDaily Evaluation (Intraday) — Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "25K LucidDaily Evaluation (Intraday) — Profit Target $1250 on $25,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 731,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 99.71,
+      "reset_fee": 69,
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K LucidDaily Evaluation (Intraday) — ONE TIME FEE $99.71 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "50K LucidDaily Evaluation (Intraday) — Reset Fee $69",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "50K LucidDaily Evaluation (Intraday) — Max Loss Limit $2000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "50K LucidDaily Evaluation (Intraday) — Daily Loss Limit $1200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "50K LucidDaily Evaluation (Intraday) — Profit Target $3000 on $50,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 728,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 162.74,
+      "reset_fee": 113,
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K LucidDaily Evaluation (Intraday) — ONE TIME FEE $162.74 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "100K LucidDaily Evaluation (Intraday) — Reset Fee $113",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K LucidDaily Evaluation (Intraday) — Max Loss Limit $3000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K LucidDaily Evaluation (Intraday) — Daily Loss Limit $1800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "100K LucidDaily Evaluation (Intraday) — Profit Target $6000 on $100,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 729,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 235.87,
+      "reset_fee": 165,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K LucidDaily Evaluation (Intraday) — ONE TIME FEE $235.87 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K LucidDaily Evaluation (Intraday) — Reset Fee $165",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K LucidDaily Evaluation (Intraday) — Max Loss Limit $4500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K LucidDaily Evaluation (Intraday) — Daily Loss Limit $2700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K LucidDaily Evaluation (Intraday) — Profit Target $9000 on $150,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 124,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 90.29,
+      "reset_fee": 63,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K LucidDaily Evaluation — ONE TIME PAYMENT $90.29 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "25K LucidDaily Evaluation — Reset Fee $63",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K LucidDaily Evaluation — Max Loss Limit $1000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "25K LucidDaily Evaluation — Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "25K LucidDaily Evaluation — Profit Target $1250 on $25,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 125,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 129.14,
+      "reset_fee": 90,
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K LucidDaily Evaluation — ONE TIME PAYMENT $129.14 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "50K LucidDaily Evaluation — Reset Fee $90",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "50K LucidDaily Evaluation — Max Loss Limit $2000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "50K LucidDaily Evaluation — Daily Loss Limit $1200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "50K LucidDaily Evaluation — Profit Target $3000 on $50,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 126,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 208.86,
+      "reset_fee": 146,
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K LucidDaily Evaluation — ONE TIME PAYMENT $208.86 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "100K LucidDaily Evaluation — Reset Fee $146",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K LucidDaily Evaluation — Max Loss Limit $3000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K LucidDaily Evaluation — Daily Loss Limit $1800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "100K LucidDaily Evaluation — Profit Target $6000 on $100,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 127,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 297.44,
+      "reset_fee": 208,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 6,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K LucidDaily Evaluation — ONE TIME PAYMENT $297.44 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K LucidDaily Evaluation — Reset Fee $208",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K LucidDaily Evaluation — Max Loss Limit $4500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K LucidDaily Evaluation — Daily Loss Limit $2700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K LucidDaily Evaluation — Profit Target $9000 on $150,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 116,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "dd_type": "EOD",
+      "entry_price": 329,
+      "dd_usd": 1000,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K LucidDirect / Straight-to-Funded — One Time Payment $329 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K LucidDirect / Straight-to-Funded — Max Loss Limit $1000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 117,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "dd_type": "EOD",
+      "entry_price": 515,
+      "dd_usd": 2000,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K LucidDirect / Straight-to-Funded — One Time Payment $515 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "50K LucidDirect / Straight-to-Funded — Max Loss Limit $2000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "50K LucidDirect / Straight-to-Funded — DLL (Below Initial Trail) $1200",
+          "url": "https://lucidtrading.com/"
+        }
+      },
+      "dll_usd": 1200
+    },
+    {
+      "row_id": 118,
       "category": "futures",
       "size": 100000,
       "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
       "dd_type": "EOD",
-      "entry_price": 610,
-      "discount_pct": 20,
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "entry_price": 700,
+      "dd_usd": 3500,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Direct Funded account size $100,000 — Account Cost $610 list price (shown with current price $488 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Direct Funded account size $100,000 — Current Discount 20% discount on new accounts; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidDirect / Straight-to-Funded — One Time Payment $700 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "Direct Funded account size $100,000 — Max. Trailing Drawdown (EOD) $3000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidDirect / Straight-to-Funded — Max Loss Limit $3500",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "Direct Funded account size $100,000 — Daily Pause $1500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K LucidDirect / Straight-to-Funded — DLL (Below Initial Trail) $2100",
+          "url": "https://lucidtrading.com/"
         }
-      }
+      },
+      "dll_usd": 2100
     },
     {
-      "row_id": 68,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 186,
-      "activation_fee": 149,
-      "reset_fee": 99,
-      "monthly_fee": 186,
-      "discount_pct": 20,
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "target_pct": 6,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard account size $150,000 — Subscription Cost $186 list price (shown with current price $149 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "Standard account size $150,000 — Activation fee $149",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "Standard account size $150,000 — Restart Cost $99",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "Standard account size $150,000 — Subscription Cost $186 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Standard account size $150,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Standard account size $150,000 — Max. Trailing Drawdown (EOD) $4500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Standard account size $150,000 — Daily Pause $2500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "Standard account size $150,000 — Profit Target $9000 on $150,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 74,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 211,
-      "activation_fee": 0,
-      "reset_fee": 99,
-      "monthly_fee": 211,
-      "discount_pct": 20,
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "target_pct": 6,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee account size $150,000 — Subscription Cost $211 list price (shown with current price $169 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee account size $150,000 — Activation fee No Activation Fee / $0",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "No Activation Fee account size $150,000 — Restart Cost $99",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "No Activation Fee account size $150,000 — Subscription Cost $211 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "No Activation Fee account size $150,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "No Activation Fee account size $150,000 — Max. Trailing Drawdown (EOD) $4500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "No Activation Fee account size $150,000 — Daily Pause $2500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "No Activation Fee account size $150,000 — Profit Target $9000 on $150,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 80,
+      "row_id": 119,
       "category": "futures",
       "size": 150000,
       "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
       "dd_type": "EOD",
-      "entry_price": 730,
-      "discount_pct": 20,
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "entry_price": 836,
+      "dd_usd": 5000,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Direct Funded account size $150,000 — Account Cost $730 list price (shown with current price $584 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Direct Funded account size $150,000 — Current Discount 20% discount on new accounts; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "150K LucidDirect / Straight-to-Funded — One Time Payment $836 (the page also shows a lower coupon price)",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "Direct Funded account size $150,000 — Max. Trailing Drawdown (EOD) $4500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "150K LucidDirect / Straight-to-Funded — Max Loss Limit $5000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "Direct Funded account size $150,000 — Daily Pause $2500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "150K LucidDirect / Straight-to-Funded — DLL (Below Initial Trail) $3000",
+          "url": "https://lucidtrading.com/"
         }
-      }
-    },
-    {
-      "row_id": 69,
-      "category": "futures",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "dd_type": "EOD",
-      "entry_price": 211,
-      "activation_fee": 169,
-      "reset_fee": 139,
-      "monthly_fee": 211,
-      "discount_pct": 20,
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "target_pct": 6.666666666666667,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Standard account size $300,000 — Subscription Cost $211 list price (shown with current price $169 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "Standard account size $300,000 — Activation fee $169",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "Standard account size $300,000 — Restart Cost $139",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "Standard account size $300,000 — Subscription Cost $211 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Standard account size $300,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Standard account size $300,000 — Max. Trailing Drawdown (EOD) $6500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Standard account size $300,000 — Daily Pause $3500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "Standard account size $300,000 — Profit Target $20000 on $300,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 75,
-      "category": "futures",
-      "size": 300000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "dd_type": "EOD",
-      "entry_price": 311,
-      "activation_fee": 0,
-      "reset_fee": 149,
-      "monthly_fee": 311,
-      "discount_pct": 20,
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "target_pct": 6.666666666666667,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "No Activation Fee account size $300,000 — Subscription Cost $311 list price (shown with current price $249 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "activation_fee": {
-          "quote": "No Activation Fee account size $300,000 — Activation fee No Activation Fee / $0",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "reset_fee": {
-          "quote": "No Activation Fee account size $300,000 — Restart Cost $149",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "monthly_fee": {
-          "quote": "No Activation Fee account size $300,000 — Subscription Cost $311 for 30 days",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "No Activation Fee account size $300,000 — Current Discount 20% discount on new accounts and account extensions; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "No Activation Fee account size $300,000 — Max. Trailing Drawdown (EOD) $6500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "No Activation Fee account size $300,000 — Daily Pause $3500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "No Activation Fee account size $300,000 — Profit Target $20000 on $300,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 81,
-      "category": "futures",
-      "size": 300000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "dd_type": "EOD",
-      "entry_price": 1000,
-      "discount_pct": 20,
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "entry_price": {
-          "quote": "Direct Funded account size $300,000 — Account Cost $1000 list price (shown with current price $800 where applicable)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "discount_pct": {
-          "quote": "Direct Funded account size $300,000 — Current Discount 20% discount on new accounts; applied automatically, valid until 27 December",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "Direct Funded account size $300,000 — Max. Trailing Drawdown (EOD) $6500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "Direct Funded account size $300,000 — Daily Pause $3500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
+      },
+      "dll_usd": 3000
     }
   ],
   "news": []
