@@ -1,159 +1,47 @@
 {
-  "run_id": "20261218T231023-topstep",
-  "issued_at": "2026-12-18T23:10:23Z",
-  "kind": "prop",
-  "company": {
-    "id": "topstep",
-    "name": "Topstep",
-    "site_url": "https://www.topstep.com"
+  "run_id": "20261219T001530-pepperstone",
+  "issued_at": "2026-12-19T00:15:30Z",
+  "kind": "broker",
+  "roles": {
+    "searcher": "work",
+    "verifier": "skip"
   },
-  "known_programs": [
-    {
-      "row_id": 671,
-      "category": "futures",
-      "size": 500,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep — $500 Challenge"
-    },
-    {
-      "row_id": 703,
-      "category": "futures",
-      "size": 1500,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Challenge — $1.5K"
-    },
-    {
-      "row_id": 714,
-      "category": "futures",
-      "size": 3000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Challenge — $3K"
-    },
-    {
-      "row_id": 746,
-      "category": "futures",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $5K Best Trading Combine"
-    },
-    {
-      "row_id": 715,
-      "category": "futures",
-      "size": 6000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Challenge — $6K"
-    },
-    {
-      "row_id": 672,
-      "category": "futures",
-      "size": 9000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep — $9K Challenge"
-    },
-    {
-      "row_id": 745,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $10K Best Trading Combine"
-    },
-    {
-      "row_id": 2,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — No Activation Fee Path"
-    },
-    {
-      "row_id": 1,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — Standard Path"
-    },
-    {
-      "row_id": 673,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $100K Static MLL"
-    },
-    {
-      "row_id": 4,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — No Activation Fee Path"
-    },
-    {
-      "row_id": 3,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — Standard Path"
-    },
-    {
-      "row_id": 674,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $150K Static MLL"
-    },
-    {
-      "row_id": 6,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — No Activation Fee Path"
-    },
-    {
-      "row_id": 5,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Trading Combine — Standard Path"
-    },
+  "verifier_instruction": "Do NOT research this task. Write verifier.json containing only {\"role\":\"verifier\",\"run_id\":\"<run_id from this file>\",\"status\":\"skipped\"} and stop.",
+  "company": {
+    "id": "pepperstone",
+    "name": "Pepperstone",
+    "site_url": "https://pepperstone.com",
+    "account_page_url": "https://pepperstone.com/en/trading/trading-accounts",
+    "account_page_urls": [
+      "https://pepperstone.com/en/trading/trading-accounts"
+    ]
+  },
+  "region_rule": "Use the broker's international version. If the site redirects you to a regional version (MENA, EU, UK, AU...), look for the region switcher and open the international one. Values taken from a regional page are NOT loaded: if the international page cannot be opened, leave the field out and say so in notes.",
+  "known_account_types": [
     {
       "row_id": 8,
-      "category": "futures",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "TopstepX / supported platforms",
-      "variant_name": "Topstep Labs — $250K Freedom Trading Combine"
+      "name": "Standard"
+    },
+    {
+      "row_id": 9,
+      "name": "Razor"
     }
   ],
+  "fields": {
+    "eurusd_spread": "EUR/USD spread exactly as the account-type page publishes it (text, e.g. \"from 0.6 pips\") + eurusd_spread_num = the number in pips",
+    "commission": "commission as published (text, e.g. \"none\" or \"$7 per lot round turn\") + commission_num = USD per lot per round turn, 0 if none",
+    "min_deposit": "minimum deposit as published (text) + min_deposit_num = USD, 0 if no minimum",
+    "max_leverage": "maximum leverage as published (text, e.g. \"500:1\") + max_leverage_num = N of 1:N",
+    "leverage": "optional leverage text if published separately",
+    "margin_eurusd": "optional EUR/USD margin text if published",
+    "platforms": "list of trading platforms named on the account-type page"
+  },
+  "profile_fields": [
+    "legal_entity",
+    "country",
+    "founded_year"
+  ],
   "allowed": {
-    "category": [
-      "Futures Prop",
-      "crypto",
-      "forex",
-      "futures"
-    ],
-    "type": [
-      "Evaluation",
-      "Direct"
-    ],
-    "dd_type": [
-      "EOD",
-      "Static",
-      "Dynamic",
-      "Intraday"
-    ],
     "news_category": [
       "brokers",
       "forex",
