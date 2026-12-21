@@ -1,35 +1,99 @@
 {
   "role": "searcher",
-  "run_id": "20261221T101602-exness",
-  "finished_at": "2026-12-21T11:10:00Z",
-  "status": "blocked",
-  "notes": "Exness broker audit was blocked after the required official account pages were opened in the cloud browser. Both https://www.exness.com/standard-accounts/ and https://www.exness.com/pro-accounts/ redirected to https://www.exness.org/ corporate homepage, which contains no account comparison/specification tables. The corporate site was inspected, but no Standard Cent, Standard, Pro, Raw Spread, or Zero account values (EUR/USD spread, commission, deposit, leverage, platforms) were exposed there, so no account value was guessed. The official Exness media room was also checked; its visible article links lead to third-party publications, which were excluded under official-only sourcing. No legal entity, country, or founded-year statement suitable for profile fields was visible on the inspected official corporate pages. Cloud Browser test succeeded (Chrome/CDP); Browser Use was used for both account URL attempts and official corporate/media pages. Firecrawl was not used because the browser worked but the company account pages redirected away; no account values are loaded. NO_PRICE_ROWS: none (broker run has no entry_price).",
-  "site_url": "https://www.exness.com",
+  "run_id": "20261221T111109-hfm",
+  "finished_at": "2026-12-21T12:05:00Z",
+  "status": "partial",
+  "notes": "Total known account types: 5. Account types with verified values: 4 (Cent, Zero, Pro, Premium). The known InfinityX row (23) was attempted but is not present in the current official international comparison page or its visible trading-account navigation; it remains unresolved and is not marked discontinued because absence could reflect a catalog change. The current official comparison page exposes Cent, Zero, Pro and Premium; no separate Standard account is published there. Cloud Browser test succeeded (Chrome/CDP), but HFM served an explicit Cloudflare 'Performing security verification' page for https://www.hfm.com/int/en/trading-accounts; the single permitted recovery attempt did not complete (tool timeout, page remained on the challenge). Firecrawl was then used as the fallback and successfully retrieved the official international comparison page and linked account pages. Browser Use was used for initial navigation and the Cloudflare verification; Firecrawl was used for the rendered official page fallback. The comparison table leaves the commission row blank for Zero, Pro and Premium, so those commission fields are omitted rather than inferred. Cent's account page explicitly states 'Commission | No', so its commission is recorded as none. The international footer identifies HF Markets (SV) Ltd as the legal entity and St. Vincent & the Grenadines as its incorporation country, while also listing other group entities; founded year was not published on the inspected official pages. No current company-news item suitable for broker news was added; the visible company-news archive contained historical items. No active coupon/promotion was verified. NO_PRICE_ROWS: none (broker run has no entry_price).",
+  "site_url": "https://www.hfm.com",
+  "profile": {
+    "legal_entity": "HF Markets (SV) Ltd",
+    "country": "St. Vincent & the Grenadines",
+    "source_url": "https://www.hfm.com/int/en/trading-accounts",
+    "evidence": "\"Legal: HF Markets (SV) Ltd is incorporated in St. Vincent & the Grenadines as an International Business Company with registration number 22747 IBC 2015.\""
+  },
   "account_types": [
     {
-      "row_id": 13,
-      "name": "Standard Cent",
-      "source_url": "https://www.exness.com/standard-accounts/"
+      "row_id": 23,
+      "name": "InfinityX",
+      "source_url": "https://www.hfm.com/int/en/trading-accounts"
     },
     {
-      "row_id": 14,
-      "name": "Standard",
-      "source_url": "https://www.exness.com/standard-accounts/"
+      "row_id": 24,
+      "name": "Cent",
+      "eurusd_spread": "From 1.4 pip",
+      "eurusd_spread_num": 1.4,
+      "commission": "No",
+      "commission_num": 0,
+      "min_deposit": "$0",
+      "min_deposit_num": 0,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source_url": "https://www.hfm.com/int/en/trading-accounts/cent-account",
+      "evidence": "\"Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads: From 1.4 pip\"; \"Maximum Leverage: 1:2000\"; \"Minimum opening deposit: $0\"; \"Commission | No\""
     },
     {
-      "row_id": 15,
-      "name": "Pro",
-      "source_url": "https://www.exness.com/pro-accounts/"
-    },
-    {
-      "row_id": 16,
-      "name": "Raw Spread",
-      "source_url": "https://www.exness.com/pro-accounts/"
-    },
-    {
-      "row_id": 17,
+      "row_id": 25,
       "name": "Zero",
-      "source_url": "https://www.exness.com/pro-accounts/"
+      "eurusd_spread": "From 0 on Forex",
+      "eurusd_spread_num": 0,
+      "min_deposit": "$0/ €0",
+      "min_deposit_num": 0,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source_url": "https://www.hfm.com/int/en/trading-accounts",
+      "evidence": "\"Zero\"; \"Trading Platforms: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads Pips: From 0 on Forex\"; \"Minimum deposit: $0/ €0\"; \"Maximum Leverage: 1:2000\""
+    },
+    {
+      "row_id": 26,
+      "name": "Pro",
+      "eurusd_spread": "From 0.6 pip",
+      "eurusd_spread_num": 0.6,
+      "min_deposit": "$100/ €100",
+      "min_deposit_num": 100,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source_url": "https://www.hfm.com/int/en/trading-accounts",
+      "evidence": "\"Pro\"; \"Trading Platforms: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads Pips: From 0.6 pip\"; \"Minimum deposit: $100/ €100\"; \"Maximum Leverage: 1:2000\""
+    },
+    {
+      "row_id": 27,
+      "name": "Premium",
+      "eurusd_spread": "From 1.4 pip",
+      "eurusd_spread_num": 1.4,
+      "min_deposit": "$0/ €0",
+      "min_deposit_num": 0,
+      "max_leverage": "1:2000",
+      "max_leverage_num": 2000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source_url": "https://www.hfm.com/int/en/trading-accounts",
+      "evidence": "\"Premium\"; \"Trading Platforms: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads Pips: From 1.4 pip\"; \"Minimum deposit: $0/ €0\"; \"Maximum Leverage: 1:2000\""
     }
   ],
   "news": []
