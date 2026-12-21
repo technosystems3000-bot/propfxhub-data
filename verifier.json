@@ -1,741 +1,593 @@
 {
   "role": "verifier",
-  "run_id": "20261219T181237-myfundedfutures",
-  "finished_at": "2026-12-19T18:34:42.652Z",
-  "status": "ok",
-  "notes": "started_at: 2026-12-19T18:12:37Z; finished_at: 2026-12-19T18:34:42.652Z. Catalog: 16 known programs, all 16 written; 16/16 have verified entry_price values from the official rendered homepage selectors. Current purchasable catalog: Signature (5K/10K/20K), Builder (25K/50K/100K/150K), Rapid (25K/50K/100K/150K), Rapid EOD (25K/50K), and Pro (50K/100K/150K); no Direct family was shown. All family tabs and every available size selector were opened on the official homepage, and the official Rapid plan page was also opened. Entry prices use the visible higher/list price when the card showed both the one-time promotional price and the “Based on current promotions” price; the lower prices were not used as entry_price. Active promotion text: homepage banner says “Save 40% On Any Plan With Code CLUB. New to MFFU? Get 50% off your first eval.” Coupon-required discounts are described here and not written to discount_pct. The official hero states “One-time payment. No activation fee. No renewals.”, so activation_fee=0 and monthly_fee=0 were recorded for each row; no reset fee was visibly published. Builder 50K visibly says “Max Drawdown 1.5k or 2k”, so dd_usd is intentionally omitted for row_id 96 rather than guessed. No numerical daily loss limit was published on the visible cards, so dll_usd is omitted. Platform strings are copied exactly from the current tasks assignment; the official site’s supported-platform section was visible. Tools: GitHub connector for tasks.json, README.md, current verifier SHA and final write/read-back; cloud Browser Use for official site, full-page scroll, catalog and selectors. Firecrawl was not needed because Browser Use succeeded. Cloud-browser test succeeded; no Cloudflare or source conflict. NO_PRICE_ROWS: none.",
-  "site_url": "https://myfundedfutures.com/",
+  "run_id": "20261221T091055-the5ers",
+  "finished_at": "2026-12-21T09:37:31.011Z",
+  "status": "partial",
+  "notes": "started_at: 2026-12-21T09:10:55Z; finished_at: 2026-12-21T09:37:31.011Z. Catalog: 18 known programs, all 18 accounted for in programs; 14/18 have verified entry_price values from the official rendered configurators. Current catalog families read: High Stakes (2-Step New and 2-Step Classic selectors), Growth page (Pro Growth and Hyper Growth selectors), and Bootcamp (20K, 100K, 250K selectors). High Stakes sizes opened: $2.5K, $5K, $10K, $25K, $50K, $100K; both NEW and Classic states were read at 100K. Growth sizes opened: $5K, $10K, $20K; Pro Growth and Hyper Growth states were read. Bootcamp sizes opened: $20K, $100K, $250K. Hyper Growth price cells rendered '-' on the official plan page; the public quick-purchase checkout was opened but required email verification before showing payment, so no Hyper Growth price was guessed. The current Growth page no longer rendered a 50K selector, so Pro Growth 50K row 733 remains unresolved. Official pages did not state an allowed drawdown type (EOD/Static/Dynamic/Intraday) for these exact forex programs, so dd_type is omitted. dd_usd and dll_usd are exact arithmetic from the visible maximum-loss/stop-out and daily-pause percentages for each size. High Stakes visible profit-share text was 80%-100%; split_pct is recorded as the initial 80% share. Bootcamp visible scaling table states Start 20k / $800 Maximum Loss (4%) / $1,000 Profit Target (5%) / 50/50, Start 100k / $4,000 / $5,000 / 50/50, and Start 250K / $10,000 / $12,500 / 50/50*. Hyper/Pro Growth visible scaling table states 75%/25% at the early levels, but the plan card says Up to 100%; split_pct is omitted because the exact applicable payout state is not unambiguous. Source conflict: Bootcamp title says '$95' while the rendered 100K and 250K selectors showed their own current costs; selector values were used. Active site announcement: 'Start Now!' linking to the Winter Plan; no coupon code or dates were exposed on the audited pages. Tools: GitHub connector for tasks.json, README.md, current verifier and final read-back; cloud Browser Use for all official-site research, full-page rendered reads, selector switching and checkout attempt. Firecrawl was not needed because Browser Use succeeded. Cloud-browser test succeeded. Methods failed/limited: Hyper Growth quick-purchase remained email-gated; no sensitive email was entered. NO_PRICE_ROWS: 707, 705, 706, 733.",
+  "site_url": "https://the5ers.com/",
   "programs": [
     {
-      "row_id": 704,
-      "category": "futures",
-      "size": 5000,
+      "row_id": 149,
+      "category": "forex",
+      "size": 2500,
       "type": "Evaluation",
-      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
-      "variant_name": "Signature",
-      "entry_price": 125,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Static",
+      "platform": "MT5 Hedge",
+      "variant_name": "High Stakes",
+      "entry_price": 19,
+      "dd_usd": 250,
+      "dll_usd": 125,
       "target_pct": 10,
       "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "SIGNATURE 5K One-time payment $75 Based on current promotions $125",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "SIGNATURE 5K Drawdown Type Static",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "SIGNATURE 5K Profit Target $500",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "SIGNATURE 5K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$2.5K NEW Cost $19",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "SIGNATURE 5K Profit Target $500 Max Drawdown $250 Profit Split 80/10 Drawdown Type Static",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 250
-    },
-    {
-      "row_id": 712,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
-      "variant_name": "Signature",
-      "entry_price": 233,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "SIGNATURE 10K One-time payment $139.80 Based on current promotions $233",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$2.5K Maximum Loss 10%",
+          "url": "https://the5ers.com/high-stakes/"
         },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "SIGNATURE 10K Drawdown Type Static",
-          "url": "https://myfundedfutures.com/"
+        "dll_usd": {
+          "quote": "$2.5K Maximum Daily Loss 5%",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "target_pct": {
-          "quote": "SIGNATURE 10K Profit Target $1,000",
-          "url": "https://myfundedfutures.com/"
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "split_pct": {
-          "quote": "SIGNATURE 10K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "SIGNATURE 10K Profit Target $1,000 Max Drawdown $500 Profit Split 80/10 Drawdown Type Static",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 500
-    },
-    {
-      "row_id": 713,
-      "category": "futures",
-      "size": 20000,
-      "type": "Evaluation",
-      "platform": "Tradovate Prop (+$15 platform fee) / Hyperprop",
-      "variant_name": "Signature",
-      "entry_price": 467,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Static",
-      "target_pct": 10,
-      "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "SIGNATURE 20K One-time payment $280.20 Based on current promotions $467",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "SIGNATURE 20K Drawdown Type Static",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "SIGNATURE 20K Profit Target $2,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "SIGNATURE 20K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "SIGNATURE 20K Profit Target $2,000 Max Drawdown $1,000 Profit Split 80/10 Drawdown Type Static",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 1000
-    },
-    {
-      "row_id": 95,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Builder",
-      "entry_price": 105,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "BUILDER 25K One-time payment $63 Based on current promotions $105",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "BUILDER 25K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "BUILDER 25K Profit Target 1,500",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "BUILDER 25K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "BUILDER 25K Profit Target 1,500 Max Drawdown 1,000 Profit Split 80/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 1000
-    },
-    {
-      "row_id": 96,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Builder",
-      "entry_price": 153,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
-      "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "BUILDER 50K One-time payment $92 Based on current promotions $153",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "BUILDER 50K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "BUILDER 50K Profit Target 3,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "BUILDER 50K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
       }
     },
     {
-      "row_id": 97,
-      "category": "futures",
-      "size": 100000,
+      "row_id": 150,
+      "category": "forex",
+      "size": 5000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Builder",
-      "entry_price": 282,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
+      "platform": "MT5 Hedge",
+      "variant_name": "High Stakes",
+      "entry_price": 35,
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "target_pct": 10,
       "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "BUILDER 100K One-time payment $169 Based on current promotions $282",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "BUILDER 100K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "BUILDER 100K Profit Target 6,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "BUILDER 100K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$5K NEW Cost $35",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "BUILDER 100K Profit Target 6,000 Max Drawdown 3,000 Profit Split 80/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$5K Maximum Loss 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$5K Maximum Daily Loss 5%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 3000
+      }
     },
     {
-      "row_id": 98,
-      "category": "futures",
-      "size": 150000,
+      "row_id": 151,
+      "category": "forex",
+      "size": 10000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Builder",
-      "entry_price": 398,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
+      "platform": "MT5 Hedge",
+      "variant_name": "High Stakes",
+      "entry_price": 69,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 10,
       "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "BUILDER 150K One-time payment $239 Based on current promotions $398",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "BUILDER 150K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "BUILDER 150K Profit Target 9,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "BUILDER 150K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$10K NEW Cost $69",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "BUILDER 150K Profit Target 9,000 Max Drawdown 4,500 Profit Split 80/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$10K Maximum Loss 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$10K Maximum Daily Loss 5%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 4500
+      }
     },
     {
-      "row_id": 99,
-      "category": "futures",
+      "row_id": 152,
+      "category": "forex",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Rapid",
-      "entry_price": 145,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Intraday",
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://myfundedfutures.com/",
+      "platform": "MT5 Hedge",
+      "variant_name": "High Stakes",
+      "entry_price": 176,
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "RAPID 25K One-time payment $87 Based on current promotions $145",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "RAPID 25K Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "RAPID 25K Profit Target 1,500",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "RAPID 25K Profit Split 90/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$25K NEW Cost $176",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "RAPID 25K Profit Target 1,500 Max Drawdown 1,000 Profit Split 90/10 Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$25K Maximum Loss 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$25K Maximum Daily Loss 5%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 1000
+      }
     },
     {
-      "row_id": 100,
-      "category": "futures",
+      "row_id": 153,
+      "category": "forex",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Rapid",
-      "entry_price": 209,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Intraday",
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://myfundedfutures.com/",
+      "platform": "MT5 Hedge",
+      "variant_name": "High Stakes",
+      "entry_price": 249,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 10,
+      "split_pct": 80,
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "RAPID 50K One-time payment $125 Based on current promotions $209",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "RAPID 50K Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "RAPID 50K Profit Target 3,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "RAPID 50K Profit Split 90/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$50K NEW Cost $249",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "RAPID 50K Profit Target 3,000 Max Drawdown 2,000 Profit Split 90/10 Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$50K Maximum Loss 8%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$50K Maximum Daily Loss 4%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 2000
+      }
     },
     {
-      "row_id": 101,
-      "category": "futures",
+      "row_id": 154,
+      "category": "forex",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Rapid",
-      "entry_price": 356,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Intraday",
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "RAPID 100K One-time payment $214 Based on current promotions $356",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "RAPID 100K Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "RAPID 100K Profit Target 6,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "RAPID 100K Profit Split 90/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "RAPID 100K Profit Target 6,000 Max Drawdown 3,000 Profit Split 90/10 Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 3000
-    },
-    {
-      "row_id": 102,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Rapid",
-      "entry_price": 463,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "Intraday",
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "RAPID 150K One-time payment $278 Based on current promotions $463",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "RAPID 150K Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "RAPID 150K Profit Target 9,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "RAPID 150K Profit Split 90/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "RAPID 150K Profit Target 9,000 Max Drawdown 4,500 Profit Split 90/10 Drawdown Type Intraday",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 4500
-    },
-    {
-      "row_id": 732,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Rapid EOD",
-      "entry_price": 162,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "RAPID EOD 25K One-time payment $97 Based on current promotions $162",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "RAPID EOD 25K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "RAPID EOD 25K Profit Target 1,500",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "RAPID EOD 25K Profit Split 90/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "RAPID EOD 25K Profit Target 1,500 Max Drawdown 1,000 Profit Split 90/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 1000
-    },
-    {
-      "row_id": 103,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Rapid EOD",
-      "entry_price": 275,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://myfundedfutures.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "RAPID EOD 50K One-time payment $165 Based on current promotions $275",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "RAPID EOD 50K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "RAPID EOD 50K Profit Target 3,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "RAPID EOD 50K Profit Split 90/10",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_usd": {
-          "quote": "RAPID EOD 50K Profit Target 3,000 Max Drawdown 2,000 Profit Split 90/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        }
-      },
-      "dd_usd": 2000
-    },
-    {
-      "row_id": 106,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Pro",
-      "entry_price": 265,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
+      "platform": "MT5 Hedge",
+      "variant_name": "High Stakes",
+      "entry_price": 405,
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "target_pct": 10,
       "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "PRO 50K One-time payment $159 Based on current promotions $265",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "PRO 50K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "PRO 50K Profit Target 3,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "PRO 50K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$100K NEW Cost $405",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "PRO 50K Profit Target 3,000 Max Drawdown 2,000 Profit Split 80/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$100K Maximum Loss 8%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$100K Maximum Daily Loss 4%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 2000
+      }
     },
     {
-      "row_id": 107,
-      "category": "futures",
+      "row_id": 155,
+      "category": "forex",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Pro",
-      "entry_price": 401,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
+      "platform": "MT5 Hedge",
+      "variant_name": "2-Step New",
+      "entry_price": 405,
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "target_pct": 10,
       "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "PRO 100K One-time payment $241 Based on current promotions $401",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "PRO 100K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "PRO 100K Profit Target 6,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "PRO 100K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$100K 2-Step New Cost $405",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "PRO 100K Profit Target 6,000 Max Drawdown 3,000 Profit Split 80/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$100K Maximum Loss 8%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$100K Maximum Daily Loss 4%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Step 1 target 10%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 3000
+      }
     },
     {
-      "row_id": 108,
-      "category": "futures",
-      "size": 150000,
+      "row_id": 156,
+      "category": "forex",
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "NinjaTrader / Quantower / Tradovate / TradingView",
-      "variant_name": "Pro",
-      "entry_price": 557,
-      "activation_fee": 0,
-      "monthly_fee": 0,
-      "dd_type": "EOD",
-      "target_pct": 6,
+      "platform": "MT5 Hedge",
+      "variant_name": "2-Step Classic",
+      "entry_price": 455,
+      "dd_usd": 8000,
+      "dll_usd": 4000,
+      "target_pct": 8,
       "split_pct": 80,
-      "source_url": "https://myfundedfutures.com/",
+      "source_url": "https://the5ers.com/high-stakes/",
       "evidence": {
         "entry_price": {
-          "quote": "PRO 150K One-time payment $334 Based on current promotions $557",
-          "url": "https://myfundedfutures.com/"
-        },
-        "activation_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "monthly_fee": {
-          "quote": "One-time payment. No activation fee. No renewals.",
-          "url": "https://myfundedfutures.com/"
-        },
-        "dd_type": {
-          "quote": "PRO 150K Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
-        },
-        "target_pct": {
-          "quote": "PRO 150K Profit Target 9,000",
-          "url": "https://myfundedfutures.com/"
-        },
-        "split_pct": {
-          "quote": "PRO 150K Profit Split 80/10",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$100K 2-Step Classic Cost $455",
+          "url": "https://the5ers.com/high-stakes/"
         },
         "dd_usd": {
-          "quote": "PRO 150K Profit Target 9,000 Max Drawdown 4,500 Profit Split 80/10 Drawdown Type EOD",
-          "url": "https://myfundedfutures.com/"
+          "quote": "$100K Maximum Loss 8%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "dll_usd": {
+          "quote": "$100K Maximum Daily Loss 4%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "target_pct": {
+          "quote": "Classic 100K Step 1 target 8%",
+          "url": "https://the5ers.com/high-stakes/"
+        },
+        "split_pct": {
+          "quote": "80%-100% profit share",
+          "url": "https://the5ers.com/high-stakes/"
         }
-      },
-      "dd_usd": 4500
+      }
+    },
+    {
+      "row_id": 157,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Hyper Growth / Pro Growth",
+      "entry_price": 260,
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Pro Growth 5K One Time Fee $260",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dd_usd": {
+          "quote": "Pro Growth 5K Stop Out Level 6%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dll_usd": {
+          "quote": "Pro Growth 5K Daily Pause 3%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "target_pct": {
+          "quote": "Pro Growth 5K Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
+    },
+    {
+      "row_id": 158,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Hyper Growth / Pro Growth",
+      "entry_price": 450,
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Pro Growth 10K One Time Fee $450",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dd_usd": {
+          "quote": "Pro Growth 10K Stop Out Level 6%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dll_usd": {
+          "quote": "Pro Growth 10K Daily Pause 3%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "target_pct": {
+          "quote": "Pro Growth 10K Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
+    },
+    {
+      "row_id": 159,
+      "category": "forex",
+      "size": 20000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Hyper Growth / Pro Growth",
+      "entry_price": 850,
+      "dd_usd": 1200,
+      "dll_usd": 600,
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Pro Growth 20K One Time Fee $850",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dd_usd": {
+          "quote": "Pro Growth 20K Stop Out Level 6%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dll_usd": {
+          "quote": "Pro Growth 20K Daily Pause 3%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "target_pct": {
+          "quote": "Pro Growth 20K Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
+    },
+    {
+      "row_id": 160,
+      "category": "forex",
+      "size": 20000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Bootcamp",
+      "entry_price": 95,
+      "dd_usd": 800,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "split_pct": 50,
+      "source_url": "https://the5ers.com/bootcamp/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Bootcamp 20K Cost $95",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "dd_usd": {
+          "quote": "Start $20k $800 Maximum Loss (4%)",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "dll_usd": {
+          "quote": "Bootcamp 20K Daily Pause 3%",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "target_pct": {
+          "quote": "Start $20k $1,000 Profit Target (5%)",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "split_pct": {
+          "quote": "Start $20k 50/50 Payout Ratio",
+          "url": "https://the5ers.com/bootcamp/"
+        }
+      }
+    },
+    {
+      "row_id": 669,
+      "category": "forex",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Bootcamp",
+      "entry_price": 205,
+      "dd_usd": 4000,
+      "dll_usd": 3000,
+      "target_pct": 5,
+      "split_pct": 50,
+      "source_url": "https://the5ers.com/bootcamp/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Bootcamp 100K Cost $205",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "dd_usd": {
+          "quote": "Start $100k $4,000 Maximum Loss (4%)",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "dll_usd": {
+          "quote": "Bootcamp 100K Daily Pause 3%",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "target_pct": {
+          "quote": "Start $100k $5,000 Profit Target (5%)",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "split_pct": {
+          "quote": "Start $100k 50/50 Payout Ratio",
+          "url": "https://the5ers.com/bootcamp/"
+        }
+      }
+    },
+    {
+      "row_id": 670,
+      "category": "forex",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Bootcamp",
+      "entry_price": 225,
+      "dd_usd": 10000,
+      "dll_usd": 7500,
+      "target_pct": 5,
+      "split_pct": 50,
+      "source_url": "https://the5ers.com/bootcamp/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Bootcamp 250K Cost $225",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "dd_usd": {
+          "quote": "Start $250k $10,000 Maximum Loss (4%)",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "dll_usd": {
+          "quote": "Bootcamp 250K Daily Pause 3%",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "target_pct": {
+          "quote": "Start $250k $12,500 Profit Target (5%)",
+          "url": "https://the5ers.com/bootcamp/"
+        },
+        "split_pct": {
+          "quote": "Start $250k 50/50 Payout Ratio",
+          "url": "https://the5ers.com/bootcamp/"
+        }
+      }
+    },
+    {
+      "row_id": 707,
+      "category": "forex",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Hyper Growth",
+      "dd_usd": 300,
+      "dll_usd": 150,
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "dd_usd": {
+          "quote": "Hyper Growth 5K Stop Out Level 6%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dll_usd": {
+          "quote": "Hyper Growth 5K Daily Pause 3%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "target_pct": {
+          "quote": "Hyper Growth 5K Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
+    },
+    {
+      "row_id": 705,
+      "category": "forex",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Hyper Growth",
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "dd_usd": {
+          "quote": "Hyper Growth 10K Stop Out Level 6%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dll_usd": {
+          "quote": "Hyper Growth 10K Daily Pause 3%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "target_pct": {
+          "quote": "Hyper Growth 10K Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
+    },
+    {
+      "row_id": 706,
+      "category": "forex",
+      "size": 20000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Hyper Growth",
+      "dd_usd": 1200,
+      "dll_usd": 600,
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "dd_usd": {
+          "quote": "Hyper Growth 20K Stop Out Level 6%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "dll_usd": {
+          "quote": "Hyper Growth 20K Daily Pause 3%",
+          "url": "https://the5ers.com/hyper-growth/"
+        },
+        "target_pct": {
+          "quote": "Hyper Growth 20K Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
+    },
+    {
+      "row_id": 733,
+      "category": "forex",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "MT5 Hedge",
+      "variant_name": "Pro Growth",
+      "target_pct": 10,
+      "source_url": "https://the5ers.com/hyper-growth/",
+      "evidence": {
+        "target_pct": {
+          "quote": "Pro Growth Evaluation Target 10%",
+          "url": "https://the5ers.com/hyper-growth/"
+        }
+      }
     }
   ]
 }
