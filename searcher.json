@@ -1,100 +1,115 @@
 {
   "role": "searcher",
-  "run_id": "20261221T111109-hfm",
-  "finished_at": "2026-12-21T15:56:37Z",
+  "run_id": "20261221T162515-ic_markets",
+  "finished_at": "2026-12-21T17:05:00Z",
   "status": "partial",
-  "notes": "Total known account types: 5. Account types with verified values: 4 (Cent, Zero, Pro, Premium). The known InfinityX row (23) was attempted but is not present in the current official international comparison page or its visible trading-account navigation; it remains unresolved and is not marked discontinued because absence could reflect a catalog change. The current official comparison page exposes Cent, Zero, Pro and Premium; no separate Standard account is published there. Cloud Browser test succeeded (Chrome/CDP), but HFM served an explicit Cloudflare 'Performing security verification' page for https://www.hfm.com/int/en/trading-accounts; the single permitted recovery attempt did not complete (tool timeout, page remained on the challenge). Firecrawl was then used as the fallback and successfully retrieved the official international comparison page and linked account pages. Browser Use was used for initial navigation and the Cloudflare verification; Firecrawl was used for the rendered official page fallback. The comparison table leaves the commission row blank for Zero, Pro and Premium, so those commission fields are omitted rather than inferred. Cent's account page explicitly states 'Commission | No', so its commission is recorded as none. The international footer identifies HF Markets (SV) Ltd as the legal entity and St. Vincent & the Grenadines as its incorporation country, while also listing other group entities; founded year was not published on the inspected official pages. No current company-news item suitable for broker news was added; the visible company-news archive contained historical items. No active coupon/promotion was verified. NO_PRICE_ROWS: none (broker run has no entry_price). A later fallback fetch of the comparison URL presented hfmarkets.co.uk content, which is a regional UK version; those regional values were not used or allowed to override the international HFM values already recorded. Current rerun re-read tasks.json and the official international comparison page with Firecrawl after the Cloud Browser again showed the Cloudflare verification page; the current scrape still lists only Cent, Zero, Pro and Premium with the same values. Firecrawl credit balance was checked before use. Current rerun re-read tasks.json and revalidated the international comparison table plus the Cent account page with live Firecrawl after the Cloud Browser again showed the Cloudflare verification page; values and catalog are unchanged.",
-  "site_url": "https://www.hfm.com",
+  "notes": "Total known account types: 5. Current account types with verified values: 4 known rows (Standard, Raw Spread, Raw Spread (cTrader), Cent) plus one newly discovered Swap Free page. The official global URL https://www.icmarkets.com/global/en/trading-accounts/overview redirected to IC's current international site at https://www.ic.com/en/trading-accounts/overview; no regional IC Markets values were used. The overview and linked account pages were opened in Cloud Browser, including Raw Spread, cTrader Raw, Standard, Swap Free, Cent, and the Raw Pro early-access page; the overview carousels exposed Raw Pro and Raw Pro+ cards. Raw Pro (known row 28) and Raw Pro+ are currently early-access/not yet ready for live trading: the official page says \"Get Early Access\" and \"When Raw Pro, Raw Pro+ and Starter are ready, you'll be able to switch instantly\"; they are retained below only as unresolved audit entries and are not treated as currently sold. Starter was also mentioned as future/early-access and is not included as a current account type. Standard and Cent account pages did not publish an exact minimum deposit or maximum leverage in their own visible detail text, so those fields are omitted rather than inferred. cTrader's commission is published as \"$3.0 (per USD 100k)\" without a clear per-side/round-turn qualifier, so commission_num is omitted. IC's footer identifies the international legal entity as Raw Trading Ltd, regulated by the Seychelles Financial Services Authority; the official blog states IC was founded in 2007 in Australia. No coupon/promotion was verified. Tools used: Cloud Browser succeeded and exposed the rendered international account pages; no fallback tool was needed. NO_PRICE_ROWS: none (broker run has no entry_price).",
+  "site_url": "https://www.icmarkets.eu",
   "profile": {
-    "legal_entity": "HF Markets (SV) Ltd",
-    "country": "St. Vincent & the Grenadines",
-    "source_url": "https://www.hfm.com/int/en/trading-accounts",
-    "evidence": "\"Legal: HF Markets (SV) Ltd is incorporated in St. Vincent & the Grenadines as an International Business Company with registration number 22747 IBC 2015.\""
+    "legal_entity": "Raw Trading Ltd",
+    "country": "Seychelles",
+    "founded_year": "2007",
+    "source_url": "https://www.ic.com/en/trading-accounts/overview",
+    "evidence": "\"IC and IC Markets Global are the trading names of Raw Trading Ltd, which is regulated by the Seychelles Financial Services Authority (FSA) with Securities Dealer's license number SD018.\" (https://www.ic.com/en/trading-accounts/overview); \"Founded in 2007 in Australia\" (https://www.ic.com/blog/ic-expands-global-sports-strategy-with-major-multi-year-blast-partnership/)"
   },
   "account_types": [
     {
-      "row_id": 23,
-      "name": "InfinityX",
-      "source_url": "https://www.hfm.com/int/en/trading-accounts"
+      "row_id": 10,
+      "name": "Standard",
+      "eurusd_spread": "starting from 0.8 pip",
+      "eurusd_spread_num": 0.8,
+      "commission": "Commission Free",
+      "commission_num": 0,
+      "max_leverage": "1:5000",
+      "max_leverage_num": 5000,
+      "platforms": [
+        "MetaTrader 4",
+        "MetaTrader 5"
+      ],
+      "source_url": "https://www.ic.com/en/trading-accounts/standard-account",
+      "evidence": "\"Standard Account\"; \"all inclusive spread starting from 0.8 pip\"; \"Commission Free\"; \"1:5000 Leverage\"; \"MetaTrader 4 & 5\""
     },
     {
-      "row_id": 24,
-      "name": "Cent",
-      "eurusd_spread": "From 1.4 pip",
-      "eurusd_spread_num": 1.4,
-      "commission": "No",
-      "commission_num": 0,
+      "row_id": 11,
+      "name": "Raw Spread",
+      "eurusd_spread": "from 0.0 pips",
+      "eurusd_spread_num": 0,
+      "commission": "$3.50 per lot payable per side",
+      "commission_num": 7,
       "min_deposit": "$0",
       "min_deposit_num": 0,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
+      "max_leverage": "1:5000",
+      "max_leverage_num": 5000,
       "platforms": [
         "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
+        "MetaTrader 5"
       ],
-      "source_url": "https://www.hfm.com/int/en/trading-accounts/cent-account",
-      "evidence": "\"Trading Platform: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads: From 1.4 pip\"; \"Maximum Leverage: 1:2000\"; \"Minimum opening deposit: $0\"; \"Commission | No\""
+      "source_url": "https://www.ic.com/en/trading-accounts/raw-spread-account",
+      "evidence": "\"Spreads from 0.0 pips\"; \"Our average EUR/USD spread is 0.1 pips, with only a small commission of $3.50 per lot payable per side\"; \"1:5000 Leverage\"; \"MetaTrader 4 and 5\""
     },
     {
-      "row_id": 25,
-      "name": "Zero",
-      "eurusd_spread": "From 0 on Forex",
+      "row_id": 12,
+      "name": "Raw Spread (cTrader)",
+      "eurusd_spread": "0.0 pips",
       "eurusd_spread_num": 0,
-      "min_deposit": "$0/ €0",
+      "commission": "$3.0 per USD 100k",
+      "min_deposit": "$0",
       "min_deposit_num": 0,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
+      "max_leverage": "1:1000",
+      "max_leverage_num": 1000,
       "platforms": [
-        "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
+        "cTrader",
+        "TradingView"
       ],
-      "source_url": "https://www.hfm.com/int/en/trading-accounts",
-      "evidence": "\"Zero\"; \"Trading Platforms: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads Pips: From 0 on Forex\"; \"Minimum deposit: $0/ €0\"; \"Maximum Leverage: 1:2000\""
+      "source_url": "https://www.ic.com/en/trading-accounts/overview",
+      "evidence": "\"ACCOUNT cTrader\"; \"cTrader, TradingView\"; \"Commission $3.0 (per USD 100k)\"; \"Minimum Deposit $0\"; \"Spreads from (pips) 0\"; \"1:1000\""
     },
     {
-      "row_id": 26,
-      "name": "Pro",
-      "eurusd_spread": "From 0.6 pip",
-      "eurusd_spread_num": 0.6,
-      "min_deposit": "$100/ €100",
-      "min_deposit_num": 100,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
-      "platforms": [
-        "MetaTrader 4",
-        "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
-      ],
-      "source_url": "https://www.hfm.com/int/en/trading-accounts",
-      "evidence": "\"Pro\"; \"Trading Platforms: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads Pips: From 0.6 pip\"; \"Minimum deposit: $100/ €100\"; \"Maximum Leverage: 1:2000\""
+      "row_id": 28,
+      "name": "Raw Pro",
+      "source_url": "https://www.ic.com/en/forex-trading-platform-metatrader/raw-pro?accountType=rawpro",
+      "evidence": "\"Get Early Access\"; \"When Raw Pro, Raw Pro+ and Starter are ready, you'll be able to switch instantly and move your funds in just a few clicks.\""
     },
     {
-      "row_id": 27,
-      "name": "Premium",
-      "eurusd_spread": "From 1.4 pip",
-      "eurusd_spread_num": 1.4,
-      "min_deposit": "$0/ €0",
-      "min_deposit_num": 0,
-      "max_leverage": "1:2000",
-      "max_leverage_num": 2000,
+      "row_id": 29,
+      "name": "Cent",
+      "eurusd_spread": "0.8",
+      "eurusd_spread_num": 0.8,
+      "commission": "$0 per lot per side",
+      "commission_num": 0,
+      "platforms": [
+        "MetaTrader 5"
+      ],
+      "source_url": "https://www.ic.com/en/trading-accounts/overview",
+      "evidence": "\"Account Cent\"; \"Trading Platform MetaTrader 5\"; \"Commission (per lot per side) $0\"; \"Spreads from (pips) 0.8\"; the linked Cent page also says \"Trade on MT5\"."
+    },
+    {
+      "name": "Swap Free",
+      "eurusd_spread": "as low as 0.0 pips",
+      "eurusd_spread_num": 0,
+      "commission": "IC Raw Spread and Standard Account commissions and spreads apply",
+      "max_leverage": "1:5000",
+      "max_leverage_num": 5000,
       "platforms": [
         "MetaTrader 4",
         "MetaTrader 5",
-        "HFM WebTrader",
-        "Mobile Trading",
-        "HFM Platform"
+        "cTrader"
       ],
-      "source_url": "https://www.hfm.com/int/en/trading-accounts",
-      "evidence": "\"Premium\"; \"Trading Platforms: MetaTrader 4, MetaTrader 5, HFM WebTrader, Mobile Trading and HFM Platform\"; \"Spreads Pips: From 1.4 pip\"; \"Minimum deposit: $0/ €0\"; \"Maximum Leverage: 1:2000\""
+      "source_url": "https://www.ic.com/en/trading-accounts/islamic-account",
+      "evidence": "\"The swap free option is available on both our Raw Spread and Standard account types on the MetaTrader4, MetaTrader 5 and cTrader platforms\"; \"1:5000 Leverage\"; \"Spreads as low as 0.0 pips\"; \"IC Raw Spread and Standard Account commissions and spreads apply.\""
+    },
+    {
+      "name": "Raw Pro +",
+      "source_url": "https://www.ic.com/en/forex-trading-platform-metatrader/raw-pro?accountType=rawpro",
+      "evidence": "\"Get Early Access\"; the page lists Raw Pro+ but states the new accounts are not ready for live trading."
     }
   ],
-  "news": []
+  "news": [
+    {
+      "category": "brokers",
+      "title": "IC expands global sports strategy with major multi-year BLAST partnership",
+      "body": "On July 15, 2026, IC announced a major multi-year partnership with BLAST as Official Online Trading Partner of BLAST Premier and BLAST Slam, extending IC's global sponsorship strategy into esports across broadcasts, arenas, digital content and fan experiences.",
+      "source_url": "https://www.ic.com/blog/ic-expands-global-sports-strategy-with-major-multi-year-blast-partnership/"
+    }
+  ]
 }
