@@ -1,1153 +1,357 @@
 {
   "role": "verifier",
-  "run_id": "20261222T194324-fundingtraders",
-  "finished_at": "2026-12-22T20:34:36Z",
+  "run_id": "20261222T204444-uprofit",
+  "finished_at": "2026-12-22T21:30:25Z",
   "status": "partial",
-  "notes": "Total known programs: 34. Programs written: 42. Verified entry_price: 42. Official sources used: the rendered FundingTraders checkout configurator (https://app.fundingtraders.com/express_checkout) for MT5 default prices and the official homepage challenge matrix (https://fundingtraders.com/) for the 500k 2-Step Day and 500k 2-Step Swing cards. Catalog selectors opened: Instant, 1-Step Pro 1-Step, 1-Step Rush, 2-Step Pro10, 2-Step Day, 2-Step Swing; MT5 and TradeLocker; all checkout-exposed sizes including 5k, 10k, 20k, 25k, 50k, 100k, 200k, 250k, 400k and 500k where available. Checkout showed active coupon promotions: FEE-LESS NAVIDAD / code XMAS / 70% OFF + 100% Split + Zero Fees, and WINTER; coupon-dependent discounts were not written to discount_pct. Prices are the visible checkout Original Price values before the XMAS coupon, with MT5 selected. The checkout rendered different prices for TradeLocker (example: 2-Step Day 200k MT5 original $1,979 versus TradeLocker original $2,159), but the known platform value combines MT5 / TradeLocker, so MT5 is used as the default visible state and the platform discrepancy is recorded. 500k Day and 500k Swing were not exposed in checkout and were verified from their official homepage cards at list prices $3,297 and $4,497 respectively. Homepage matrix conditions used per family: Instant Daily Loss 3%, Max Loss 6%; 1-Step Daily Loss 3%, Max Loss 10%, Profit Target 10%; 2-Step families Daily Loss 5%, Max Loss 10%, Phase 1 target 10%, Phase 2 target 5%. Profit-share fields were omitted because the homepage shows ranges (Instant/1-Step 90%-100%, Pro10/Day 80%-100%, Swing 70%-90%). dd_type omitted for every row: the official matrix labels Max Loss but does not state EOD, Static, Dynamic or Intraday, and no guessing was made. No activation_fee, reset_fee or monthly_fee was added because the checkout did not show a separately labeled fee for the exact configurations. Cloud browser test: succeeded; ChatGPT cloud browser/Browser Use used for all rendered research. Firecrawl and web search were not used because the official pages were available directly. Help center, FAQ, docs, affiliates and third-party sources were not used. Remaining limitation: combined platform labels and unresolved drawdown type. NO_PRICE_ROWS: none.",
+  "notes": "Total known programs: 8. Programs written: 8. Verified entry_price: 8. Official rendered source used: https://uprofit.com/day-programs, with both Day Soft and Day Flex selectors opened and read for 10K, 50K, 100K and 150K. Day Soft list prices shown were $49, $130, $193 and $327; Day Flex list prices shown were $65, $147, $227 and $377. The cards also showed lower monthly promotional amounts ($29/$78/$116/$196 for Day Soft and $39/$88/$136/$226 for Day Flex) alongside crossed list prices; the banner states 'EXTRA 15% OFF with NEWYEAR15', so coupon-dependent sale amounts were not written to discount_pct and no monthly_fee was duplicated. The page explicitly states 'No activation fee', reported as activation_fee 0. The page's general SIM-evaluation text states 'take advantage of your EOD Drawdown', so dd_type EOD is used. Day Soft cards visibly showed daily loss limits of $220/$1,100/$2,200/$3,000; Day Flex cards did not show a daily-loss-limit field, so dll_usd is omitted for Flex. Profit targets were $800/$3,000/$6,000/$9,000 and were converted to exact target_pct values per size (8% for 10K, 6% for 50K/100K/150K). The page states 'Keep 90% of your profits', reported as split_pct 90. Platform evidence: the pricing cards visibly show TradingView and Tradovate; the separate official platforms page (https://uprofit.com/platforms) currently labels the second platform 'Tradoverse', so the known platform string was copied exactly as 'TradingView / Tradovate' and the naming conflict is recorded. The official Legacy page (https://uprofit.com/legacy-programs) was opened; it is explicitly labeled 'Legacy programs' and was not added to the current Day Program catalog. The official blog/announcements page (https://uprofit.com/blog) was opened; no current pricing change was used. Cloud browser test succeeded and Browser Use was used for all rendered research. Firecrawl and web search were not used because the official pages were available directly. Remaining limitation: platform naming conflict and coupon-dependent monthly sale amounts. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://fundingtraders.com/",
+  "site_url": "https://uprofit.com/",
   "programs": [
     {
-      "row_id": 841,
-      "category": "forex",
+      "row_id": 879,
+      "category": "futures",
       "size": 10000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 305,
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "entry_price": 65,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 400,
+      "target_pct": 8,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $10,000; Original Price $305.",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "10K $65 $39 / MONTH; $800 PROFIT TARGET; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
+          "quote": "10K $65 $39 / MONTH; $800 PROFIT TARGET; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
         },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
+        "target_pct": {
+          "quote": "10K $65 $39 / MONTH; $800 PROFIT TARGET; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
       }
     },
     {
-      "row_id": 842,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 543,
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "row_id": 875,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "entry_price": 49,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 400,
+      "target_pct": 8,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "dll_usd": 220,
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $25,000; Original Price $543.",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
+          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
+          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
         }
       }
     },
     {
-      "row_id": 843,
-      "category": "forex",
+      "row_id": 880,
+      "category": "futures",
       "size": 50000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 815,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "entry_price": 147,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K $147 $88 / MONTH; $3,000 PROFIT TARGET; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_usd": {
+          "quote": "50K $147 $88 / MONTH; $3,000 PROFIT TARGET; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "50K $147 $88 / MONTH; $3,000 PROFIT TARGET; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
+        }
+      }
+    },
+    {
+      "row_id": 876,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "entry_price": 130,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "dll_usd": 1100,
+      "evidence": {
+        "entry_price": {
+          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_usd": {
+          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dll_usd": {
+          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        }
+      }
+    },
+    {
+      "row_id": 881,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "entry_price": 227,
+      "activation_fee": 0,
+      "dd_type": "EOD",
       "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $50,000; Original Price $815.",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "100K $227 $136 / MONTH; $6,000 PROFIT TARGET; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
+          "quote": "100K $227 $136 / MONTH; $6,000 PROFIT TARGET; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
         },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
+        "target_pct": {
+          "quote": "100K $227 $136 / MONTH; $6,000 PROFIT TARGET; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
       }
     },
     {
-      "row_id": 844,
-      "category": "forex",
+      "row_id": 877,
+      "category": "futures",
       "size": 100000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 1274,
-      "dd_usd": 6000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "entry_price": 193,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "dll_usd": 2200,
+      "evidence": {
+        "entry_price": {
+          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_usd": {
+          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dll_usd": {
+          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        }
+      }
+    },
+    {
+      "row_id": 882,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "entry_price": 377,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K $377 $226 / MONTH; $9,000 PROFIT TARGET; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_usd": {
+          "quote": "150K $377 $226 / MONTH; $9,000 PROFIT TARGET; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "150K $377 $226 / MONTH; $9,000 PROFIT TARGET; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
+        }
+      }
+    },
+    {
+      "row_id": 878,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "entry_price": 327,
+      "activation_fee": 0,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "dll_usd": 3000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $100,000; Original Price $1,274.",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 845,
-      "category": "forex",
-      "size": 200000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 2294,
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $200,000; Original Price $2,294.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 846,
-      "category": "forex",
-      "size": 400000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 3994,
-      "dd_usd": 24000,
-      "dll_usd": 12000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $400,000; Original Price $3,994.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 847,
-      "category": "forex",
-      "size": 500000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 6797,
-      "dd_usd": 30000,
-      "dll_usd": 15000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $500,000; Original Price $6,797.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 868,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 119,
-      "dd_usd": 500,
-      "dll_usd": 150,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $5,000; Original Price $119.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
+          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
         },
         "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 869,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 219,
-      "dd_usd": 1000,
-      "dll_usd": 300,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $10,000; Original Price $219.",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
         },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 870,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 459,
-      "dd_usd": 2500,
-      "dll_usd": 750,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $25,000; Original Price $459.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 871,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 659,
-      "dd_usd": 5000,
-      "dll_usd": 1500,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $50,000; Original Price $659.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 872,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 1179,
-      "dd_usd": 10000,
-      "dll_usd": 3000,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $100,000; Original Price $1,179.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 873,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 1999,
-      "dd_usd": 20000,
-      "dll_usd": 6000,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $200,000; Original Price $1,999.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 874,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 5997,
-      "dd_usd": 50000,
-      "dll_usd": 15000,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $500,000; Original Price $5,997.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 854,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 143,
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Day; Platform MT5; Account Size $5,000; Original Price $143.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 855,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 233,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Day; Platform MT5; Account Size $10,000; Original Price $233.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 856,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 467,
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Day; Platform MT5; Account Size $25,000; Original Price $467.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 857,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 683,
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Day; Platform MT5; Account Size $50,000; Original Price $683.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 858,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 1205,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Day; Platform MT5; Account Size $100,000; Original Price $1,205.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 859,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 1979,
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Day; Platform MT5; Account Size $200,000; Original Price $1,979.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 860,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 3297,
-      "dd_usd": 50000,
-      "dll_usd": 25000,
-      "source_url": "https://fundingtraders.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "2-Step Day; $500,000 Account; $3,297 $1,649.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days None (Funded: 4); Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 848,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 180,
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Pro10; Platform MT5; Account Size $5,000; Original Price $180.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 849,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 300,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Pro10; Platform MT5; Account Size $10,000; Original Price $300.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 850,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 580,
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Pro10; Platform MT5; Account Size $25,000; Original Price $580.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 851,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 860,
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Pro10; Platform MT5; Account Size $50,000; Original Price $860.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 852,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 1500,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Pro10; Platform MT5; Account Size $100,000; Original Price $1,500.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 853,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 2500,
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Pro10; Platform MT5; Account Size $200,000; Original Price $2,500.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4; Risk Per Trade 2% (Funded Only); Reward Share 80%-100%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 861,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 163,
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Swing; Platform MT5; Account Size $5,000; Original Price $163.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 862,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 270,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Swing; Platform MT5; Account Size $10,000; Original Price $270.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 863,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 523,
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Swing; Platform MT5; Account Size $25,000; Original Price $523.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 864,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 775,
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Swing; Platform MT5; Account Size $50,000; Original Price $775.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 865,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 1350,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Swing; Platform MT5; Account Size $100,000; Original Price $1,350.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 866,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 2250,
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Swing; Platform MT5; Account Size $200,000; Original Price $2,250.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 867,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 4497,
-      "dd_usd": 50000,
-      "dll_usd": 25000,
-      "source_url": "https://fundingtraders.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "2-Step Swing; $500,000 Account; $4,497 $2,249.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing; Phase 1: 10%; Phase 2: 5%; Daily Loss 5%; Max Loss 10%; Min Trading Days 4 (Funded: 2); Risk Per Trade 2% (Funded Only); Reward Share 70%-90%; Payout Schedule 14-21 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 169,
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $5,000; Original Price $169.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 20000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 305,
-      "dd_usd": 1200,
-      "dll_usd": 600,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $20,000; Original Price $305.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 250000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 2294,
-      "dd_usd": 15000,
-      "dll_usd": 7500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant; Platform MT5; Account Size $250,000; Original Price $2,294.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant; Profit Target None; Daily Loss 3%; Max Loss 6%; Min Trading Days None; Risk Per Trade 1%; Reward Share 90%-100%; Consistency Score 15%; Payout Schedule 7 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 20000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 219,
-      "dd_usd": 2000,
-      "dll_usd": 600,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $20,000; Original Price $219.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 1999,
-      "dd_usd": 25000,
-      "dll_usd": 7500,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step; Platform MT5; Account Size $250,000; Original Price $1,999.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Rush",
-      "entry_price": 39,
-      "dd_usd": 500,
-      "dll_usd": 150,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Rush; Platform MT5; Account Size $5,000; Original Price $39.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Rush",
-      "entry_price": 69,
-      "dd_usd": 1000,
-      "dll_usd": 300,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Rush; Platform MT5; Account Size $10,000; Original Price $69.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "category": "forex",
-      "size": 20000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Rush",
-      "entry_price": 119,
-      "dd_usd": 2000,
-      "dll_usd": 600,
-      "target_pct": 10,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Rush; Platform MT5; Account Size $20,000; Original Price $119.",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step; Profit Target 10%; Daily Loss 3%; Max Loss 10%; Min Trading Days 4; Consistency 50%; Risk Per Trade 2%; Reward Share 90%-100%; Payout Schedule 14 Days.",
-          "url": "https://fundingtraders.com/"
+          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
+          "url": "https://uprofit.com/day-programs"
         }
       }
     }
