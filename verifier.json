@@ -1,357 +1,1013 @@
 {
   "role": "verifier",
-  "run_id": "20261222T204444-uprofit",
-  "finished_at": "2026-12-22T21:30:25Z",
+  "run_id": "20261222T213954-tradeify",
   "status": "partial",
-  "notes": "Total known programs: 8. Programs written: 8. Verified entry_price: 8. Official rendered source used: https://uprofit.com/day-programs, with both Day Soft and Day Flex selectors opened and read for 10K, 50K, 100K and 150K. Day Soft list prices shown were $49, $130, $193 and $327; Day Flex list prices shown were $65, $147, $227 and $377. The cards also showed lower monthly promotional amounts ($29/$78/$116/$196 for Day Soft and $39/$88/$136/$226 for Day Flex) alongside crossed list prices; the banner states 'EXTRA 15% OFF with NEWYEAR15', so coupon-dependent sale amounts were not written to discount_pct and no monthly_fee was duplicated. The page explicitly states 'No activation fee', reported as activation_fee 0. The page's general SIM-evaluation text states 'take advantage of your EOD Drawdown', so dd_type EOD is used. Day Soft cards visibly showed daily loss limits of $220/$1,100/$2,200/$3,000; Day Flex cards did not show a daily-loss-limit field, so dll_usd is omitted for Flex. Profit targets were $800/$3,000/$6,000/$9,000 and were converted to exact target_pct values per size (8% for 10K, 6% for 50K/100K/150K). The page states 'Keep 90% of your profits', reported as split_pct 90. Platform evidence: the pricing cards visibly show TradingView and Tradovate; the separate official platforms page (https://uprofit.com/platforms) currently labels the second platform 'Tradoverse', so the known platform string was copied exactly as 'TradingView / Tradovate' and the naming conflict is recorded. The official Legacy page (https://uprofit.com/legacy-programs) was opened; it is explicitly labeled 'Legacy programs' and was not added to the current Day Program catalog. The official blog/announcements page (https://uprofit.com/blog) was opened; no current pricing change was used. Cloud browser test succeeded and Browser Use was used for all rendered research. Firecrawl and web search were not used because the official pages were available directly. Remaining limitation: platform naming conflict and coupon-dependent monthly sale amounts. NO_PRICE_ROWS: none.",
+  "finished_at": "2026-12-22T21:55:00Z",
+  "notes": "Total known programs: 29 (tasks.json known_programs). Programs written: 30, including newly discovered Growth Gauntlet 10K. Verified entry_price: 30. Official rendered source used: https://tradeify.co/ with Growth Gauntlet, Select, Lightning, and Miami tabs opened; account-size selectors opened for every available size; Miami None and Soft daily-loss selectors opened; Select consistency options were exposed and checked. Prices recorded are the undiscounted list prices shown beside the current automatic 30% promotion; coupon-dependent discount was not written to discount_pct. Active promotion: homepage states 'GET 30% OFF WITH CODE \"DEC\" • ENDS 31 DECEMBER, 11:59PM EST'; code-dependent discount omitted from discount_pct. Growth platform selector showed Tradovate, WealthCharts, and Rithmic / Tradesea; known platform string copied exactly. Lightning, Select and Growth quotes explicitly show EOD drawdown; Miami explicitly shows Static drawdown. Select page labels the drawdown 'Trailing Max Drawdown (EOD)', so allowed dd_type EOD is used and trailing is recorded in this note. Split_pct was explicitly shown for Growth (90%); it was not explicitly shown on the rendered Lightning, Select, or Miami cards and is omitted. No activation/reset/monthly fee was reported where the relevant labeled fee was not shown for that configuration; Select visibly showed reset fees but these known rows are cataloged on entry price and conditions only. Cloud browser test succeeded and Browser Use was used for rendered research. Firecrawl and web search were not used because the official page loaded and selectors were operable. Remaining limitations: exact platform-by-platform price matrix is not separately exposed for every family; Select consistency choices were visible but the page did not expose a distinct price for each choice, so the same visible list price is reported for all three variants. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://uprofit.com/",
+  "site_url": "https://tradeify.co/",
   "programs": [
     {
-      "row_id": 879,
       "category": "futures",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Flex",
-      "entry_price": 65,
-      "activation_fee": 0,
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 46,
       "dd_type": "EOD",
-      "dd_usd": 400,
-      "target_pct": 8,
+      "dd_usd": 600,
+      "dll_usd": 300,
+      "target_pct": 10,
       "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "10K $65 $39 / MONTH; $800 PROFIT TARGET; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 10K: $46 list price; $1,000 Profit target; $600 Max drawdown (EOD, trailing); $300 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 10K: $46 list price; $1,000 Profit target; $600 Max drawdown (EOD, trailing); $300 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "dd_usd": {
-          "quote": "10K $65 $39 / MONTH; $800 PROFIT TARGET; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "10K $65 $39 / MONTH; $800 PROFIT TARGET; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
-        }
-      }
-    },
-    {
-      "row_id": 875,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Soft",
-      "entry_price": 49,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 400,
-      "target_pct": 8,
-      "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
-      "dll_usd": 220,
-      "evidence": {
-        "entry_price": {
-          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "dd_usd": {
-          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 10K: $46 list price; $1,000 Profit target; $600 Max drawdown (EOD, trailing); $300 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "dll_usd": {
-          "quote": "10K $49 $29 / MONTH; $800 PROFIT TARGET; $220 DAILY LOSS LIMIT; 50% CONSISTENCY; $400 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 10K: $46 list price; $1,000 Profit target; $600 Max drawdown (EOD, trailing); $300 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Growth Gauntlet 10K: $46 list price; $1,000 Profit target; $600 Max drawdown (EOD, trailing); $300 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "Growth Gauntlet 10K: $46 list price; $1,000 Profit target; $600 Max drawdown (EOD, trailing); $300 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         }
       }
     },
     {
-      "row_id": 880,
+      "row_id": 13,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 89,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Growth Gauntlet 25K: $89 list price; $1,500 Profit target; $1,000 Max drawdown (EOD, trailing); $600 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Growth Gauntlet 25K: $89 list price; $1,500 Profit target; $1,000 Max drawdown (EOD, trailing); $600 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Growth Gauntlet 25K: $89 list price; $1,500 Profit target; $1,000 Max drawdown (EOD, trailing); $600 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Growth Gauntlet 25K: $89 list price; $1,500 Profit target; $1,000 Max drawdown (EOD, trailing); $600 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Growth Gauntlet 25K: $89 list price; $1,500 Profit target; $1,000 Max drawdown (EOD, trailing); $600 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "Growth Gauntlet 25K: $89 list price; $1,500 Profit target; $1,000 Max drawdown (EOD, trailing); $600 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 14,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Flex",
-      "entry_price": 147,
-      "activation_fee": 0,
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 136,
       "dd_type": "EOD",
       "dd_usd": 2000,
+      "dll_usd": 1250,
       "target_pct": 6,
       "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "50K $147 $88 / MONTH; $3,000 PROFIT TARGET; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 50K: $136 list price; $3,000 Profit target; $2,000 Max drawdown (EOD, trailing); $1,250 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 50K: $136 list price; $3,000 Profit target; $2,000 Max drawdown (EOD, trailing); $1,250 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "dd_usd": {
-          "quote": "50K $147 $88 / MONTH; $3,000 PROFIT TARGET; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 50K: $136 list price; $3,000 Profit target; $2,000 Max drawdown (EOD, trailing); $1,250 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Growth Gauntlet 50K: $136 list price; $3,000 Profit target; $2,000 Max drawdown (EOD, trailing); $1,250 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "target_pct": {
-          "quote": "50K $147 $88 / MONTH; $3,000 PROFIT TARGET; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 50K: $136 list price; $3,000 Profit target; $2,000 Max drawdown (EOD, trailing); $1,250 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         },
         "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Growth Gauntlet 50K: $136 list price; $3,000 Profit target; $2,000 Max drawdown (EOD, trailing); $1,250 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
         }
       }
     },
     {
-      "row_id": 876,
+      "row_id": 15,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 243,
+      "dd_type": "EOD",
+      "dd_usd": 3500,
+      "dll_usd": 2500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Growth Gauntlet 100K: $243 list price; $6,000 Profit target; $3,500 Max drawdown (EOD, trailing); $2,500 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Growth Gauntlet 100K: $243 list price; $6,000 Profit target; $3,500 Max drawdown (EOD, trailing); $2,500 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Growth Gauntlet 100K: $243 list price; $6,000 Profit target; $3,500 Max drawdown (EOD, trailing); $2,500 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Growth Gauntlet 100K: $243 list price; $6,000 Profit target; $3,500 Max drawdown (EOD, trailing); $2,500 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Growth Gauntlet 100K: $243 list price; $6,000 Profit target; $3,500 Max drawdown (EOD, trailing); $2,500 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "Growth Gauntlet 100K: $243 list price; $6,000 Profit target; $3,500 Max drawdown (EOD, trailing); $2,500 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 16,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Growth Evaluation",
+      "entry_price": 384,
+      "dd_type": "EOD",
+      "dd_usd": 5000,
+      "dll_usd": 3750,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Growth Gauntlet 150K: $384 list price; $9,000 Profit target; $5,000 Max drawdown (EOD, trailing); $3,750 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Growth Gauntlet 150K: $384 list price; $9,000 Profit target; $5,000 Max drawdown (EOD, trailing); $3,750 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Growth Gauntlet 150K: $384 list price; $9,000 Profit target; $5,000 Max drawdown (EOD, trailing); $3,750 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Growth Gauntlet 150K: $384 list price; $9,000 Profit target; $5,000 Max drawdown (EOD, trailing); $3,750 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Growth Gauntlet 150K: $384 list price; $9,000 Profit target; $5,000 Max drawdown (EOD, trailing); $3,750 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        },
+        "split_pct": {
+          "quote": "Growth Gauntlet 150K: $384 list price; $9,000 Profit target; $5,000 Max drawdown (EOD, trailing); $3,750 Daily loss limit (soft); 90% Profit split.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 26,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 345,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Lightning 25K: list price $345; Instant Funding; Max Drawdown (EOD) $1,000; Daily loss limit None; 5 Days payouts.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Lightning 25K: list price $345; Instant Funding; Max Drawdown (EOD) $1,000; Daily loss limit None; 5 Days payouts.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Lightning 25K: list price $345; Instant Funding; Max Drawdown (EOD) $1,000; Daily loss limit None; 5 Days payouts.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 27,
       "category": "futures",
       "size": 50000,
-      "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Soft",
-      "entry_price": 130,
-      "activation_fee": 0,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 492,
       "dd_type": "EOD",
       "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
-      "dll_usd": 1100,
+      "dll_usd": 1250,
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 50K: list price $492; Instant Funding; Max Drawdown (EOD) $2,000; Daily loss limit $1,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 50K: list price $492; Instant Funding; Max Drawdown (EOD) $2,000; Daily loss limit $1,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dd_usd": {
-          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 50K: list price $492; Instant Funding; Max Drawdown (EOD) $2,000; Daily loss limit $1,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dll_usd": {
-          "quote": "50K $130 $78 / MONTH; $3,000 PROFIT TARGET; $1,100 DAILY LOSS LIMIT; 50% CONSISTENCY; 3 CONTRACTS (MAX); $2,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 50K: list price $492; Instant Funding; Max Drawdown (EOD) $2,000; Daily loss limit $1,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         }
       }
     },
     {
-      "row_id": 881,
+      "row_id": 28,
       "category": "futures",
       "size": 100000,
-      "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Flex",
-      "entry_price": 227,
-      "activation_fee": 0,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 660,
       "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
+      "dd_usd": 3500,
+      "dll_usd": 2250,
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "100K $227 $136 / MONTH; $6,000 PROFIT TARGET; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 100K: list price $660; Instant Funding; Max Drawdown (EOD) $3,500; Daily loss limit $2,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 100K: list price $660; Instant Funding; Max Drawdown (EOD) $3,500; Daily loss limit $2,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dd_usd": {
-          "quote": "100K $227 $136 / MONTH; $6,000 PROFIT TARGET; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "100K $227 $136 / MONTH; $6,000 PROFIT TARGET; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
-        }
-      }
-    },
-    {
-      "row_id": 877,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Soft",
-      "entry_price": 193,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
-      "dll_usd": 2200,
-      "evidence": {
-        "entry_price": {
-          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "dd_usd": {
-          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 100K: list price $660; Instant Funding; Max Drawdown (EOD) $3,500; Daily loss limit $2,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dll_usd": {
-          "quote": "100K $193 $116 / MONTH; $6,000 PROFIT TARGET; $2,200 DAILY LOSS LIMIT; 50% CONSISTENCY; 6 CONTRACTS (MAX); $3,000 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 100K: list price $660; Instant Funding; Max Drawdown (EOD) $3,500; Daily loss limit $2,250; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         }
       }
     },
     {
-      "row_id": 882,
+      "row_id": 29,
       "category": "futures",
       "size": 150000,
-      "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Flex",
-      "entry_price": 377,
-      "activation_fee": 0,
+      "type": "Direct",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Lightning Funded",
+      "entry_price": 796,
       "dd_type": "EOD",
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K $377 $226 / MONTH; $9,000 PROFIT TARGET; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "dd_usd": {
-          "quote": "150K $377 $226 / MONTH; $9,000 PROFIT TARGET; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "150K $377 $226 / MONTH; $9,000 PROFIT TARGET; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
-        }
-      }
-    },
-    {
-      "row_id": 878,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "TradingView / Tradovate",
-      "variant_name": "Day Soft",
-      "entry_price": 327,
-      "activation_fee": 0,
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "target_pct": 6,
-      "split_pct": 90,
-      "source_url": "https://uprofit.com/day-programs",
+      "dd_usd": 5250,
       "dll_usd": 3000,
+      "source_url": "https://tradeify.co/",
       "evidence": {
         "entry_price": {
-          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "activation_fee": {
-          "quote": "No activation fee",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 150K: list price $796; Instant Funding; Max Drawdown (EOD) $5,250; Daily loss limit $3,000; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dd_type": {
-          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 150K: list price $796; Instant Funding; Max Drawdown (EOD) $5,250; Daily loss limit $3,000; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dd_usd": {
-          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "target_pct": {
-          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
-        },
-        "split_pct": {
-          "quote": "Keep 90% of your profits.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 150K: list price $796; Instant Funding; Max Drawdown (EOD) $5,250; Daily loss limit $3,000; 5 Days payouts.",
+          "url": "https://tradeify.co/"
         },
         "dll_usd": {
-          "quote": "150K $327 $196 / MONTH; $9,000 PROFIT TARGET; $3,000 DAILY LOSS LIMIT; 50% CONSISTENCY; 9 CONTRACTS (MAX); $4,500 DRAWDOWN.",
-          "url": "https://uprofit.com/day-programs"
+          "quote": "Lightning 150K: list price $796; Instant Funding; Max Drawdown (EOD) $5,250; Daily loss limit $3,000; 5 Days payouts.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 734,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "entry_price": 191,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Inter Miami 10K No DLL: list price $191; $10,000; $600 Profit target; $500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Inter Miami 10K No DLL: list price $191; $10,000; $600 Profit target; $500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Inter Miami 10K No DLL: list price $191; $10,000; $600 Profit target; $500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Inter Miami 10K No DLL: list price $191; $10,000; $600 Profit target; $500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 675,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "entry_price": 113,
+      "dd_type": "Static",
+      "dd_usd": 500,
+      "target_pct": 6,
+      "dll_usd": 300,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Inter Miami 10K Soft DLL: list price $113; $10,000; $600 Profit target; $500 Static drawdown; Soft · $300 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Inter Miami 10K Soft DLL: list price $113; $10,000; $600 Profit target; $500 Static drawdown; Soft · $300 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Inter Miami 10K Soft DLL: list price $113; $10,000; $600 Profit target; $500 Static drawdown; Soft · $300 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Inter Miami 10K Soft DLL: list price $113; $10,000; $600 Profit target; $500 Static drawdown; Soft · $300 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Inter Miami 10K Soft DLL: list price $113; $10,000; $600 Profit target; $500 Static drawdown; Soft · $300 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 735,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "entry_price": 368,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Inter Miami 25K No DLL: list price $368; $25,000; $1,500 Profit target; $1,000 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Inter Miami 25K No DLL: list price $368; $25,000; $1,500 Profit target; $1,000 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Inter Miami 25K No DLL: list price $368; $25,000; $1,500 Profit target; $1,000 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Inter Miami 25K No DLL: list price $368; $25,000; $1,500 Profit target; $1,000 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 676,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "entry_price": 219,
+      "dd_type": "Static",
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "dll_usd": 600,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Inter Miami 25K Soft DLL: list price $219; $25,000; $1,500 Profit target; $1,000 Static drawdown; Soft · $600 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Inter Miami 25K Soft DLL: list price $219; $25,000; $1,500 Profit target; $1,000 Static drawdown; Soft · $600 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Inter Miami 25K Soft DLL: list price $219; $25,000; $1,500 Profit target; $1,000 Static drawdown; Soft · $600 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Inter Miami 25K Soft DLL: list price $219; $25,000; $1,500 Profit target; $1,000 Static drawdown; Soft · $600 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Inter Miami 25K Soft DLL: list price $219; $25,000; $1,500 Profit target; $1,000 Static drawdown; Soft · $600 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 736,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — No DLL",
+      "entry_price": 656,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Inter Miami 50K No DLL: list price $656; $50,000; $3,000 Profit target; $1,500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Inter Miami 50K No DLL: list price $656; $50,000; $3,000 Profit target; $1,500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Inter Miami 50K No DLL: list price $656; $50,000; $3,000 Profit target; $1,500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Inter Miami 50K No DLL: list price $656; $50,000; $3,000 Profit target; $1,500 Static drawdown; None Daily loss limit.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 677,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Inter Miami Evaluation — Soft DLL",
+      "entry_price": 393,
+      "dd_type": "Static",
+      "dd_usd": 1500,
+      "target_pct": 6,
+      "dll_usd": 900,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Inter Miami 50K Soft DLL: list price $393; $50,000; $3,000 Profit target; $1,500 Static drawdown; Soft · $900 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Inter Miami 50K Soft DLL: list price $393; $50,000; $3,000 Profit target; $1,500 Static drawdown; Soft · $900 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Inter Miami 50K Soft DLL: list price $393; $50,000; $3,000 Profit target; $1,500 Static drawdown; Soft · $900 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Inter Miami 50K Soft DLL: list price $393; $50,000; $3,000 Profit target; $1,500 Static drawdown; Soft · $900 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Inter Miami 50K Soft DLL: list price $393; $50,000; $3,000 Profit target; $1,500 Static drawdown; Soft · $900 Daily loss limit.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 710,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 109,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 1,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 17,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 109,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 1,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 22,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 109,
+      "dd_type": "EOD",
+      "dd_usd": 1000,
+      "target_pct": 1,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 25K: list price $109; Profit Target $1,500; Trailing Max Drawdown (EOD) $1,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 711,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 174,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 18,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 174,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 23,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 174,
+      "dd_type": "EOD",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 50K: list price $174; Profit Target $3,000; Trailing Max Drawdown (EOD) $2,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 708,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 265,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 19,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 265,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 24,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 265,
+      "dd_type": "EOD",
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 100K: list price $265; Profit Target $6,000; Trailing Max Drawdown (EOD) $3,000; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 709,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 369,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 20,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 369,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 25,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 369,
+      "dd_type": "EOD",
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 150K: list price $369; Profit Target $9,000; Trailing Max Drawdown (EOD) $4,500; Daily Loss Limit None; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 786,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 30% Consistency",
+      "entry_price": 525,
+      "dd_type": "EOD",
+      "dd_usd": 8000,
+      "target_pct": 4.666666666666667,
+      "dll_usd": 4000,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 21,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 40% Consistency",
+      "entry_price": 525,
+      "dd_type": "EOD",
+      "dd_usd": 8000,
+      "target_pct": 4.666666666666667,
+      "dll_usd": 4000,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        }
+      }
+    },
+    {
+      "row_id": 787,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate / Rithmic / WealthCharts",
+      "variant_name": "Select Evaluation — 50% Consistency Add-on",
+      "entry_price": 525,
+      "dd_type": "EOD",
+      "dd_usd": 8000,
+      "target_pct": 4.666666666666667,
+      "dll_usd": 4000,
+      "source_url": "https://tradeify.co/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_type": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dd_usd": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "dll_usd": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
+        },
+        "target_pct": {
+          "quote": "Select 300K: list price $525; Profit Target $14,000; Trailing Max Drawdown (EOD) $8,000; Daily Loss Limit $4,000; Consistency 30% 40% 50%.",
+          "url": "https://tradeify.co/"
         }
       }
     }
