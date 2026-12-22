@@ -1,1734 +1,897 @@
 {
   "role": "verifier",
-  "run_id": "20261222T084338-fxify",
-  "finished_at": "2026-12-22T09:27:40.282Z",
+  "run_id": "20261222T093346-hyrotrader",
+  "finished_at": "2026-12-22T09:45:00Z",
   "status": "partial",
-  "notes": "Total known programs: 64; programs written: 50; programs with verified entry_price: 50. Started_at: 2026-12-22T09:27:40.282Z; finished_at: 2026-12-22T09:27:40.282Z. Browser test: cua.getState() succeeded with Chrome browser id 1. Tools used: ChatGPT cloud browser/Browser Use only; Firecrawl and other methods were not used because the cloud browser succeeded. Official rendered pages opened: FXIFY homepage, one-phase, two-phase, three-phase, instant-funding pages, and the public FXIFY checkout configurator. All visible size selectors and program selectors were opened for One Phase Standard, Two Phase Classic/Standard/Pro, Three Phase, and Instant Funding Lite/Standard. Active promotion: FXIFY shows “HOLIDAY SALE: 30% OFF ALL PROGRAMS + FREE 90% SPLIT MERRY30”; entry_price uses the visible higher/list price, while the coupon price is retained only in evidence and discount_pct is omitted because it requires code MERRY30. Unresolved known rows: 635, 604, 625, 641, 612, 640, 610, 631, 647, 616 (Crypto Instant Funding and Crypto Standard (1 Step)); the public checkout exposed category names but the crypto configurations were not completed before delivery, so no crypto values are guessed. Instant Funding rows have confirmed prices from the public checkout but the visible checkout did not expose a complete drawdown/target block, so those condition fields are omitted. Evaluation-family conditions are taken from the visible family page; One Phase and 2-Phase Standard are visibly trailing and mapped to allowed Dynamic. No discontinued programs established. No searcher.json read. NO_PRICE_ROWS: 635, 604, 625, 641, 612, 640, 610, 631, 647, 616.",
+  "notes": "Started 2026-12-22T09:33:46Z; finished 2026-12-22T09:45:00Z. Total known programs: 23. Programs written: 23. Programs with verified entry_price: 23. Official cloud browser succeeded on first call (Chrome browser id 1); used rendered Browser Use pages only for the homepage/checkout configurator and trading-rules page. Opened all four current product families (Hyro Core, One-Step, Two-Step, Hyro Instant), every visible account-size selector, and the rules tabs for all four families. Checkout prices were read from https://www.hyrotrader.com/checkout/; drawdown definitions and family conditions from https://www.hyrotrader.com/trading-rules/. Platform is selectable after purchase; the public checkout says the trading platform is chosen during challenge setup, so rows retain the exact known platform label. Hyro Core is non-refundable; One-Step and Two-Step deposits are refunded with the first payout; Hyro Instant is non-refundable. No active automatic discount or coupon was shown. Two-Step has two scalar profit targets (10% Phase 1 and 5% Phase 2), so target_pct is omitted and the exact two-phase targets are recorded in evidence and notes. Hyro Instant has no profit target. The official rules page states daily drawdown is static, measured from equity at the start of the day, with a fixed percentage of initial balance and a 00:00 UTC reset; maximum loss is a fixed amount based on initial balance. Zero-Step is explicitly no longer sold and was not in known_programs; not added as a current program. No source conflicts. Recovery loop completed by re-opening the checkout, switching each family, re-reading all sizes, and switching to the rules page for family definitions. Remaining limitation: activation/reset/monthly fees are not separately labeled on the public configurator; only the challenge price and deposit/refund treatment are shown. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://fxify.com/",
+  "site_url": "https://www.hyrotrader.com/",
   "programs": [
     {
-      "row_id": 726,
-      "category": "forex",
-      "size": 5000,
+      "row_id": 653,
+      "category": "crypto",
+      "size": 2500,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "dd_type": "Static",
+      "entry_price": 9,
+      "dd_usd": 125,
+      "dll_usd": 75,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Core; Trading capital 2,500 USDT $9",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Core; Trading capital 2,500 USDT $9; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Core; Trading capital 2,500 USDT $9; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Core; Trading capital 2,500 USDT $9; Hyro Core rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Product: Hyro Core; Trading capital 2,500 USDT $9; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Core; Trading capital 2,500 USDT $9; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 656,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 169,
+      "dd_usd": 250,
       "dll_usd": 150,
-      "target_pct": 10,
-      "split_pct": 90,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $41.30 $59 For $5k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$5k One Phase: Profit Target 500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Product: Hyro Instant; Trading capital 5,000 USDT $169",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$5k One Phase: Profit Target 500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Product: Hyro Instant; Trading capital 5,000 USDT $169; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$5k One Phase: Profit Target 500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Product: Hyro Instant; Trading capital 5,000 USDT $169; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "target_pct": {
-          "quote": "$5k One Phase: Profit Target 500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
+        "dd_type": {
+          "quote": "Product: Hyro Instant; Trading capital 5,000 USDT $169; Hyro Instant rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "split_pct": {
-          "quote": "$5k One Phase: Profit Target 500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "Product: Hyro Instant; Trading capital 5,000 USDT $169; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 721,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $62.30 $89 For $10k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$10k One Phase: Profit Target 1000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$10k One Phase: Profit Target 1000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$10k One Phase: Profit Target 1000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$10k One Phase: Profit Target 1000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$10k One Phase: Profit Target 1000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 723,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 900,
-      "dll_usd": 450,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $83.30 $119 For $15k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$15k One Phase: Profit Target 1500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$15k One Phase: Profit Target 1500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$15k One Phase: Profit Target 1500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$15k One Phase: Profit Target 1500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$15k One Phase: Profit Target 1500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 702,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $139.30 $199 For $25k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$25k One Phase: Profit Target 2500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$25k One Phase: Profit Target 2500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$25k One Phase: Profit Target 2500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$25k One Phase: Profit Target 2500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$25k One Phase: Profit Target 2500 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 727,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $265.30 $379 For $50k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$50k One Phase: Profit Target 5000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$50k One Phase: Profit Target 5000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$50k One Phase: Profit Target 5000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$50k One Phase: Profit Target 5000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$50k One Phase: Profit Target 5000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 722,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $384.30 $549 For $100k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$100k One Phase: Profit Target 10000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$100k One Phase: Profit Target 10000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$100k One Phase: Profit Target 10000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$100k One Phase: Profit Target 10000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$100k One Phase: Profit Target 10000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 724,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 1049,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $734.30 $1,049 For $200k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$200k One Phase: Profit Target 20000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$200k One Phase: Profit Target 20000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$200k One Phase: Profit Target 20000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$200k One Phase: Profit Target 20000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$200k One Phase: Profit Target 20000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 725,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 2950,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 24000,
-      "dll_usd": 12000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $2065.00 $2,950 For $400k account",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "$400k One Phase: Profit Target 40000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "$400k One Phase: Profit Target 40000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "$400k One Phase: Profit Target 40000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "$400k One Phase: Profit Target 40000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "split_pct": {
-          "quote": "$400k One Phase: Profit Target 40000 10%; Daily Loss Limit 3%; Max Trailing Drawdown 6%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 638,
-      "category": "forex",
+      "row_id": 657,
+      "category": "crypto",
       "size": 5000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
       "dd_type": "Static",
-      "dd_usd": 500,
+      "entry_price": 19,
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Core; Trading capital 5,000 USDT $19",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Core; Trading capital 5,000 USDT $19; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Core; Trading capital 5,000 USDT $19; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Core; Trading capital 5,000 USDT $19; Hyro Core rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Product: Hyro Core; Trading capital 5,000 USDT $19; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Core; Trading capital 5,000 USDT $19; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 328,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 69,
+      "dd_usd": 400,
       "dll_usd": 200,
-      "target_pct": 5,
-      "split_pct": 100,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $41.30 $59 For $5k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$5k Two Phase - Classic: Profit Target $250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 5,000 USDT $69",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$5k Two Phase - Classic: Profit Target $250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 5,000 USDT $69; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$5k Two Phase - Classic: Profit Target $250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 5,000 USDT $69; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: One-Step; Trading capital 5,000 USDT $69; One-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$5k Two Phase - Classic: Profit Target $250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 5,000 USDT $69; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$5k Two Phase - Classic: Profit Target $250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 5,000 USDT $69; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 334,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 59,
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Two-Step; Trading capital 5,000 USDT $59",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Two-Step; Trading capital 5,000 USDT $59; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Two-Step; Trading capital 5,000 USDT $59; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Two-Step; Trading capital 5,000 USDT $59; Two-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Two-Step; Trading capital 5,000 USDT $59; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 607,
-      "category": "forex",
+      "row_id": 649,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 319,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Instant; Trading capital 10,000 USDT $319",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 10,000 USDT $319; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 10,000 USDT $319; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Instant; Trading capital 10,000 USDT $319; Hyro Instant rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Instant; Trading capital 10,000 USDT $319; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 650,
+      "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
       "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 400,
-      "target_pct": 5,
-      "split_pct": 100,
+      "entry_price": 39,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $62.30 $89 For $10k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$10k Two Phase - Classic: Profit Target $500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Hyro Core; Trading capital 10,000 USDT $39",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$10k Two Phase - Classic: Profit Target $500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Hyro Core; Trading capital 10,000 USDT $39; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$10k Two Phase - Classic: Profit Target $500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$10k Two Phase - Classic: Profit Target $500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$10k Two Phase - Classic: Profit Target $500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 618,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $83.30 $119 For $15k account",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Hyro Core; Trading capital 10,000 USDT $39; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_type": {
-          "quote": "$15k Two Phase - Classic: Profit Target $750 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$15k Two Phase - Classic: Profit Target $750 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$15k Two Phase - Classic: Profit Target $750 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Hyro Core; Trading capital 10,000 USDT $39; Hyro Core rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$15k Two Phase - Classic: Profit Target $750 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Hyro Core; Trading capital 10,000 USDT $39; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$15k Two Phase - Classic: Profit Target $750 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Hyro Core; Trading capital 10,000 USDT $39; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 628,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1000,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $139.30 $199 For $25k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$25k Two Phase - Classic: Profit Target $1,250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$25k Two Phase - Classic: Profit Target $1,250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$25k Two Phase - Classic: Profit Target $1,250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$25k Two Phase - Classic: Profit Target $1,250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$25k Two Phase - Classic: Profit Target $1,250 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 644,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 2000,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $265.30 $379 For $50k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$50k Two Phase - Classic: Profit Target $2,500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$50k Two Phase - Classic: Profit Target $2,500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$50k Two Phase - Classic: Profit Target $2,500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$50k Two Phase - Classic: Profit Target $2,500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$50k Two Phase - Classic: Profit Target $2,500 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 613,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 4000,
-      "target_pct": 5,
-      "split_pct": 100,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $384.30 $549 For $100k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$100k Two Phase - Classic: Profit Target $5,000 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$100k Two Phase - Classic: Profit Target $5,000 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$100k Two Phase - Classic: Profit Target $5,000 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$100k Two Phase - Classic: Profit Target $5,000 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$100k Two Phase - Classic: Profit Target $5,000 5%; Daily Loss Limit 4%; Max Static Drawdown 10%; Drawdown Type Static; Performance split up to 100%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 608,
-      "category": "forex",
+      "row_id": 329,
+      "category": "crypto",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
       "entry_price": 129,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Static",
       "dd_usd": 800,
       "dll_usd": 400,
-      "target_pct": 4,
       "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $90.30 $129 For $10k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$10k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 10,000 USDT $129",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$10k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 10,000 USDT $129; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$10k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 10,000 USDT $129; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: One-Step; Trading capital 10,000 USDT $129; One-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$10k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 10,000 USDT $129; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$10k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 10,000 USDT $129; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 335,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 119,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Two-Step; Trading capital 10,000 USDT $119",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Two-Step; Trading capital 10,000 USDT $119; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Two-Step; Trading capital 10,000 USDT $119; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Two-Step; Trading capital 10,000 USDT $119; Two-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Two-Step; Trading capital 10,000 USDT $119; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 629,
-      "category": "forex",
+      "row_id": 654,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 699,
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Instant; Trading capital 25,000 USDT $699",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 25,000 USDT $699; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 25,000 USDT $699; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Instant; Trading capital 25,000 USDT $699; Hyro Instant rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Instant; Trading capital 25,000 USDT $699; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 655,
+      "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 225,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
       "dd_type": "Static",
+      "entry_price": 99,
+      "dd_usd": 1250,
+      "dll_usd": 750,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Core; Trading capital 25,000 USDT $99",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Core; Trading capital 25,000 USDT $99; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Core; Trading capital 25,000 USDT $99; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Core; Trading capital 25,000 USDT $99; Hyro Core rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Product: Hyro Core; Trading capital 25,000 USDT $99; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Core; Trading capital 25,000 USDT $99; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 330,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 299,
       "dd_usd": 2000,
       "dll_usd": 1000,
-      "target_pct": 4,
       "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $157.50 $225 For $25k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$25k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 25,000 USDT $299",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$25k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 25,000 USDT $299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$25k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 25,000 USDT $299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: One-Step; Trading capital 25,000 USDT $299; One-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$25k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 25,000 USDT $299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$25k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 25,000 USDT $299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 336,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 249,
+      "dd_usd": 2500,
+      "dll_usd": 1250,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Two-Step; Trading capital 25,000 USDT $249",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Two-Step; Trading capital 25,000 USDT $249; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Two-Step; Trading capital 25,000 USDT $249; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Two-Step; Trading capital 25,000 USDT $249; Two-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Two-Step; Trading capital 25,000 USDT $249; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 645,
-      "category": "forex",
+      "row_id": 658,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 1399,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Instant; Trading capital 50,000 USDT $1,399",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 50,000 USDT $1,399; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 50,000 USDT $1,399; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Instant; Trading capital 50,000 USDT $1,399; Hyro Instant rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Instant; Trading capital 50,000 USDT $1,399; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 659,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 375,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
       "dd_type": "Static",
+      "entry_price": 189,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Core; Trading capital 50,000 USDT $189",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Core; Trading capital 50,000 USDT $189; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Core; Trading capital 50,000 USDT $189; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Core; Trading capital 50,000 USDT $189; Hyro Core rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Product: Hyro Core; Trading capital 50,000 USDT $189; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Core; Trading capital 50,000 USDT $189; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 331,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 499,
       "dd_usd": 4000,
       "dll_usd": 2000,
-      "target_pct": 4,
       "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $262.50 $375 For $50k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$50k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 50,000 USDT $499",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$50k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 50,000 USDT $499; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$50k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 50,000 USDT $499; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: One-Step; Trading capital 50,000 USDT $499; One-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$50k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 50,000 USDT $499; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$50k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 50,000 USDT $499; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 337,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 379,
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Two-Step; Trading capital 50,000 USDT $379",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Two-Step; Trading capital 50,000 USDT $379; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Two-Step; Trading capital 50,000 USDT $379; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Two-Step; Trading capital 50,000 USDT $379; Two-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Two-Step; Trading capital 50,000 USDT $379; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 614,
-      "category": "forex",
+      "row_id": 651,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "dd_type": "Static",
+      "entry_price": 2799,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Instant; Trading capital 100,000 USDT $2,799",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 100,000 USDT $2,799; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Instant; Trading capital 100,000 USDT $2,799; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Instant; Trading capital 100,000 USDT $2,799; Hyro Instant rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Instant; Trading capital 100,000 USDT $2,799; Hyro Instant: Max loss 5%; Daily loss 3%; Max loss per trade 2%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      }
+    },
+    {
+      "row_id": 652,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 599,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
       "dd_type": "Static",
+      "entry_price": 349,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Product: Hyro Core; Trading capital 100,000 USDT $349",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_usd": {
+          "quote": "Product: Hyro Core; Trading capital 100,000 USDT $349; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dll_usd": {
+          "quote": "Product: Hyro Core; Trading capital 100,000 USDT $349; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: Hyro Core; Trading capital 100,000 USDT $349; Hyro Core rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Product: Hyro Core; Trading capital 100,000 USDT $349; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "split_pct": {
+          "quote": "Product: Hyro Core; Trading capital 100,000 USDT $349; Hyro Core: Max loss 5%; Daily loss 3%; Evaluation profit target 10%; Profit split 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 332,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "dd_type": "Static",
+      "entry_price": 749,
       "dd_usd": 8000,
       "dll_usd": 4000,
-      "target_pct": 4,
       "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $419.30 $599 For $100k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$100k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 100,000 USDT $749",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$100k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 100,000 USDT $749; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$100k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 100,000 USDT $749; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
+        },
+        "dd_type": {
+          "quote": "Product: One-Step; Trading capital 100,000 USDT $749; One-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$100k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 100,000 USDT $749; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$100k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 100,000 USDT $749; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 620,
-      "category": "forex",
-      "size": 150000,
+      "row_id": 338,
+      "category": "crypto",
+      "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 849,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
       "dd_type": "Static",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "target_pct": 4,
+      "entry_price": 579,
+      "dd_usd": 10000,
+      "dll_usd": 5000,
       "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $594.30 $849 For $150k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$150k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Two-Step; Trading capital 100,000 USDT $579",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$150k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Two-Step; Trading capital 100,000 USDT $579; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$150k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Two-Step; Trading capital 100,000 USDT $579; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
-        "target_pct": {
-          "quote": "$150k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+        "dd_type": {
+          "quote": "Product: Two-Step; Trading capital 100,000 USDT $579; Two-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "split_pct": {
-          "quote": "$150k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: Two-Step; Trading capital 100,000 USDT $579; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     },
     {
-      "row_id": 621,
-      "category": "forex",
+      "row_id": 333,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 1099,
-      "source_url": "https://fxify.com/programs/two-phase/",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
       "dd_type": "Static",
+      "entry_price": 1299,
       "dd_usd": 16000,
       "dll_usd": 8000,
-      "target_pct": 4,
       "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $769.30 $1,099 For $200k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$200k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 200,000 USDT $1,299",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$200k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 200,000 USDT $1,299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$200k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$200k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$200k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 633,
-      "category": "forex",
-      "size": 250000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 1350,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "target_pct": 4,
-      "split_pct": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $945.00 $1,350 For $250k account",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 200,000 USDT $1,299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_type": {
-          "quote": "$250k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$250k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$250k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 200,000 USDT $1,299; One-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "$250k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 200,000 USDT $1,299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "split_pct": {
-          "quote": "$250k Two Phase - Pro: Profit Target 4%; Daily Loss Limit 4%; Max Loss Limit 8%; Drawdown Type Static; Performance split 80%",
-          "url": "https://fxify.com/programs/two-phase/"
+          "quote": "Product: One-Step; Trading capital 200,000 USDT $1,299; One-Step: Max loss 8%; Daily loss 4%; Evaluation profit target 10%; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
-      }
+      },
+      "target_pct": 10
     },
     {
-      "row_id": 391,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 500,
-      "dll_usd": 200,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $41.30 $59 For $5k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$5k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$5k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$5k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$5k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$5k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 392,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1000,
-      "dll_usd": 400,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $62.30 $89 For $10k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$10k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$10k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$10k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$10k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$10k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 393,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 600,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $83.30 $119 For $15k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$15k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$15k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$15k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$15k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$15k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 394,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "dll_usd": 1000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $139.30 $199 For $25k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$25k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$25k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$25k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$25k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$25k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 395,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "dll_usd": 2000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $265.30 $379 For $50k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$50k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$50k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$50k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$50k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$50k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 396,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 10000,
-      "dll_usd": 4000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $384.30 $549 For $100k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$100k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$100k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$100k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$100k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$100k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 397,
-      "category": "forex",
+      "row_id": 339,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 1049,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "dd_type": "Static",
+      "entry_price": 969,
       "dd_usd": 20000,
-      "dll_usd": 8000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $734.30 $1,049 For $200k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$200k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$200k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$200k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$200k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$200k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 398,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 2950,
-      "source_url": "https://fxify.com/programs/two-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 40000,
-      "dll_usd": 16000,
-      "target_pct": 10,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $2065.00 $2,950 For $400k account",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_type": {
-          "quote": "$400k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dd_usd": {
-          "quote": "$400k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "dll_usd": {
-          "quote": "$400k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "target_pct": {
-          "quote": "$400k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        },
-        "split_pct": {
-          "quote": "$400k Two Phase - Standard: Profit Target 10%; Daily Loss Limit 4%; Max Trailing Drawdown 10%; Drawdown Type Trailing; Performance split up to 90%",
-          "url": "https://fxify.com/programs/two-phase/"
-        }
-      }
-    },
-    {
-      "row_id": 639,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 39,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 250,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $27.30 $39 For $5k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$5k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$5k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$5k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$5k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$5k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 609,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 500,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $41.30 $59 For $10k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$10k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$10k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$10k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$10k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$10k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 619,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 79,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 750,
-      "dll_usd": 750,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $55.30 $79 For $15k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$15k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$15k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$15k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$15k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$15k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 630,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 149,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 1250,
-      "dll_usd": 1250,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $104.30 $149 For $25k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$25k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$25k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$25k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$25k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$25k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 646,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 249,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 2500,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $174.30 $249 For $50k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$50k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$50k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$50k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$50k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$50k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 615,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 399,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 5000,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $279.30 $399 For $100k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$100k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$100k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$100k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$100k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$100k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 622,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 799,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 10000,
       "dll_usd": 10000,
-      "target_pct": 5,
-      "split_pct": 90,
+      "split_pct": 80,
+      "source_url": "https://www.hyrotrader.com/checkout/",
       "evidence": {
         "entry_price": {
-          "quote": "With Code: MERRY30 $559.30 $799 For $200k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "$200k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Product: Two-Step; Trading capital 200,000 USDT $969",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_usd": {
-          "quote": "$200k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Product: Two-Step; Trading capital 200,000 USDT $969; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dll_usd": {
-          "quote": "$200k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$200k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "split_pct": {
-          "quote": "$200k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 634,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 1599,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 20000,
-      "dll_usd": 20000,
-      "target_pct": 5,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "With Code: MERRY30 $1119.30 $1,599 For $400k account",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Product: Two-Step; Trading capital 200,000 USDT $969; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         },
         "dd_type": {
-          "quote": "$400k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "$400k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "$400k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "$400k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Product: Two-Step; Trading capital 200,000 USDT $969; Two-Step rules: static daily drawdown measured from equity at the start of the day; maximum loss is a fixed amount based on initial balance.",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "split_pct": {
-          "quote": "$400k Three Phase: Profit Target 5%; Daily Loss Limit 5%; Max Drawdown 5%; Drawdown Type Static; Performance split up to 90%",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      }
-    },
-    {
-      "row_id": 623,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 19,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Lite - Instant Funding Lite; $2,500.00 $19.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 636,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 44,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Lite - Instant Funding Lite; $5,000.00 $44.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 605,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 89,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Lite - Instant Funding Lite; $10,000.00 $89.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 626,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 169,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Lite - Instant Funding Lite; $25,000.00 $169.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 642,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 289,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Lite - Instant Funding Lite; $50,000.00 $289.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 603,
-      "category": "forex",
-      "size": 1000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 69,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $1,000.00 $69.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 624,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 119,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $2,500.00 $119.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 637,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 229,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $5,000.00 $229.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 606,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 449,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $10,000.00 $449.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 627,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 899,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $25,000.00 $899.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 643,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 1749,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $50,000.00 $1749.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 792,
-      "category": "forex",
-      "size": 75000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 2499,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $75,000.00 $2499.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
-        }
-      }
-    },
-    {
-      "row_id": 791,
-      "category": "forex",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 4249,
-      "source_url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en",
-      "evidence": {
-        "entry_price": {
-          "quote": "Product Category Type Standard - Instant Funding Standard; $100,000.00 $4249.00",
-          "url": "https://trader.fxify.com/purchasechallenge?planID=658&lang=en"
+          "quote": "Product: Two-Step; Trading capital 200,000 USDT $969; Two-Step: Max loss 10%; Daily loss 5%; Profit target 10% in Phase 1 and 5% in Phase 2; Profit split Starts at 80%",
+          "url": "https://www.hyrotrader.com/checkout/"
         }
       }
     }
