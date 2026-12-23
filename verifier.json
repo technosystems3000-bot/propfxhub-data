@@ -1,703 +1,1446 @@
 {
   "role": "verifier",
-  "run_id": "20261223T141619-lucid-trading",
-  "finished_at": "2026-12-23T14:24:30Z",
-  "status": "ok",
-  "site_url": "https://lucidtrading.com/",
-  "notes": "Started 2026-12-23T14:16:19Z; finished 2026-12-23T14:24:30Z. Cloud-browser test getState succeeded (Chrome browser id 1); Browser Use was used for catalog discovery and rendered-page verification. Homepage pricing carousel was fully read with all four plan tabs: Pro, Flex, Daily, Direct; all four sizes 25K/50K/100K/150K were opened/read. Daily was checked in both Drawdown In Eval selector states (EOD and Intraday); the row with variant LucidDaily Evaluation uses EOD and the row with variant LucidDaily Evaluation (Intraday) uses Intraday. Direct has no 25K DLL (visible as NONE); 50K/100K/150K DLL values were read. Homepage states no monthly subscription or funded-account activation fees. Terms of Use (https://lucidtrading.com/terms-of-use/) was read for current purchase/promo and trading restrictions; no separate product/pricing pages were linked in the primary navigation. Catalog found: Pro Evaluation, Flex Evaluation, Daily Evaluation (EOD and Intraday variants), and Direct/Straight-to-Funded, each at 25K/50K/100K/150K = 20 known rows, all written with verified entry_price. Homepage displays automatic coupon-at-checkout prices and the active best-deal code VAULT; coupon discounts were not entered in discount_pct, and list prices were used for entry_price. Evaluation targets are shown as $1,250/$3,000/$6,000/$9,000 and were converted to 5% per size. Homepage visibly shows no split percentage; split_pct omitted. No source conflicts. Recovery loop: re-read homepage carousel and each plan tab/size; exact platform selector was not exposed on the primary pricing page, so platform values were copied only as the exact task-provided labels. Tools used for every family: cloud Chrome Browser Use on https://lucidtrading.com/; no higher-priority tool was skipped. No Firecrawl or other fallback used because the cloud browser succeeded. Remaining limitation: platform-specific pricing switches were not exposed on the public homepage; no unsupported platform-specific values were invented. Total known programs: 20; programs written: 20; programs with verified entry_price: 20. NO_PRICE_ROWS: none.",
+  "run_id": "20261223T150626-daytraders",
+  "status": "partial",
+  "finished_at": "2026-12-23T15:44:45.103Z",
+  "site_url": "https://daytraders.com/",
+  "notes": "Started 2026-12-23T15:06:26Z; finished 2026-12-23T15:44:45.103Z. Cloud-browser test getState succeeded (Chrome browser id 1); Browser Use was used on https://daytraders.com/ and the rendered pricing configurator. All visible account-type tabs EOD, Trail, Static, NEW Spark, Instant, and Live were opened. Size selectors 25K, 50K, the selector labelled 150K (rendered card 100K Static), and 300K (rendered card 150K Static) were opened; all visible platform selectors ArcTrader and Rithmic were opened for applicable families. The current rendered pricing cards show ArcTrader lower prices than Rithmic for EOD, Trail, Static, Live; Spark is ArcTrader-only; S2F prices were equal across both platforms. Homepage and card state visibly say a flat $5 activation fee. Evaluation cards visibly show 100% profit split on sim funded accounts; split_pct=100 is included only for Evaluation rows where this applies. No monthly fee or reset fee was visible. The promotional overlay offered a free 100% off demo account for ArcTrader; it is a demo promotion, not a paid-program discount, so discount_pct was omitted. The 100K Static rows were matched to the rendered 100K Static card despite the adjacent selector label being 150K; the rendered 150K Static card appeared under the adjacent 300K selector. No current 300K Static card was rendered. Known rows 948/949 were verified from the rendered 100K Static card. Official links reviewed/available from the primary site include /how-futures-funding-evaluations-work, /prop-firm-account-scaling-explained, /live-funded-trading, /payouts, and /privacy#terms; the public card itself supplied the exact pricing and condition values. No source conflicts. Recovery loop: re-read the homepage pricing section and re-opened every account-type family, visible size selector, and platform selector; no Firecrawl or fallback used because cloud browser succeeded. Total known programs: 39; programs written: 39; programs with verified entry_price: 39; unresolved row_ids: none. NO_PRICE_ROWS: none.",
   "programs": [
     {
-      "row_id": 112,
+      "row_id": 928,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "EOD",
       "dd_type": "EOD",
-      "entry_price": 117.43,
-      "reset_fee": 82,
+      "entry_price": 75,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
       "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "dll_usd": 800,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "25K PRO EVAL Profit Target $1,250 Daily Loss Limit $600 Max Loss Limit $1,000 Drawdown Type EOD ONE TIME FEE $117.43",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $75 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "25K PRO EVAL ... Reset Fee $82",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "25K EOD End-of-Day Drawdown $75 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "25K PRO EVAL ... Max Loss Limit $1,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $75 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dll_usd": {
-          "quote": "25K PRO EVAL ... Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $75 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "25K PRO EVAL Profit Target $1,250",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $75 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K EOD End-of-Day Drawdown $75 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 113,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 181.43,
-      "reset_fee": 127,
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K PRO EVAL Profit Target $3,000 Daily Loss Limit $1,200 Max Loss Limit $2,000 Drawdown Type EOD ONE TIME FEE $181.43",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "50K PRO EVAL ... Reset Fee $127",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "50K PRO EVAL ... Max Loss Limit $2,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "50K PRO EVAL ... Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "50K PRO EVAL Profit Target $3,000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 114,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 280.16,
-      "reset_fee": 196,
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K PRO EVAL Profit Target $6,000 Daily Loss Limit $1,800 Max Loss Limit $3,000 Drawdown Type EOD ONE TIME FEE $280.16",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "100K PRO EVAL ... Reset Fee $196",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "100K PRO EVAL ... Max Loss Limit $3,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "100K PRO EVAL ... Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "100K PRO EVAL Profit Target $6,000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 115,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "platforms listed in FAQ",
-      "variant_name": "LucidPro Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 375.96,
-      "reset_fee": 263,
-      "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K PRO EVAL Profit Target $9,000 Daily Loss Limit $2,700 Max Loss Limit $4,500 Drawdown Type EOD ONE TIME FEE $375.96",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "150K PRO EVAL ... Reset Fee $263",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "150K PRO EVAL ... Max Loss Limit $4,500 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "150K PRO EVAL ... Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "150K PRO EVAL Profit Target $9,000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 120,
+      "row_id": 929,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD",
       "dd_type": "EOD",
-      "entry_price": 77.43,
-      "reset_fee": 54,
+      "entry_price": 80,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
       "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "dll_usd": 800,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "25K FLEX EVAL Profit Target $1,250 Daily Loss Limit $600 Max Loss Limit $1,000 Drawdown Type EOD Consistency 40% ONE TIME FEE $77.43",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $80 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "25K FLEX EVAL ... Reset Fee $54",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "25K EOD End-of-Day Drawdown $80 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "25K FLEX EVAL ... Max Loss Limit $1,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $80 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dll_usd": {
-          "quote": "25K FLEX EVAL ... Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $80 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "25K FLEX EVAL Profit Target $1,250",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K EOD End-of-Day Drawdown $80 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K EOD End-of-Day Drawdown $80 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN $800 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 121,
+      "row_id": 930,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "EOD",
       "dd_type": "EOD",
-      "entry_price": 128.43,
-      "reset_fee": 89,
+      "entry_price": 100,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
       "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "dll_usd": 1250,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "50K FLEX EVAL Profit Target $3,000 Daily Loss Limit $1,200 Max Loss Limit $2,000 Drawdown Type EOD Consistency 40% ONE TIME FEE $128.43",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $100 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "50K FLEX EVAL ... Reset Fee $89",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "50K EOD End-of-Day Drawdown $100 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "50K FLEX EVAL ... Max Loss Limit $2,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $100 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dll_usd": {
-          "quote": "50K FLEX EVAL ... Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $100 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "50K FLEX EVAL Profit Target $3,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $100 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K EOD End-of-Day Drawdown $100 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 122,
+      "row_id": 931,
       "category": "futures",
-      "size": 100000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD",
       "dd_type": "EOD",
-      "entry_price": 221.46,
-      "reset_fee": 155,
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 105,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2000,
+      "dll_usd": 1250,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "100K FLEX EVAL Profit Target $6,000 Daily Loss Limit $1,800 Max Loss Limit $3,000 Drawdown Type EOD Consistency 40% ONE TIME FEE $221.46",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $105 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "100K FLEX EVAL ... Reset Fee $155",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "50K EOD End-of-Day Drawdown $105 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "100K FLEX EVAL ... Max Loss Limit $3,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $105 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dll_usd": {
-          "quote": "100K FLEX EVAL ... Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $105 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "100K FLEX EVAL Profit Target $6,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K EOD End-of-Day Drawdown $105 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K EOD End-of-Day Drawdown $105 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $1,250 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 123,
+      "row_id": 932,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidFlex Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "EOD",
       "dd_type": "EOD",
-      "entry_price": 332.69,
-      "reset_fee": 232,
-      "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 220,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 5.666666666666666,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "150K FLEX EVAL Profit Target $9,000 Daily Loss Limit $2,700 Max Loss Limit $4,500 Drawdown Type EOD Consistency 40% ONE TIME FEE $332.69",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K EOD End-of-Day Drawdown $220 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "150K FLEX EVAL ... Reset Fee $232",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "150K EOD End-of-Day Drawdown $220 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "150K FLEX EVAL ... Max Loss Limit $4,500 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K EOD End-of-Day Drawdown $220 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dll_usd": {
-          "quote": "150K FLEX EVAL ... Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K EOD End-of-Day Drawdown $220 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "150K FLEX EVAL Profit Target $9,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K EOD End-of-Day Drawdown $220 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K EOD End-of-Day Drawdown $220 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 124,
+      "row_id": 933,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD",
+      "dd_type": "EOD",
+      "entry_price": 225,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 5.666666666666666,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "150K EOD End-of-Day Drawdown $225 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K EOD End-of-Day Drawdown $225 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "150K EOD End-of-Day Drawdown $225 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "150K EOD End-of-Day Drawdown $225 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "150K EOD End-of-Day Drawdown $225 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K EOD End-of-Day Drawdown $225 /account Account Size $150,000 $4,000 TOTAL DRAWDOWN $2,000 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 934,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "EOD",
+      "dd_type": "EOD",
+      "entry_price": 395,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 6500,
+      "dll_usd": 3250,
+      "target_pct": 5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "300K EOD End-of-Day Drawdown $395 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "300K EOD End-of-Day Drawdown $395 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "300K EOD End-of-Day Drawdown $395 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "300K EOD End-of-Day Drawdown $395 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "300K EOD End-of-Day Drawdown $395 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "300K EOD End-of-Day Drawdown $395 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 935,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD",
+      "dd_type": "EOD",
+      "entry_price": 400,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 6500,
+      "dll_usd": 3250,
+      "target_pct": 5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "300K EOD End-of-Day Drawdown $400 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "300K EOD End-of-Day Drawdown $400 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "300K EOD End-of-Day Drawdown $400 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "300K EOD End-of-Day Drawdown $400 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "300K EOD End-of-Day Drawdown $400 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "300K EOD End-of-Day Drawdown $400 /account Account Size $300,000 $6,500 TOTAL DRAWDOWN $3,250 DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 936,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 90.29,
-      "reset_fee": 63,
-      "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "platform": "ArcTrader",
+      "variant_name": "Trail",
+      "dd_type": "Intraday",
+      "entry_price": 50,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1500,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "25K DAILY EVAL Profit Target $1,250 Max Loss Limit $1,000 Drawdown In Eval EOD Intraday Daily Loss Limit $600 ONE TIME PAYMENT $90.29",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $50 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "25K DAILY EVAL ... Reset Fee $63",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $50 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "25K DAILY EVAL ... Max Loss Limit $1,000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "25K DAILY EVAL ... Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $50 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "25K DAILY EVAL Profit Target $1,250",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $50 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $50 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 125,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 129.14,
-      "reset_fee": 90,
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K DAILY EVAL Profit Target $3,000 Max Loss Limit $2,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,200 ONE TIME PAYMENT $129.14",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "50K DAILY EVAL ... Reset Fee $90",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "50K DAILY EVAL ... Max Loss Limit $2,000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "50K DAILY EVAL ... Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "50K DAILY EVAL Profit Target $3,000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 126,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 208.86,
-      "reset_fee": 146,
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K DAILY EVAL Profit Target $6,000 Max Loss Limit $3,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,800 ONE TIME PAYMENT $208.86",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "100K DAILY EVAL ... Reset Fee $146",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "100K DAILY EVAL ... Max Loss Limit $3,000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "100K DAILY EVAL ... Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "100K DAILY EVAL Profit Target $6,000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 127,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation",
-      "dd_type": "EOD",
-      "entry_price": 297.44,
-      "reset_fee": 208,
-      "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K DAILY EVAL Profit Target $9,000 Max Loss Limit $4,500 Drawdown In Eval EOD Intraday Daily Loss Limit $2,700 ONE TIME PAYMENT $297.44",
-          "url": "https://lucidtrading.com/"
-        },
-        "reset_fee": {
-          "quote": "150K DAILY EVAL ... Reset Fee $208",
-          "url": "https://lucidtrading.com/"
-        },
-        "dd_usd": {
-          "quote": "150K DAILY EVAL ... Max Loss Limit $4,500",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "150K DAILY EVAL ... Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
-        },
-        "target_pct": {
-          "quote": "150K DAILY EVAL Profit Target $9,000",
-          "url": "https://lucidtrading.com/"
-        }
-      }
-    },
-    {
-      "row_id": 730,
+      "row_id": 937,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "platform": "Rithmic",
+      "variant_name": "Trail",
       "dd_type": "Intraday",
-      "entry_price": 90.29,
-      "reset_fee": 63,
-      "dd_usd": 1000,
-      "dll_usd": 600,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 55,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1500,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "25K DAILY EVAL Profit Target $1,250 Max Loss Limit $1,000 Drawdown In Eval EOD Intraday Daily Loss Limit $600 ONE TIME PAYMENT $90.29",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $55 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "25K DAILY EVAL ... Reset Fee $63",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $55 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "25K DAILY EVAL ... Max Loss Limit $1,000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "25K DAILY EVAL ... Daily Loss Limit $600",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $55 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "25K DAILY EVAL Profit Target $1,250",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $55 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K TRAIL Intraday Trailing Risk Limit $55 /account Account Size $25,000 $1,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 731,
+      "row_id": 938,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "platform": "ArcTrader",
+      "variant_name": "Trail",
       "dd_type": "Intraday",
-      "entry_price": 129.14,
-      "reset_fee": 90,
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 65,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2500,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "50K DAILY EVAL Profit Target $3,000 Max Loss Limit $2,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,200 ONE TIME PAYMENT $129.14",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $65 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "50K DAILY EVAL ... Reset Fee $90",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $65 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "50K DAILY EVAL ... Max Loss Limit $2,000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "50K DAILY EVAL ... Daily Loss Limit $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $65 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "50K DAILY EVAL Profit Target $3,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $65 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $65 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 728,
+      "row_id": 939,
       "category": "futures",
-      "size": 100000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "platform": "Rithmic",
+      "variant_name": "Trail",
       "dd_type": "Intraday",
-      "entry_price": 208.86,
-      "reset_fee": 146,
-      "dd_usd": 3000,
-      "dll_usd": 1800,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 70,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2500,
+      "target_pct": 6,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "100K DAILY EVAL Profit Target $6,000 Max Loss Limit $3,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,800 ONE TIME PAYMENT $208.86",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $70 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "100K DAILY EVAL ... Reset Fee $146",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $70 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "100K DAILY EVAL ... Max Loss Limit $3,000",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "100K DAILY EVAL ... Daily Loss Limit $1,800",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $70 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "100K DAILY EVAL Profit Target $6,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $70 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K TRAIL Intraday Trailing Risk Limit $70 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 729,
+      "row_id": 940,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "platform": "ArcTrader",
+      "variant_name": "Trail",
       "dd_type": "Intraday",
-      "entry_price": 297.44,
-      "reset_fee": 208,
+      "entry_price": 95,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
       "dd_usd": 4500,
-      "dll_usd": 2700,
-      "target_pct": 5,
-      "source_url": "https://lucidtrading.com/",
+      "target_pct": 5.666666666666666,
+      "split_pct": 100,
       "evidence": {
         "entry_price": {
-          "quote": "150K DAILY EVAL Profit Target $9,000 Max Loss Limit $4,500 Drawdown In Eval EOD Intraday Daily Loss Limit $2,700 ONE TIME PAYMENT $297.44",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $95 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
-        "reset_fee": {
-          "quote": "150K DAILY EVAL ... Reset Fee $208",
-          "url": "https://lucidtrading.com/"
+        "activation_fee": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $95 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "150K DAILY EVAL ... Max Loss Limit $4,500",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "150K DAILY EVAL ... Daily Loss Limit $2,700",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $95 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "target_pct": {
-          "quote": "150K DAILY EVAL Profit Target $9,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $95 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $95 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 116,
+      "row_id": 941,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Trail",
+      "dd_type": "Intraday",
+      "entry_price": 100,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 4500,
+      "target_pct": 5.666666666666666,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $100 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $100 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $100 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $100 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K TRAIL Intraday Trailing Risk Limit $100 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 942,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Trail",
+      "dd_type": "Intraday",
+      "entry_price": 135,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 7000,
+      "target_pct": 5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $135 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $135 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $135 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $135 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $135 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 943,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Trail",
+      "dd_type": "Intraday",
+      "entry_price": 140,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 7000,
+      "target_pct": 5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $140 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $140 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $140 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $140 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "300K TRAIL Intraday Trailing Risk Limit $140 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT $15,000 PROFIT TARGET DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 944,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 35,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 750,
+      "target_pct": 10,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Static Locked Drawdown. Never Moves $35 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "25K Static Locked Drawdown. Never Moves $35 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "25K Static Locked Drawdown. Never Moves $35 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "25K Static Locked Drawdown. Never Moves $35 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K Static Locked Drawdown. Never Moves $35 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 945,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 40,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 750,
+      "target_pct": 10,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Static Locked Drawdown. Never Moves $40 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "25K Static Locked Drawdown. Never Moves $40 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "25K Static Locked Drawdown. Never Moves $40 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "25K Static Locked Drawdown. Never Moves $40 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K Static Locked Drawdown. Never Moves $40 /account Account Size $25,000 $750 TOTAL DRAWDOWN $2,500 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 946,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 45,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1000,
+      "target_pct": 7.5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Static Locked Drawdown. Never Moves $45 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "50K Static Locked Drawdown. Never Moves $45 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "50K Static Locked Drawdown. Never Moves $45 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "50K Static Locked Drawdown. Never Moves $45 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K Static Locked Drawdown. Never Moves $45 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 947,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 50,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1000,
+      "target_pct": 7.5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Static Locked Drawdown. Never Moves $50 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "50K Static Locked Drawdown. Never Moves $50 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "50K Static Locked Drawdown. Never Moves $50 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "50K Static Locked Drawdown. Never Moves $50 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K Static Locked Drawdown. Never Moves $50 /account Account Size $50,000 $1,000 TOTAL DRAWDOWN $3,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 948,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 70,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1500,
+      "target_pct": 5.75,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Static Locked Drawdown. Never Moves $70 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "100K Static Locked Drawdown. Never Moves $70 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "100K Static Locked Drawdown. Never Moves $70 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "100K Static Locked Drawdown. Never Moves $70 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "100K Static Locked Drawdown. Never Moves $70 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 949,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 75,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1500,
+      "target_pct": 5.75,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "100K Static Locked Drawdown. Never Moves $75 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "100K Static Locked Drawdown. Never Moves $75 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "100K Static Locked Drawdown. Never Moves $75 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "100K Static Locked Drawdown. Never Moves $75 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "100K Static Locked Drawdown. Never Moves $75 /account Account Size $100,000 $1,500 TOTAL DRAWDOWN $5,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 950,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 85,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1750,
+      "target_pct": 4.5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Static Locked Drawdown. Never Moves $85 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K Static Locked Drawdown. Never Moves $85 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "150K Static Locked Drawdown. Never Moves $85 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "150K Static Locked Drawdown. Never Moves $85 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K Static Locked Drawdown. Never Moves $85 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 951,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Static",
+      "dd_type": "Static",
+      "entry_price": 90,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1750,
+      "target_pct": 4.5,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Static Locked Drawdown. Never Moves $90 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K Static Locked Drawdown. Never Moves $90 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "150K Static Locked Drawdown. Never Moves $90 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "150K Static Locked Drawdown. Never Moves $90 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K Static Locked Drawdown. Never Moves $90 /account Account Size $150,000 $1,750 TOTAL DRAWDOWN $6,750 PROFIT TARGET 2 Qualifying Days DRAWDOWN TYPE Static DAILY LOSS LIMIT NONE ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 952,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Spark",
+      "dd_type": "EOD",
+      "entry_price": 15,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 600,
+      "dll_usd": 400,
+      "target_pct": 6,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "25K Spark End-of-Day Drawdown. One Payout $15 /account Account Size $25,000 $600 TOTAL DRAWDOWN $400 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "25K Spark End-of-Day Drawdown. One Payout $15 /account Account Size $25,000 $600 TOTAL DRAWDOWN $400 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "25K Spark End-of-Day Drawdown. One Payout $15 /account Account Size $25,000 $600 TOTAL DRAWDOWN $400 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "25K Spark End-of-Day Drawdown. One Payout $15 /account Account Size $25,000 $600 TOTAL DRAWDOWN $400 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "25K Spark End-of-Day Drawdown. One Payout $15 /account Account Size $25,000 $600 TOTAL DRAWDOWN $400 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "25K Spark End-of-Day Drawdown. One Payout $15 /account Account Size $25,000 $600 TOTAL DRAWDOWN $400 DAILY LOSS LIMIT $1,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 953,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Spark",
+      "dd_type": "EOD",
+      "entry_price": 20,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 800,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "50K Spark End-of-Day Drawdown. One Payout $20 /account Account Size $50,000 $800 TOTAL DRAWDOWN $500 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "50K Spark End-of-Day Drawdown. One Payout $20 /account Account Size $50,000 $800 TOTAL DRAWDOWN $500 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "50K Spark End-of-Day Drawdown. One Payout $20 /account Account Size $50,000 $800 TOTAL DRAWDOWN $500 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "50K Spark End-of-Day Drawdown. One Payout $20 /account Account Size $50,000 $800 TOTAL DRAWDOWN $500 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "50K Spark End-of-Day Drawdown. One Payout $20 /account Account Size $50,000 $800 TOTAL DRAWDOWN $500 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "50K Spark End-of-Day Drawdown. One Payout $20 /account Account Size $50,000 $800 TOTAL DRAWDOWN $500 DAILY LOSS LIMIT $3,000 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 954,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Spark",
+      "dd_type": "EOD",
+      "entry_price": 25,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5.666666666666666,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "150K Spark End-of-Day Drawdown. One Payout $25 /account Account Size $150,000 $1,000 TOTAL DRAWDOWN $600 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K Spark End-of-Day Drawdown. One Payout $25 /account Account Size $150,000 $1,000 TOTAL DRAWDOWN $600 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "150K Spark End-of-Day Drawdown. One Payout $25 /account Account Size $150,000 $1,000 TOTAL DRAWDOWN $600 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "150K Spark End-of-Day Drawdown. One Payout $25 /account Account Size $150,000 $1,000 TOTAL DRAWDOWN $600 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "150K Spark End-of-Day Drawdown. One Payout $25 /account Account Size $150,000 $1,000 TOTAL DRAWDOWN $600 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "split_pct": {
+          "quote": "150K Spark End-of-Day Drawdown. One Payout $25 /account Account Size $150,000 $1,000 TOTAL DRAWDOWN $600 DAILY LOSS LIMIT $8,500 PROFIT TARGET DRAWDOWN TYPE EOD Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 955,
       "category": "futures",
       "size": 25000,
       "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
+      "platform": "ArcTrader",
+      "variant_name": "S2F",
       "dd_type": "EOD",
-      "entry_price": 329,
+      "entry_price": 222,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
       "dd_usd": 1000,
-      "source_url": "https://lucidtrading.com/",
       "evidence": {
         "entry_price": {
-          "quote": "25K DIRECT $329 $230.30 / One Time Payment Max Loss Limit $1,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K S2F Straight to Funded $222 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "25K S2F Straight to Funded $222 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "25K DIRECT ... Max Loss Limit $1,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "25K S2F Straight to Funded $222 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 117,
+      "row_id": 956,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "Rithmic",
+      "variant_name": "S2F",
+      "dd_type": "EOD",
+      "entry_price": 222,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 1000,
+      "evidence": {
+        "entry_price": {
+          "quote": "25K S2F Straight to Funded $222 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "25K S2F Straight to Funded $222 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "25K S2F Straight to Funded $222 /account Account Size $25,000 $1,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 957,
       "category": "futures",
       "size": 50000,
       "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
+      "platform": "ArcTrader",
+      "variant_name": "S2F",
       "dd_type": "EOD",
-      "entry_price": 515,
-      "dd_usd": 2000,
-      "dll_usd": 1200,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 342,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2500,
       "evidence": {
         "entry_price": {
-          "quote": "50K DIRECT $515 $360.50 / One Time Payment Max Loss Limit $2,000 Drawdown Type EOD DLL (Below Initial Trail) $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K S2F Straight to Funded $342 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "50K S2F Straight to Funded $342 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "50K DIRECT ... Max Loss Limit $2,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "50K DIRECT ... DLL (Below Initial Trail) $1,200",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K S2F Straight to Funded $342 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 118,
+      "row_id": 958,
       "category": "futures",
-      "size": 100000,
+      "size": 50000,
       "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
+      "platform": "Rithmic",
+      "variant_name": "S2F",
       "dd_type": "EOD",
-      "entry_price": 700,
-      "dd_usd": 3500,
-      "dll_usd": 2100,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 342,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2500,
       "evidence": {
         "entry_price": {
-          "quote": "100K DIRECT $700 $490.00 / One Time Payment Max Loss Limit $3,500 Drawdown Type EOD DLL (Below Initial Trail) $2,100",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K S2F Straight to Funded $342 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "50K S2F Straight to Funded $342 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "100K DIRECT ... Max Loss Limit $3,500 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
-        },
-        "dll_usd": {
-          "quote": "100K DIRECT ... DLL (Below Initial Trail) $2,100",
-          "url": "https://lucidtrading.com/"
+          "quote": "50K S2F Straight to Funded $342 /account Account Size $50,000 $2,500 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     },
     {
-      "row_id": 119,
+      "row_id": 959,
       "category": "futures",
       "size": 150000,
       "type": "Direct",
-      "platform": "platforms listed in official FAQ",
-      "variant_name": "LucidDirect / Straight-to-Funded",
+      "platform": "ArcTrader",
+      "variant_name": "S2F",
       "dd_type": "EOD",
-      "entry_price": 836,
-      "dd_usd": 5000,
-      "dll_usd": 3000,
-      "source_url": "https://lucidtrading.com/",
+      "entry_price": 495,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 6000,
       "evidence": {
         "entry_price": {
-          "quote": "150K DIRECT $836 $585.20 / One Time Payment Max Loss Limit $5,000 Drawdown Type EOD DLL (Below Initial Trail) $3,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K S2F Straight to Funded $495 /account Account Size $150,000 $6,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K S2F Straight to Funded $495 /account Account Size $150,000 $6,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dd_usd": {
-          "quote": "150K DIRECT ... Max Loss Limit $5,000 Drawdown Type EOD",
-          "url": "https://lucidtrading.com/"
+          "quote": "150K S2F Straight to Funded $495 /account Account Size $150,000 $6,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 960,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "Rithmic",
+      "variant_name": "S2F",
+      "dd_type": "EOD",
+      "entry_price": 495,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 6000,
+      "evidence": {
+        "entry_price": {
+          "quote": "150K S2F Straight to Funded $495 /account Account Size $150,000 $6,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "150K S2F Straight to Funded $495 /account Account Size $150,000 $6,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "150K S2F Straight to Funded $495 /account Account Size $150,000 $6,000 TOTAL DRAWDOWN NONE DAILY LOSS LIMIT DRAWDOWN TYPE EOD ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 961,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Core Live",
+      "dd_type": "Intraday",
+      "entry_price": 174,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Core Live Straight to Live $174 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "Core Live Straight to Live $174 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "Core Live Straight to Live $174 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         },
         "dll_usd": {
-          "quote": "150K DIRECT ... DLL (Below Initial Trail) $3,000",
-          "url": "https://lucidtrading.com/"
+          "quote": "Core Live Straight to Live $174 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "Core Live Straight to Live $174 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 962,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Core Live",
+      "dd_type": "Intraday",
+      "entry_price": 179,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Core Live Straight to Live $179 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "Core Live Straight to Live $179 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "Core Live Straight to Live $179 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "Core Live Straight to Live $179 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "Core Live Straight to Live $179 /account Account Size $50,000 $2,000 TOTAL DRAWDOWN $3,000 PROFIT TARGET $1,000 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 963,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Edge Live",
+      "dd_type": "Intraday",
+      "entry_price": 314,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 4500,
+      "dll_usd": 1750,
+      "target_pct": 5.666666666666666,
+      "evidence": {
+        "entry_price": {
+          "quote": "Edge Live Straight to Live $314 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "Edge Live Straight to Live $314 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "Edge Live Straight to Live $314 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "Edge Live Straight to Live $314 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "Edge Live Straight to Live $314 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 964,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Edge Live",
+      "dd_type": "Intraday",
+      "entry_price": 319,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 4500,
+      "dll_usd": 1750,
+      "target_pct": 5.666666666666666,
+      "evidence": {
+        "entry_price": {
+          "quote": "Edge Live Straight to Live $319 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "Edge Live Straight to Live $319 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "Edge Live Straight to Live $319 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "Edge Live Straight to Live $319 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "Edge Live Straight to Live $319 /account Account Size $150,000 $4,500 TOTAL DRAWDOWN $8,500 PROFIT TARGET $1,750 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 965,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "ArcTrader",
+      "variant_name": "Ultra Live",
+      "dd_type": "Intraday",
+      "entry_price": 444,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 7000,
+      "dll_usd": 3250,
+      "target_pct": 5,
+      "evidence": {
+        "entry_price": {
+          "quote": "Ultra Live Straight to Live $444 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "Ultra Live Straight to Live $444 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "Ultra Live Straight to Live $444 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "Ultra Live Straight to Live $444 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "Ultra Live Straight to Live $444 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        }
+      }
+    },
+    {
+      "row_id": 966,
+      "category": "futures",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Ultra Live",
+      "dd_type": "Intraday",
+      "entry_price": 449,
+      "activation_fee": 5,
+      "source_url": "https://daytraders.com/",
+      "dd_usd": 7000,
+      "dll_usd": 3250,
+      "target_pct": 5,
+      "evidence": {
+        "entry_price": {
+          "quote": "Ultra Live Straight to Live $449 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "activation_fee": {
+          "quote": "Ultra Live Straight to Live $449 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dd_usd": {
+          "quote": "Ultra Live Straight to Live $449 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "dll_usd": {
+          "quote": "Ultra Live Straight to Live $449 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
+        },
+        "target_pct": {
+          "quote": "Ultra Live Straight to Live $449 /account Account Size $300,000 $7,000 TOTAL DRAWDOWN $15,000 PROFIT TARGET $3,250 DAILY LOSS LIMIT DRAWDOWN TYPE Intraday Trailing ACTIVATION FEE $5",
+          "url": "https://daytraders.com/"
         }
       }
     }
