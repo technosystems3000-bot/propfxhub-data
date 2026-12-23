@@ -1,1883 +1,698 @@
 {
   "role": "verifier",
-  "run_id": "20261223T111136-fxify",
-  "finished_at": "2026-12-23T11:37:42.701Z",
-  "status": "partial",
-  "notes": "Total known programs: 64; programs written: 53; programs with verified entry_price: 53. Unresolved: 611 (Lightning, 10000); 632 (Lightning, 25000); 648 (Lightning, 50000); 792 (Instant Funding Standard, 75000); 791 (Instant Funding Standard, 100000); 617 (Lightning, 100000); 620 (2-Phase Pro, 150000); 621 (2-Phase Pro, 200000); 397 (2-Phase Standard, 200000); 633 (2-Phase Pro, 250000); 398 (2-Phase Standard, 400000). Lightning family was not present in the current official pricing catalog after homepage and program-page review. Instant Funding Standard 75K and 100K selectors were present on the official Instant Funding page, but the rendered price was not successfully exposed after selector attempts, so they remain unresolved. Two Phase product page exposed only 5K-100K, leaving larger known rows unresolved. No source conflicts. Active coupon/promotion: HOLIDAY SALE -30% OFF + FREE 90% SPLIT (excl. Instant lite), code MERRY30; NEW CUSTOMERS ONLY -35% OFF ONE STEP CHALLENGE, code ONESTEP35. Coupon discounts are not written to discount_pct. Tools: ChatGPT cloud browser/Browser Use succeeded (standalone getState); official FXIFY homepage and One Phase, Two Phase, Three Phase, Instant Funding and Crypto pages read, with selector/tab states reviewed; GitHub connector used for assignment and delivery. Recovery loop: official product pages and homepage pricing tabs/sizes revisited; unresolved rows retained without guessed values. Started at 2026-12-23T11:11:36Z UTC; finished at 2026-12-23T11:37:42.701Z UTC. NO_PRICE_ROWS: 611, 632, 648, 792, 791, 617, 620, 621, 397, 633, 398.",
-  "site_url": "https://fxify.com/",
+  "run_id": "20261223T121603-hyrotrader",
+  "finished_at": "2026-12-23T12:33:57.971Z",
+  "status": "ok",
+  "notes": "Total known programs: 23; programs written: 23; programs with verified entry_price: 23. Current official catalog on the homepage contains Hyro Core, One-Step, Two-Step and Hyro Instant; all known rows are covered. Exact rendered pricing selectors read: Hyro Core 2,500=$9, 5,000=$19, 10,000=$39, 25,000=$99, 50,000=$189, 100,000=$349; One-Step 5,000=$69, 10,000=$129, 25,000=$299, 50,000=$499, 100,000=$749, 200,000=$1,299; Two-Step 5,000=$59, 10,000=$119, 25,000=$249, 50,000=$379, 100,000=$579, 200,000=$969; Hyro Instant 5,000=$169, 10,000=$319, 25,000=$699, 50,000=$1,399, 100,000=$2,799. No entry-price discount or coupon was shown; One-Step and Two-Step deposits are refundable with first payout, while Core and Instant show no refund/non-refundable fee. dd_usd and dll_usd are exact calculations from the displayed account size and the official family percentages. dd_type omitted for all rows: the official pricing and trading-rules pages label daily drawdown/maximum loss but do not identify Static, Dynamic, EOD or Intraday. Two-Step has two distinct targets (10% then 5%), so target_pct omitted for those rows; One-Step and Core target_pct=10. Profit split is an exact 80% for Core; the other families state 80% up to 90%, so split_pct omitted. Official rules also show 40% per-day profit distribution for Core, One-Step and Two-Step, and no distribution for Instant. Tools: ChatGPT cloud browser/Browser Use succeeded (standalone getState); official HyroTrader homepage configurator and official trading-rules page used; GitHub connector used for assignment and delivery. Recovery/catalog selectors opened for all four product families and every visible size. No source conflicts. Started at 2026-12-23T12:16:03Z UTC; finished at 2026-12-23T12:33:57.971Z UTC. NO_PRICE_ROWS: none.",
+  "site_url": "https://www.hyrotrader.com/",
   "programs": [
     {
-      "row_id": 603,
-      "category": "forex",
-      "size": 1000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 69,
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "dd_type": "Dynamic",
-      "dd_usd": 80,
-      "dll_usd": 80,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $1k account | List price $69",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $1k account | List price $69",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $1k account | List price $69",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $1k account | List price $69",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 623,
-      "category": "forex",
+      "row_id": 653,
+      "category": "crypto",
       "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 19,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 100,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 9,
+      "dd_usd": 125,
       "dll_usd": 75,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $2.5k account | List price $19",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $2.5k account | List price $19",
-          "url": "https://fxify.com/"
+          "quote": "Hyro Core | Trading capital 2,500 USDT $9",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $2.5k account | List price $19",
-          "url": "https://fxify.com/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $2.5k account | List price $19",
-          "url": "https://fxify.com/"
-        }
-      }
-    },
-    {
-      "row_id": 624,
-      "category": "forex",
-      "size": 2500,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "dd_type": "Dynamic",
-      "dd_usd": 200,
-      "dll_usd": 200,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $2.5k account | List price $119",
-          "url": "https://fxify.com/programs/instant-funding/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
-        "dd_type": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $2.5k account | List price $119",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $2.5k account | List price $119",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $2.5k account | List price $119",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 635,
-      "category": "crypto",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 125,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $5k account | List price $125",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $5k account | List price $125",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $5k account | List price $125",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $5k account | List price $125",
-          "url": "https://fxify.com/programs/crypto/"
+        "target_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "split_pct": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $5k account | List price $125",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
+      "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 636,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 44,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 200,
-      "dll_usd": 150,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $5k account | List price $44",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $5k account | List price $44",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $5k account | List price $44",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $5k account | List price $44",
-          "url": "https://fxify.com/"
-        }
-      }
-    },
-    {
-      "row_id": 637,
-      "category": "forex",
-      "size": 5000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 229,
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 400,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $5k account | List price $229",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $5k account | List price $229",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $5k account | List price $229",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $5k account | List price $229",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 638,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 200,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 391,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 500,
-      "dll_usd": 200,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 639,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 39,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 250,
-      "dll_usd": 250,
-      "evidence": {
-        "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $39",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $39",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $39",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $39",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $5k account | List price $39",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 640,
+      "row_id": 656,
       "category": "crypto",
       "size": 5000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $5k account | List price $59",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $5k account | List price $59",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $5k account | List price $59",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $5k account | List price $59",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $5k account | List price $59",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      },
-      "target_pct": 9
-    },
-    {
-      "row_id": 726,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 300,
-      "dll_usd": 150,
-      "evidence": {
-        "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $5k account | List price $59",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 604,
-      "category": "crypto",
-      "size": 10000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 250,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $10k account | List price $250",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $10k account | List price $250",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $10k account | List price $250",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $10k account | List price $250",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $10k account | List price $250",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      },
-      "split_pct": 80
-    },
-    {
-      "row_id": 605,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 400,
-      "dll_usd": 300,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        }
-      }
-    },
-    {
-      "row_id": 606,
-      "category": "forex",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 449,
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "dd_type": "Dynamic",
-      "dd_usd": 800,
-      "dll_usd": 800,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $10k account | List price $449",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $10k account | List price $449",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $10k account | List price $449",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $10k account | List price $449",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 607,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 1000,
-      "dll_usd": 400,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 608,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 129,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 800,
-      "dll_usd": 400,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $10k account | List price $129",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $10k account | List price $129",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $10k account | List price $129",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $10k account | List price $129",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $10k account | List price $129",
-          "url": "https://fxify.com/"
-        },
-        "split_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $10k account | List price $129",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 4,
-      "split_pct": 80
-    },
-    {
-      "row_id": 392,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1000,
-      "dll_usd": 400,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 609,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 59,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "dll_usd": 500,
-      "evidence": {
-        "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $59",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $59",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $59",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $59",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $10k account | List price $59",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 610,
-      "category": "crypto",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 99,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $10k account | List price $99",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $10k account | List price $99",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $10k account | List price $99",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $10k account | List price $99",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $10k account | List price $99",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      },
-      "target_pct": 9
-    },
-    {
-      "row_id": 721,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 89,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "evidence": {
-        "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $10k account | List price $89",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 618,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 1500,
-      "dll_usd": 600,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 393,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 600,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 619,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 79,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 750,
-      "dll_usd": 750,
-      "evidence": {
-        "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $79",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $79",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $79",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $79",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $15k account | List price $79",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 723,
-      "category": "forex",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 119,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 900,
-      "dll_usd": 450,
-      "evidence": {
-        "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $15k account | List price $119",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 625,
-      "category": "crypto",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 525,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $25k account | List price $525",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $25k account | List price $525",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $25k account | List price $525",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $25k account | List price $525",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "split_pct": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $25k account | List price $525",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      },
-      "split_pct": 80
-    },
-    {
-      "row_id": 626,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
       "entry_price": 169,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Hyro Instant | Trading capital 5,000 USDT $169",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      }
+    },
+    {
+      "row_id": 657,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 19,
+      "dd_usd": 250,
+      "dll_usd": 150,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Hyro Core | Trading capital 5,000 USDT $19",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      },
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 328,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 69,
+      "dd_usd": 400,
+      "dll_usd": 200,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-Step | Trading capital 5,000 USDT $69",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 334,
+      "category": "crypto",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 59,
+      "dd_usd": 500,
+      "dll_usd": 250,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Two-Step | Trading capital 5,000 USDT $59",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      }
+    },
+    {
+      "row_id": 649,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 319,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Hyro Instant | Trading capital 10,000 USDT $319",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      }
+    },
+    {
+      "row_id": 650,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 39,
+      "dd_usd": 500,
+      "dll_usd": 300,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Hyro Core | Trading capital 10,000 USDT $39",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      },
+      "target_pct": 10,
+      "split_pct": 80
+    },
+    {
+      "row_id": 329,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 129,
+      "dd_usd": 800,
+      "dll_usd": 400,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "One-Step | Trading capital 10,000 USDT $129",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      },
+      "target_pct": 10
+    },
+    {
+      "row_id": 335,
+      "category": "crypto",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 119,
       "dd_usd": 1000,
-      "dll_usd": 750,
+      "dll_usd": 500,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $25k account | List price $169",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $25k account | List price $169",
-          "url": "https://fxify.com/"
+          "quote": "Two-Step | Trading capital 10,000 USDT $119",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $25k account | List price $169",
-          "url": "https://fxify.com/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $25k account | List price $169",
-          "url": "https://fxify.com/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       }
     },
     {
-      "row_id": 627,
-      "category": "forex",
+      "row_id": 654,
+      "category": "crypto",
       "size": 25000,
       "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 899,
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "dll_usd": 2000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $25k account | List price $899",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $25k account | List price $899",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $25k account | List price $899",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $25k account | List price $899",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 628,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 2500,
-      "dll_usd": 1000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 629,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 225,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $25k account | List price $225",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $25k account | List price $225",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $25k account | List price $225",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $25k account | List price $225",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $25k account | List price $225",
-          "url": "https://fxify.com/"
-        },
-        "split_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $25k account | List price $225",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 4,
-      "split_pct": 80
-    },
-    {
-      "row_id": 394,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 2500,
-      "dll_usd": 1000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 630,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 149,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 699,
       "dd_usd": 1250,
-      "dll_usd": 1250,
+      "dll_usd": 750,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $149",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $149",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Hyro Instant | Trading capital 25,000 USDT $699",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $149",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $149",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $25k account | List price $149",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
-      },
-      "target_pct": 5
+      }
     },
     {
-      "row_id": 631,
+      "row_id": 655,
       "category": "crypto",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 249,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 99,
+      "dd_usd": 1250,
       "dll_usd": 750,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $25k account | List price $249",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $25k account | List price $249",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core | Trading capital 25,000 USDT $99",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $25k account | List price $249",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $25k account | List price $249",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $25k account | List price $249",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      },
-      "target_pct": 9
-    },
-    {
-      "row_id": 702,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 199,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "evidence": {
-        "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $25k account | List price $199",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 641,
-      "category": "crypto",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 999,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $50k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $50k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $50k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $50k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "split_pct": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $50k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
+      "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 642,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Lite",
-      "entry_price": 289,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
+      "row_id": 330,
+      "category": "crypto",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 299,
       "dd_usd": 2000,
-      "dll_usd": 1500,
+      "dll_usd": 1000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $50k account | List price $289",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $50k account | List price $289",
-          "url": "https://fxify.com/"
+          "quote": "One-Step | Trading capital 25,000 USDT $299",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $50k account | List price $289",
-          "url": "https://fxify.com/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Instant Funding - Lite, 0 steps | Profit target - | Daily Loss Limit 3% | Max Trailing Drawdown 4% | Drawdown Type Trailing | Consistency 20% | Minimum Trading Day 5 trading days | Platform MT5, DXTrade or TradingView | $50k account | List price $289",
-          "url": "https://fxify.com/"
-        }
-      }
-    },
-    {
-      "row_id": 643,
-      "category": "forex",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "Instant Funding Standard",
-      "entry_price": 1749,
-      "source_url": "https://fxify.com/programs/instant-funding/",
-      "dd_type": "Dynamic",
-      "dd_usd": 4000,
-      "dll_usd": 4000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $50k account | List price $1749",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_type": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $50k account | List price $1749",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dd_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $50k account | List price $1749",
-          "url": "https://fxify.com/programs/instant-funding/"
-        },
-        "dll_usd": {
-          "quote": "Instant Funding - Standard, 0 steps | With Code: MERRY30 | Profit Target - | Daily Loss Limit 8% | Max Trailing Drawdown 8% | Drawdown Type Trailing | Platform MT5, DXTrade or TradingView | $50k account | List price $1749",
-          "url": "https://fxify.com/programs/instant-funding/"
-        }
-      }
-    },
-    {
-      "row_id": 644,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 2000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 645,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 375,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 4000,
-      "dll_usd": 2000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $50k account | List price $375",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $50k account | List price $375",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $50k account | List price $375",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $50k account | List price $375",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $50k account | List price $375",
-          "url": "https://fxify.com/"
-        },
-        "split_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $50k account | List price $375",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 4,
-      "split_pct": 80
-    },
-    {
-      "row_id": 395,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "dll_usd": 2000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
       "target_pct": 10
     },
     {
-      "row_id": 646,
-      "category": "forex",
-      "size": 50000,
+      "row_id": 336,
+      "category": "crypto",
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
       "entry_price": 249,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
       "dd_usd": 2500,
-      "dll_usd": 2500,
+      "dll_usd": 1250,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $249",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $249",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step | Trading capital 25,000 USDT $249",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $249",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $249",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $50k account | List price $249",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
-      },
-      "target_pct": 5
+      }
     },
     {
-      "row_id": 647,
+      "row_id": 658,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 1399,
+      "dd_usd": 2500,
+      "dll_usd": 1500,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Hyro Instant | Trading capital 50,000 USDT $1399",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      }
+    },
+    {
+      "row_id": 659,
       "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 499,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 189,
+      "dd_usd": 2500,
       "dll_usd": 1500,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $50k account | List price $499",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $50k account | List price $499",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core | Trading capital 50,000 USDT $189",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $50k account | List price $499",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $50k account | List price $499",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $50k account | List price $499",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "split_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
-      "target_pct": 9
+      "target_pct": 10,
+      "split_pct": 80
     },
     {
-      "row_id": 727,
-      "category": "forex",
+      "row_id": 331,
+      "category": "crypto",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 379,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 499,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step | Trading capital 50,000 USDT $499",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $50k account | List price $379",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
       "target_pct": 10
     },
     {
-      "row_id": 612,
+      "row_id": 337,
+      "category": "crypto",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 379,
+      "dd_usd": 5000,
+      "dll_usd": 2500,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Two-Step | Trading capital 50,000 USDT $379",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      }
+    },
+    {
+      "row_id": 651,
       "category": "crypto",
       "size": 100000,
       "type": "Direct",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Instant Funding",
-      "entry_price": 1999,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Instant",
+      "entry_price": 2799,
+      "dd_usd": 5000,
       "dll_usd": 3000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $100k account | List price $1999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $100k account | List price $1999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant | Trading capital 100,000 USDT $2799",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $100k account | List price $1999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $100k account | List price $1999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Instant — Daily drawdown 3%; Maximum loss 5%; Max loss per trade 2%; Profit split 80%, up to 90%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        }
+      }
+    },
+    {
+      "row_id": 652,
+      "category": "crypto",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "HyroTrader platform",
+      "variant_name": "Hyro Core",
+      "entry_price": 349,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "source_url": "https://www.hyrotrader.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Hyro Core | Trading capital 100,000 USDT $349",
+          "url": "https://www.hyrotrader.com/"
+        },
+        "dd_usd": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "dll_usd": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
+        },
+        "target_pct": {
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "split_pct": {
-          "quote": "Crypto Instant Funding | Profit Split 80% bi-weekly | Daily Drawdown 3% | Max Trailing Drawdown 6% | Consistency Rule 25% | Platform DXTrade | $100k account | List price $1999",
-          "url": "https://fxify.com/programs/crypto/"
+          "quote": "Hyro Core — Daily drawdown 3%; Maximum loss 5%; Profit target 10%; Profit split 80%; Deposit or fee: No refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
+      "target_pct": 10,
       "split_pct": 80
     },
     {
-      "row_id": 613,
-      "category": "forex",
+      "row_id": 332,
+      "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Classic",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
-      "dd_usd": 10000,
-      "dll_usd": 4000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Classic, 2 steps | Profit Target 5% | Daily Loss Limit 4% | Max Static Drawdown 10% | Drawdown Type Static | Minimum trading days 4 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 614,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "2-Phase Pro",
-      "entry_price": 599,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Static",
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 749,
       "dd_usd": 8000,
       "dll_usd": 4000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $100k account | List price $599",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $100k account | List price $599",
-          "url": "https://fxify.com/"
+          "quote": "One-Step | Trading capital 100,000 USDT $749",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $100k account | List price $599",
-          "url": "https://fxify.com/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $100k account | List price $599",
-          "url": "https://fxify.com/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $100k account | List price $599",
-          "url": "https://fxify.com/"
-        },
-        "split_pct": {
-          "quote": "Two Phase - Pro, 2 steps | Profit Target 4% | Daily Loss Limit 4% | Max Loss Limit 8% | Drawdown Type Static | Performance split 80% | Platform MT5, DXTrade or TradingView | $100k account | List price $599",
-          "url": "https://fxify.com/"
-        }
-      },
-      "target_pct": 4,
-      "split_pct": 80
-    },
-    {
-      "row_id": 396,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "DXtrade",
-      "variant_name": "2-Phase Standard",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/",
-      "dd_type": "Dynamic",
-      "dd_usd": 10000,
-      "dll_usd": 4000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "dd_type": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "dd_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "dll_usd": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
-        },
-        "target_pct": {
-          "quote": "Two Phase - Standard, 2 steps | Profit Target 10% | Daily Loss Limit 4% | Max Trailing Drawdown 10% | Drawdown Type Trailing | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
       "target_pct": 10
     },
     {
-      "row_id": 615,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 399,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "dll_usd": 5000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $399",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $399",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $399",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $399",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $100k account | List price $399",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 616,
+      "row_id": 338,
       "category": "crypto",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "DXTrade",
-      "variant_name": "Crypto Standard (1 Step)",
-      "entry_price": 999,
-      "source_url": "https://fxify.com/programs/crypto/",
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "evidence": {
-        "entry_price": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $100k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_type": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $100k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dd_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $100k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "dll_usd": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $100k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        },
-        "target_pct": {
-          "quote": "Crypto Standard (1 Step) | Profit Split 80% bi-weekly or 100% monthly | Min Trading Days Eval 4 Days | Profit Target 9% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Platform DXTrade | $100k account | List price $999",
-          "url": "https://fxify.com/programs/crypto/"
-        }
-      },
-      "target_pct": 9
-    },
-    {
-      "row_id": 722,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 549,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 6000,
-      "dll_usd": 3000,
-      "evidence": {
-        "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $100k account | List price $549",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 622,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 799,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 579,
       "dd_usd": 10000,
-      "dll_usd": 10000,
+      "dll_usd": 5000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $200k account | List price $799",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $200k account | List price $799",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step | Trading capital 100,000 USDT $579",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $200k account | List price $799",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $200k account | List price $799",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $200k account | List price $799",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
-      },
-      "target_pct": 5
+      }
     },
     {
-      "row_id": 724,
-      "category": "forex",
+      "row_id": 333,
+      "category": "crypto",
       "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 1049,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 12000,
-      "dll_usd": 6000,
+      "platform": "HyroTrader platform",
+      "variant_name": "One-Step",
+      "entry_price": 1299,
+      "dd_usd": 16000,
+      "dll_usd": 8000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $200k account | List price $1049",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $200k account | List price $1049",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step | Trading capital 200,000 USDT $1299",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $200k account | List price $1049",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $200k account | List price $1049",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $200k account | List price $1049",
-          "url": "https://fxify.com/programs/one-phase/"
+          "quote": "One-Step — Daily drawdown 4%; Maximum loss 8%; Profit target 10%; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
       },
       "target_pct": 10
     },
     {
-      "row_id": 634,
-      "category": "forex",
-      "size": 400000,
+      "row_id": 339,
+      "category": "crypto",
+      "size": 200000,
       "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "3-Phase",
-      "entry_price": 1599,
-      "source_url": "https://fxify.com/programs/three-phase-challenge/",
-      "dd_type": "Static",
+      "platform": "HyroTrader platform",
+      "variant_name": "Two-Step",
+      "entry_price": 969,
       "dd_usd": 20000,
-      "dll_usd": 20000,
+      "dll_usd": 10000,
+      "source_url": "https://www.hyrotrader.com/",
       "evidence": {
         "entry_price": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $400k account | List price $1599",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "dd_type": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $400k account | List price $1599",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step | Trading capital 200,000 USDT $969",
+          "url": "https://www.hyrotrader.com/"
         },
         "dd_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $400k account | List price $1599",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         },
         "dll_usd": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $400k account | List price $1599",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
-        },
-        "target_pct": {
-          "quote": "Three Phase, 3 steps | Profit Target 5% | Daily Loss Limit 5% | Max Drawdown 5% | Drawdown Type Static | Minimum trading days 5 days | Platform MT5, DXTrade or TradingView | $400k account | List price $1599",
-          "url": "https://fxify.com/programs/three-phase-challenge/"
+          "quote": "Two-Step — Daily drawdown 5%; Maximum loss 10%; Profit target 10% in Step 1 and 5% in Step 2; Profit split 80%, up to 90%; Deposit or fee: Refund",
+          "url": "https://www.hyrotrader.com/trading-rules/"
         }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 725,
-      "category": "forex",
-      "size": 400000,
-      "type": "Evaluation",
-      "platform": "MT5, DXTrade or TradingView",
-      "variant_name": "One Phase Standard",
-      "entry_price": 2950,
-      "source_url": "https://fxify.com/programs/one-phase/",
-      "dd_type": "Dynamic",
-      "dd_usd": 24000,
-      "dll_usd": 12000,
-      "evidence": {
-        "entry_price": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $400k account | List price $2950",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_type": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $400k account | List price $2950",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dd_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $400k account | List price $2950",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "dll_usd": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $400k account | List price $2950",
-          "url": "https://fxify.com/programs/one-phase/"
-        },
-        "target_pct": {
-          "quote": "One Phase, 1 step | Profit Target 10% | Daily Loss Limit 3% | Max Trailing Drawdown 6% | Drawdown Type Trailing | Minimum trading days 5 Days | Platform MT5, DXTrade or TradingView | $400k account | List price $2950",
-          "url": "https://fxify.com/programs/one-phase/"
-        }
-      },
-      "target_pct": 10
+      }
     }
   ]
 }
