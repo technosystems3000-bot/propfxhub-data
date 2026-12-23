@@ -1,583 +1,503 @@
 {
   "role": "searcher",
-  "run_id": "20261222T233510-elite-trader-funding",
-  "finished_at": "2026-12-23T00:00:45.114Z",
+  "run_id": "20261223T003520-tradeday",
+  "finished_at": "2026-12-23T01:06:00.284Z",
   "status": "ok",
-  "notes": "Started at 2026-12-22T23:35:10Z; finished UTC. Total known programs: 12. Programs written with verified prices: 12. Newly discovered current configurations written: Fast Track 10K End of Day and Fast Track 10K Static (2). The official cloud browser test call succeeded; https://elitetraderfunding.app/ rendered normally. Catalog and matrix checked on /evaluations: 1 Step (50K/100K/150K), Static (10K/25K/50K), End of Day (50K/100K), Diamond Hands (100K), Direct to Funded (10K/50K/100K), and Fast Track (10K End of Day/Static). Browser pages opened: homepage, /evaluations, /1-step-evaluation, /static-drawdown, /end-of-day-evaluation, /diamond-hands-evaluation, /direct-to-funded, /fast-track-evaluation, and /blog. Official pages showed no automatic discount; coupon codes may lower checkout prices but no active code/date was displayed, so discount_pct omitted. Evaluation activation is shown as '$87 monthly or' a size-specific one-time fee; because the schema has one numeric activation_fee and the page offers two explicit variants, it is omitted rather than choosing a variant. Evaluation reset is $47 where shown. Direct to Funded explicitly shows no activation fee and no monthly charge; Direct activation_fee is 0. Platform strings for known rows preserved exactly from tasks.json. 1-Step live trailing is mapped to allowed dd_type Dynamic; End of Day and Diamond Hands to EOD. Conditions and payout rules are from the same official plan pages: standard evaluations have 5 trading-day minimum, Fast Track 3 days/10 calendar days, and standard plans use up to 100% sim split; non-field restrictions include no overnight/weekend holds except Diamond Hands and Direct to Funded, Fast Track consistency 40% to pass/30% at payout. Tools used: cloud browser for all official rendered pages; GitHub connector for task read, delivery, and read-back. Firecrawl was not used because the cloud browser rendered all required pages. Help Center/docs were not used as evidence because forbidden. Source conflicts: none observed. Remaining limitation: activation-fee variant choice is intentionally omitted from evaluation rows; no price rows unresolved. NO_PRICE_ROWS: none.",
+  "notes": "Started at 2026-12-23T00:35:20Z; finished UTC. Total known programs: 12. Programs written with verified entry_price: 12. The official cloud browser test succeeded and rendered https://www.tradeday.com/. Opened the homepage pricing configurator and checked every family/size: Quick Pay Intraday (25K/50K/100K/150K), Quick Pay End of Day (25K/50K/100K/150K), and Fast Pass End of Day (25K/50K/100K/150K). Switched the platform selector from Tradovate/NinjaTrader to Rithmic and verified the same visible pricing/conditions for the Rithmic EOD variants. The prices recorded are the higher list prices shown beside the current discounted prices, per the task rule: Quick Pay Intraday $99/$124/$248/$398; Quick Pay EOD $124/$174/$298/$440; Fast Pass EOD $173/$248/$498/$725. Current promotion: banner says '60% off + no activation fee', code SALE60, with a live countdown but no fixed expiry date displayed. Because the discount requires a code, discount_pct is omitted. Current cards explicitly say 'No activation fee', so activation_fee is 0; no separate reset or monthly fee was visibly labeled in the pricing cards. Quick Pay cards show 30% consistency and 5 minimum trading days; Fast Pass cards show 45% consistency and 3 minimum trading days. The homepage states up to 90% profit split. Intraday drawdown is labeled 'calculated Intraday'; EOD drawdown is labeled 'calculated End of Day'. Tools used: cloud browser for all official rendered pages; GitHub connector for task read, delivery, and read-back. Firecrawl was not used because the browser rendered all required configurations. Help Center/Freshdesk was not opened because forbidden by the task. Source conflicts: none observed. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://elitetraderfunding.app/",
+  "site_url": "https://www.tradeday.com/",
   "programs": [
     {
-      "row_id": 904,
-      "category": "futures",
-      "size": 10000,
-      "type": "Direct",
-      "variant_name": "Direct to Funded",
-      "dd_type": "EOD",
-      "entry_price": 357,
-      "activation_fee": 0,
-      "reset_fee": 200,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/direct-to-funded",
-      "evidence": {
-        "entry_price": {
-          "quote": "10K Mini Inferno $357 One-time None $200",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "dd_type": {
-          "quote": "10K Mini Inferno Drawdown $1,500 end-of-day trailing",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "dd_usd": {
-          "quote": "10K Mini Inferno Drawdown $1,500 end-of-day trailing",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "split_pct": {
-          "quote": "Direct to Funded Profit split Up to 100%",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "activation_fee": {
-          "quote": "Direct to Funded One payment. No activation fee and no monthly charge.",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "reset_fee": {
-          "quote": "10K Mini Inferno $357 One-time None $200",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 898,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "variant_name": "Static",
-      "dd_type": "Static",
-      "entry_price": 147,
-      "reset_fee": 47,
-      "dd_usd": 500,
-      "target_pct": 10,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/static-drawdown",
-      "evidence": {
-        "entry_price": {
-          "quote": "10K Static Eval $147 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "dd_type": {
-          "quote": "10K Static Static drawdown $500",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "dd_usd": {
-          "quote": "10K Static Static drawdown $500",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "target_pct": {
-          "quote": "10K Static Profit target $1,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "split_pct": {
-          "quote": "Static plan Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "reset_fee": {
-          "quote": "10K Static Eval $147 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 899,
+      "row_id": 891,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "variant_name": "Static",
-      "dd_type": "Static",
-      "entry_price": 277,
-      "reset_fee": 47,
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
+      "dd_type": "EOD",
+      "entry_price": 173,
+      "activation_fee": 0,
       "dd_usd": 1000,
-      "target_pct": 8,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/static-drawdown",
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "25K Static Eval $277 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/static-drawdown"
+          "quote": "End of Day 25k $173 $69 one-time fee",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "25K Static Static drawdown $1,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
+          "quote": "Trailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "25K Static Static drawdown $1,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
+          "quote": "25k Profit Target $1,500; Trailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "25K Static Profit target $2,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
+          "quote": "25k Profit Target $1,500",
+          "url": "https://www.tradeday.com/"
         },
         "split_pct": {
-          "quote": "Static plan Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "reset_fee": {
-          "quote": "25K Static Eval $277 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 905,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "variant_name": "Direct to Funded",
-      "dd_type": "EOD",
-      "entry_price": 747,
-      "activation_fee": 0,
-      "reset_fee": 297,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/direct-to-funded",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K DTF $747 One-time None $297",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "dd_type": {
-          "quote": "50K Direct to Funded Drawdown $5,000 end-of-day trailing",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "dd_usd": {
-          "quote": "50K Direct to Funded Drawdown $5,000 end-of-day trailing",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "split_pct": {
-          "quote": "Direct to Funded Profit split Up to 100%",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
         },
         "activation_fee": {
-          "quote": "Direct to Funded One payment. No activation fee and no monthly charge.",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "reset_fee": {
-          "quote": "50K DTF $747 One-time None $297",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
         }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
+      }
     },
     {
-      "row_id": 895,
+      "row_id": 892,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "variant_name": "1-Step",
-      "dd_type": "Dynamic",
-      "entry_price": 207,
-      "reset_fee": 47,
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/1-step-evaluation",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K Live Trailing Eval $207 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "dd_type": {
-          "quote": "50K Live trailing drawdown $2,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "dd_usd": {
-          "quote": "50K Live trailing drawdown $2,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "target_pct": {
-          "quote": "50K Profit target $3,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "split_pct": {
-          "quote": "1 Step Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "reset_fee": {
-          "quote": "50K Live Trailing Eval $207 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 901,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "variant_name": "End of Day",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
       "dd_type": "EOD",
-      "entry_price": 347,
-      "reset_fee": 47,
-      "dd_usd": 2000,
-      "dll_usd": 1100,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/end-of-day-evaluation",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K EOD Eval $347 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "dd_type": {
-          "quote": "50K EOD trailing drawdown $2,000",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "dd_usd": {
-          "quote": "50K EOD trailing drawdown $2,000",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "dll_usd": {
-          "quote": "50K Daily loss limit $1,100",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "target_pct": {
-          "quote": "50K Profit target $3,000",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "split_pct": {
-          "quote": "End of Day Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "reset_fee": {
-          "quote": "50K EOD Eval $347 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 900,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "variant_name": "Static",
-      "dd_type": "Static",
-      "entry_price": 497,
-      "reset_fee": 47,
-      "dd_usd": 2000,
-      "target_pct": 8,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/static-drawdown",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K Static Eval $497 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "dd_type": {
-          "quote": "50K Static drawdown $2,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "dd_usd": {
-          "quote": "50K Static drawdown $2,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "target_pct": {
-          "quote": "50K Static Profit target $4,000",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "split_pct": {
-          "quote": "Static plan Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        },
-        "reset_fee": {
-          "quote": "50K Static Eval $497 Monthly $87 monthly or $177 once $47",
-          "url": "https://elitetraderfunding.app/static-drawdown"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 906,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "variant_name": "Direct to Funded",
-      "dd_type": "Static",
-      "entry_price": 997,
+      "entry_price": 248,
       "activation_fee": 0,
-      "reset_fee": 447,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/direct-to-funded",
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "100K DTF $997 One-time None $447",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "End of Day 50k $248 $99 one-time fee",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "100K Direct to Funded Drawdown $5,000 fixed",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "Trailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "100K Direct to Funded Drawdown $5,000 fixed",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "50k Profit Target $3,000; Trailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "50k Profit Target $3,000",
+          "url": "https://www.tradeday.com/"
         },
         "split_pct": {
-          "quote": "Direct to Funded Profit split Up to 100%",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
         },
         "activation_fee": {
-          "quote": "Direct to Funded One payment. No activation fee and no monthly charge.",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
-        },
-        "reset_fee": {
-          "quote": "100K DTF $997 One-time None $447",
-          "url": "https://elitetraderfunding.app/direct-to-funded"
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
         }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
+      }
     },
     {
-      "row_id": 896,
+      "row_id": 893,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "variant_name": "1-Step",
-      "dd_type": "Dynamic",
-      "entry_price": 257,
-      "reset_fee": 47,
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
+      "dd_type": "EOD",
+      "entry_price": 498,
+      "activation_fee": 0,
       "dd_usd": 3000,
       "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/1-step-evaluation",
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "100K Live Trailing Eval $257 Monthly $87 monthly or $247 once $47",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
+          "quote": "End of Day 100k $498 $199 one-time fee",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "100K Live trailing drawdown $3,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
+          "quote": "Trailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "100K Live trailing drawdown $3,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
+          "quote": "100k Profit Target $6,000; Trailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "100K Profit target $6,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
+          "quote": "100k Profit Target $6,000",
+          "url": "https://www.tradeday.com/"
         },
         "split_pct": {
-          "quote": "1 Step Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
         },
-        "reset_fee": {
-          "quote": "100K Live Trailing Eval $257 Monthly $87 monthly or $247 once $47",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
         }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
+      }
     },
     {
-      "row_id": 903,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "variant_name": "Diamond Hands",
-      "dd_type": "EOD",
-      "entry_price": 397,
-      "reset_fee": 47,
-      "dd_usd": 3500,
-      "dll_usd": 1500,
-      "target_pct": 5,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/diamond-hands-evaluation",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K DH Eval $397 Monthly $87 monthly or $307 once $47",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        },
-        "dd_type": {
-          "quote": "100K Diamond Hands End-of-day trailing drawdown $3,500",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        },
-        "dd_usd": {
-          "quote": "100K Diamond Hands End-of-day trailing drawdown $3,500",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        },
-        "dll_usd": {
-          "quote": "100K Diamond Hands Daily loss limit $1,500",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        },
-        "target_pct": {
-          "quote": "100K Diamond Hands Profit target $5,000",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        },
-        "split_pct": {
-          "quote": "Diamond Hands Profit split Up to 100%",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        },
-        "reset_fee": {
-          "quote": "100K DH Eval $397 Monthly $87 monthly or $307 once $47",
-          "url": "https://elitetraderfunding.app/diamond-hands-evaluation"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 902,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "variant_name": "End of Day",
-      "dd_type": "EOD",
-      "entry_price": 487,
-      "reset_fee": 47,
-      "dd_usd": 3500,
-      "dll_usd": 2200,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/end-of-day-evaluation",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K EOD Eval $487 Monthly $87 monthly or $257 once $47",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "dd_type": {
-          "quote": "100K EOD trailing drawdown $3,500",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "dd_usd": {
-          "quote": "100K EOD trailing drawdown $3,500",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "dll_usd": {
-          "quote": "100K Daily loss limit $2,200",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "target_pct": {
-          "quote": "100K Profit target $6,000",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "split_pct": {
-          "quote": "End of Day Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        },
-        "reset_fee": {
-          "quote": "100K EOD Eval $487 Monthly $87 monthly or $257 once $47",
-          "url": "https://elitetraderfunding.app/end-of-day-evaluation"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "row_id": 897,
+      "row_id": 894,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "variant_name": "1-Step",
-      "dd_type": "Dynamic",
-      "entry_price": 347,
-      "reset_fee": 47,
-      "dd_usd": 5000,
-      "target_pct": 6,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/1-step-evaluation",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K Live Trailing Eval $347 Monthly $87 monthly or $247 once $47",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "dd_type": {
-          "quote": "150K Live trailing drawdown $5,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "dd_usd": {
-          "quote": "150K Live trailing drawdown $5,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "target_pct": {
-          "quote": "150K Profit target $9,000",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "split_pct": {
-          "quote": "1 Step Profit split 100% in sim, 80% in LIVE ELITE",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        },
-        "reset_fee": {
-          "quote": "150K Live Trailing Eval $347 Monthly $87 monthly or $247 once $47",
-          "url": "https://elitetraderfunding.app/1-step-evaluation"
-        }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView"
-    },
-    {
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "variant_name": "Fast Track (End of Day)",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
       "dd_type": "EOD",
-      "entry_price": 57,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/fast-track-evaluation",
+      "entry_price": 725,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "10K EOD Eval $57 One-time $87 monthly Not available",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "End of Day 150k $725 $290 one-time fee",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "10K Fast Track End of Day Drawdown $500 end-of-day trailing",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "Trailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "10K Fast Track End of Day Drawdown $500 end-of-day trailing",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "150k Profit Target $9,000; Trailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "10K Fast Track Profit target $2,000",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "150k Profit Target $9,000",
+          "url": "https://www.tradeday.com/"
         },
         "split_pct": {
-          "quote": "Fast Track Profit split Up to 100%",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
         }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "target_pct": 20
+      }
     },
     {
+      "row_id": 887,
       "category": "futures",
-      "size": 10000,
+      "size": 25000,
       "type": "Evaluation",
-      "variant_name": "Fast Track (Static)",
-      "dd_type": "Static",
-      "entry_price": 77,
-      "split_pct": 100,
-      "source_url": "https://elitetraderfunding.app/fast-track-evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 124,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "10K Static Eval $77 One-time $87 monthly Not available",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "End of Day (Intraday Funded Drawdown) 25k $124 $49 one-time fee",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "10K Fast Track Static Drawdown $500 fixed",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "Trailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "10K Fast Track Static Drawdown $500 fixed",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "25k Profit Target $1,500; Trailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "10K Fast Track Profit target $2,000",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "25k Profit Target $1,500",
+          "url": "https://www.tradeday.com/"
         },
         "split_pct": {
-          "quote": "Fast Track Profit split Up to 100%",
-          "url": "https://elitetraderfunding.app/fast-track-evaluation"
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
         }
-      },
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "target_pct": 20
+      }
+    },
+    {
+      "row_id": 888,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 174,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "End of Day (Intraday Funded Drawdown) 50k $174 $69 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "50k Profit Target $3,000; Trailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "50k Profit Target $3,000",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
+    },
+    {
+      "row_id": 889,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 298,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "End of Day (Intraday Funded Drawdown) 100k $298 $119 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "100k Profit Target $6,000; Trailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "100k Profit Target $6,000",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
+    },
+    {
+      "row_id": 890,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 440,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "End of Day (Intraday Funded Drawdown) 150k $440 $176 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "150k Profit Target $9,000; Trailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "150k Profit Target $9,000",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
+    },
+    {
+      "row_id": 883,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 99,
+      "activation_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 25k $99 $39 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $1,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "25k Profit Target $1,500; Trailing Max Drawdown $1,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "25k Profit Target $1,500",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
+    },
+    {
+      "row_id": 884,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 124,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50k $124 $49 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $2,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "50k Profit Target $3,000; Trailing Max Drawdown $2,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "50k Profit Target $3,000",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
+    },
+    {
+      "row_id": 885,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 248,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100k $248 $99 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $3,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "100k Profit Target $6,000; Trailing Max Drawdown $3,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "100k Profit Target $6,000",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
+    },
+    {
+      "row_id": 886,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 398,
+      "activation_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150k $398 $159 one-time fee",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Trailing Max Drawdown $4,500 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "150k Profit Target $9,000; Trailing Max Drawdown $4,500 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "150k Profit Target $9,000",
+          "url": "https://www.tradeday.com/"
+        },
+        "split_pct": {
+          "quote": "Pass the evaluation, get funded, keep up to 90% of the profit.",
+          "url": "https://www.tradeday.com/"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://www.tradeday.com/"
+        }
+      }
     }
   ],
   "news": []
