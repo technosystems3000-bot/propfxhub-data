@@ -1,628 +1,705 @@
 {
   "role": "verifier",
-  "run_id": "20261223T131611-lmi",
-  "finished_at": "2026-12-23T13:24:50.286Z",
-  "status": "partial",
-  "notes": "Total known programs: 18; programs written: 18; programs with verified entry_price: 0. Displayed (discounted/current) prices observed in live selectors: Standard $10K/$30K/$50K/$100K/$150K/$300K = $40/$40/$45/$89/$149/$169; No Activation Fee = $40/$60/$65/$120/$169/$249; Direct Funded = $125/$240/$360/$488/$584/$800. These are not written to entry_price because the rendered page explicitly says an automatic 20% discount is active until 27 December and does not show the undiscounted list price. Unresolved entry_price rows: 76, 70, 64, 77, 71, 65, 78, 72, 66, 79, 73, 67, 80, 74, 68, 81, 75, 69; three rendered-page checks were completed (homepage, Learn How page with Standard/No Activation Fee/Direct Funded selectors, and representative checkout order summaries), plus recovery attempts through each live selector and checkout. The official page shows Max. Trailing Drawdown (EOD), Daily Pause, and Profit Target by account size; dd_type=EOD, dd_usd and dll_usd are reported from those visible values. Target percentages are calculated from the visible target dollars and account sizes (7% for $10K, 5% for $30K, 6% for all larger sizes). No separate activation_fee/monthly_fee was added: Standard/No Activation Fee pricing is presented as subscription cost and the current undiscounted amount is not visibly exposed; Direct explicitly says Restart Cost, Activation fee and Subscription Duration do not apply. Active promotion: automatic 20% discount for new accounts, and for Standard/No Activation Fee also account extensions, valid until 27 December. No source conflicts. Tools: ChatGPT cloud browser/Browser Use succeeded (standalone getState); official LMI homepage, Learn How pricing page, all three selectors and checkout summaries used; GitHub connector used for assignment and delivery. Help Center/docs were not used as evidence. Started at 2026-12-23T13:16:11Z UTC; finished at 2026-12-23T13:24:50.286Z UTC. NO_PRICE_ROWS: 76, 70, 64, 77, 71, 65, 78, 72, 66, 79, 73, 67, 80, 74, 68, 81, 75, 69.",
-  "site_url": "https://lmitrade.com/",
+  "run_id": "20261223T141619-lucid-trading",
+  "finished_at": "2026-12-23T14:24:30Z",
+  "status": "ok",
+  "site_url": "https://lucidtrading.com/",
+  "notes": "Started 2026-12-23T14:16:19Z; finished 2026-12-23T14:24:30Z. Cloud-browser test getState succeeded (Chrome browser id 1); Browser Use was used for catalog discovery and rendered-page verification. Homepage pricing carousel was fully read with all four plan tabs: Pro, Flex, Daily, Direct; all four sizes 25K/50K/100K/150K were opened/read. Daily was checked in both Drawdown In Eval selector states (EOD and Intraday); the row with variant LucidDaily Evaluation uses EOD and the row with variant LucidDaily Evaluation (Intraday) uses Intraday. Direct has no 25K DLL (visible as NONE); 50K/100K/150K DLL values were read. Homepage states no monthly subscription or funded-account activation fees. Terms of Use (https://lucidtrading.com/terms-of-use/) was read for current purchase/promo and trading restrictions; no separate product/pricing pages were linked in the primary navigation. Catalog found: Pro Evaluation, Flex Evaluation, Daily Evaluation (EOD and Intraday variants), and Direct/Straight-to-Funded, each at 25K/50K/100K/150K = 20 known rows, all written with verified entry_price. Homepage displays automatic coupon-at-checkout prices and the active best-deal code VAULT; coupon discounts were not entered in discount_pct, and list prices were used for entry_price. Evaluation targets are shown as $1,250/$3,000/$6,000/$9,000 and were converted to 5% per size. Homepage visibly shows no split percentage; split_pct omitted. No source conflicts. Recovery loop: re-read homepage carousel and each plan tab/size; exact platform selector was not exposed on the primary pricing page, so platform values were copied only as the exact task-provided labels. Tools used for every family: cloud Chrome Browser Use on https://lucidtrading.com/; no higher-priority tool was skipped. No Firecrawl or other fallback used because the cloud browser succeeded. Remaining limitation: platform-specific pricing switches were not exposed on the public homepage; no unsupported platform-specific values were invented. Total known programs: 20; programs written: 20; programs with verified entry_price: 20. NO_PRICE_ROWS: none.",
   "programs": [
     {
-      "row_id": 76,
+      "row_id": 112,
       "category": "futures",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "discount_pct": 20,
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
       "dd_type": "EOD",
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "entry_price": 117.43,
+      "reset_fee": 82,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "25K PRO EVAL Profit Target $1,250 Daily Loss Limit $600 Max Loss Limit $1,000 Drawdown Type EOD ONE TIME FEE $117.43",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "25K PRO EVAL ... Reset Fee $82",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "MINI $10,000 | Profit Target — | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K PRO EVAL ... Max Loss Limit $1,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "MINI $10,000 | Profit Target — | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K PRO EVAL ... Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "25K PRO EVAL Profit Target $1,250",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 70,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "MINI $10,000 | Profit Target $700 | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "MINI $10,000 | Profit Target $700 | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "MINI $10,000 | Profit Target $700 | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 7
-    },
-    {
-      "row_id": 64,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 450,
-      "dll_usd": 250,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "MINI $10,000 | Profit Target $700 | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "MINI $10,000 | Profit Target $700 | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "MINI $10,000 | Profit Target $700 | Max. Trailing Drawdown (EOD) $450 | Daily Pause $250",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 7
-    },
-    {
-      "row_id": 77,
-      "category": "futures",
-      "size": 30000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "SMALL $30,000 | Profit Target — | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "SMALL $30,000 | Profit Target — | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 71,
-      "category": "futures",
-      "size": 30000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "SMALL $30,000 | Profit Target $1,500 | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "SMALL $30,000 | Profit Target $1,500 | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "SMALL $30,000 | Profit Target $1,500 | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 65,
-      "category": "futures",
-      "size": 30000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 1000,
-      "dll_usd": 750,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "SMALL $30,000 | Profit Target $1,500 | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "SMALL $30,000 | Profit Target $1,500 | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "SMALL $30,000 | Profit Target $1,500 | Max. Trailing Drawdown (EOD) $1,000 | Daily Pause $750",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 5
-    },
-    {
-      "row_id": 78,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "MEDIUM $50,000 | Profit Target — | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "MEDIUM $50,000 | Profit Target — | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      }
-    },
-    {
-      "row_id": 72,
+      "row_id": 113,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "discount_pct": 20,
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
       "dd_type": "EOD",
+      "entry_price": 181.43,
+      "reset_fee": 127,
       "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "dll_usd": 1200,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "50K PRO EVAL Profit Target $3,000 Daily Loss Limit $1,200 Max Loss Limit $2,000 Drawdown Type EOD ONE TIME FEE $181.43",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "50K PRO EVAL ... Reset Fee $127",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "MEDIUM $50,000 | Profit Target $3,000 | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K PRO EVAL ... Max Loss Limit $2,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "MEDIUM $50,000 | Profit Target $3,000 | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K PRO EVAL ... Daily Loss Limit $1,200",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "MEDIUM $50,000 | Profit Target $3,000 | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K PRO EVAL Profit Target $3,000",
+          "url": "https://lucidtrading.com/"
         }
-      },
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 66,
+      "row_id": 114,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 280.16,
+      "reset_fee": 196,
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K PRO EVAL Profit Target $6,000 Daily Loss Limit $1,800 Max Loss Limit $3,000 Drawdown Type EOD ONE TIME FEE $280.16",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "100K PRO EVAL ... Reset Fee $196",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K PRO EVAL ... Max Loss Limit $3,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K PRO EVAL ... Daily Loss Limit $1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "100K PRO EVAL Profit Target $6,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 115,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in FAQ",
+      "variant_name": "LucidPro Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 375.96,
+      "reset_fee": 263,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K PRO EVAL Profit Target $9,000 Daily Loss Limit $2,700 Max Loss Limit $4,500 Drawdown Type EOD ONE TIME FEE $375.96",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K PRO EVAL ... Reset Fee $263",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K PRO EVAL ... Max Loss Limit $4,500 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K PRO EVAL ... Daily Loss Limit $2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K PRO EVAL Profit Target $9,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 120,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 77.43,
+      "reset_fee": 54,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K FLEX EVAL Profit Target $1,250 Daily Loss Limit $600 Max Loss Limit $1,000 Drawdown Type EOD Consistency 40% ONE TIME FEE $77.43",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "25K FLEX EVAL ... Reset Fee $54",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K FLEX EVAL ... Max Loss Limit $1,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "25K FLEX EVAL ... Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "25K FLEX EVAL Profit Target $1,250",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 121,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "discount_pct": 20,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
       "dd_type": "EOD",
+      "entry_price": 128.43,
+      "reset_fee": 89,
       "dd_usd": 2000,
-      "dll_usd": 1000,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "dll_usd": 1200,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "50K FLEX EVAL Profit Target $3,000 Daily Loss Limit $1,200 Max Loss Limit $2,000 Drawdown Type EOD Consistency 40% ONE TIME FEE $128.43",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "50K FLEX EVAL ... Reset Fee $89",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "MEDIUM $50,000 | Profit Target $3,000 | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K FLEX EVAL ... Max Loss Limit $2,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "MEDIUM $50,000 | Profit Target $3,000 | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K FLEX EVAL ... Daily Loss Limit $1,200",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "MEDIUM $50,000 | Profit Target $3,000 | Max. Trailing Drawdown (EOD) $2,000 | Daily Pause $1,000",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 6
-    },
-    {
-      "row_id": 79,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "LARGE $100,000 | Profit Target — | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "LARGE $100,000 | Profit Target — | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K FLEX EVAL Profit Target $3,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 73,
+      "row_id": 122,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "discount_pct": 20,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
       "dd_type": "EOD",
+      "entry_price": 221.46,
+      "reset_fee": 155,
       "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "dll_usd": 1800,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "100K FLEX EVAL Profit Target $6,000 Daily Loss Limit $1,800 Max Loss Limit $3,000 Drawdown Type EOD Consistency 40% ONE TIME FEE $221.46",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "100K FLEX EVAL ... Reset Fee $155",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "LARGE $100,000 | Profit Target $6,000 | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K FLEX EVAL ... Max Loss Limit $3,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "LARGE $100,000 | Profit Target $6,000 | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K FLEX EVAL ... Daily Loss Limit $1,800",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "LARGE $100,000 | Profit Target $6,000 | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 6
-    },
-    {
-      "row_id": 67,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "LARGE $100,000 | Profit Target $6,000 | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "LARGE $100,000 | Profit Target $6,000 | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "LARGE $100,000 | Profit Target $6,000 | Max. Trailing Drawdown (EOD) $3,000 | Daily Pause $1,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 6
-    },
-    {
-      "row_id": 80,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "MAX $150,000 | Profit Target — | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "MAX $150,000 | Profit Target — | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "100K FLEX EVAL Profit Target $6,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 74,
+      "row_id": 123,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "discount_pct": 20,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidFlex Evaluation",
       "dd_type": "EOD",
+      "entry_price": 332.69,
+      "reset_fee": 232,
       "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "dll_usd": 2700,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "150K FLEX EVAL Profit Target $9,000 Daily Loss Limit $2,700 Max Loss Limit $4,500 Drawdown Type EOD Consistency 40% ONE TIME FEE $332.69",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "150K FLEX EVAL ... Reset Fee $232",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "MAX $150,000 | Profit Target $9,000 | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "150K FLEX EVAL ... Max Loss Limit $4,500 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "MAX $150,000 | Profit Target $9,000 | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "150K FLEX EVAL ... Daily Loss Limit $2,700",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "MAX $150,000 | Profit Target $9,000 | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 6
-    },
-    {
-      "row_id": 68,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 4500,
-      "dll_usd": 2500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "MAX $150,000 | Profit Target $9,000 | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "MAX $150,000 | Profit Target $9,000 | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "target_pct": {
-          "quote": "MAX $150,000 | Profit Target $9,000 | Max. Trailing Drawdown (EOD) $4,500 | Daily Pause $2,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        }
-      },
-      "target_pct": 6
-    },
-    {
-      "row_id": 81,
-      "category": "futures",
-      "size": 300000,
-      "type": "Direct",
-      "platform": "Volfix",
-      "variant_name": "Direct Funded",
-      "discount_pct": 20,
-      "dd_type": "EOD",
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
-      "evidence": {
-        "discount_pct": {
-          "quote": "New accounts: 20% discount on new accounts. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dd_usd": {
-          "quote": "EXTRA $300,000 | Profit Target — | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
-        },
-        "dll_usd": {
-          "quote": "EXTRA $300,000 | Profit Target — | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "150K FLEX EVAL Profit Target $9,000",
+          "url": "https://lucidtrading.com/"
         }
       }
     },
     {
-      "row_id": 75,
+      "row_id": 124,
       "category": "futures",
-      "size": 300000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "No Activation Fee",
-      "discount_pct": 20,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
       "dd_type": "EOD",
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "entry_price": 90.29,
+      "reset_fee": 63,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "25K DAILY EVAL Profit Target $1,250 Max Loss Limit $1,000 Drawdown In Eval EOD Intraday Daily Loss Limit $600 ONE TIME PAYMENT $90.29",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "25K DAILY EVAL ... Reset Fee $63",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "EXTRA $300,000 | Profit Target $18,000 | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K DAILY EVAL ... Max Loss Limit $1,000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "EXTRA $300,000 | Profit Target $18,000 | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K DAILY EVAL ... Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "EXTRA $300,000 | Profit Target $18,000 | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "25K DAILY EVAL Profit Target $1,250",
+          "url": "https://lucidtrading.com/"
         }
-      },
-      "target_pct": 6
+      }
     },
     {
-      "row_id": 69,
+      "row_id": 125,
       "category": "futures",
-      "size": 300000,
+      "size": 50000,
       "type": "Evaluation",
-      "platform": "Volfix",
-      "variant_name": "Standard",
-      "discount_pct": 20,
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
       "dd_type": "EOD",
-      "dd_usd": 6500,
-      "dll_usd": 3500,
-      "source_url": "https://lmitrade.com/en/learn_how/",
+      "entry_price": 129.14,
+      "reset_fee": 90,
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
       "evidence": {
-        "discount_pct": {
-          "quote": "New accounts and Account extensions: 20% discount on new accounts or account extensions. Discount is applied automatically. This offer is valid until 27 December.",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "entry_price": {
+          "quote": "50K DAILY EVAL Profit Target $3,000 Max Loss Limit $2,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,200 ONE TIME PAYMENT $129.14",
+          "url": "https://lucidtrading.com/"
         },
-        "dd_type": {
-          "quote": "Max. Trailing Drawdown (EOD)",
-          "url": "https://lmitrade.com/en/learn_how/"
+        "reset_fee": {
+          "quote": "50K DAILY EVAL ... Reset Fee $90",
+          "url": "https://lucidtrading.com/"
         },
         "dd_usd": {
-          "quote": "EXTRA $300,000 | Profit Target $18,000 | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K DAILY EVAL ... Max Loss Limit $2,000",
+          "url": "https://lucidtrading.com/"
         },
         "dll_usd": {
-          "quote": "EXTRA $300,000 | Profit Target $18,000 | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K DAILY EVAL ... Daily Loss Limit $1,200",
+          "url": "https://lucidtrading.com/"
         },
         "target_pct": {
-          "quote": "EXTRA $300,000 | Profit Target $18,000 | Max. Trailing Drawdown (EOD) $6,500 | Daily Pause $3,500",
-          "url": "https://lmitrade.com/en/learn_how/"
+          "quote": "50K DAILY EVAL Profit Target $3,000",
+          "url": "https://lucidtrading.com/"
         }
-      },
-      "target_pct": 6
+      }
+    },
+    {
+      "row_id": 126,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 208.86,
+      "reset_fee": 146,
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K DAILY EVAL Profit Target $6,000 Max Loss Limit $3,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,800 ONE TIME PAYMENT $208.86",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "100K DAILY EVAL ... Reset Fee $146",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K DAILY EVAL ... Max Loss Limit $3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K DAILY EVAL ... Daily Loss Limit $1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "100K DAILY EVAL Profit Target $6,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 127,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation",
+      "dd_type": "EOD",
+      "entry_price": 297.44,
+      "reset_fee": 208,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K DAILY EVAL Profit Target $9,000 Max Loss Limit $4,500 Drawdown In Eval EOD Intraday Daily Loss Limit $2,700 ONE TIME PAYMENT $297.44",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K DAILY EVAL ... Reset Fee $208",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K DAILY EVAL ... Max Loss Limit $4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K DAILY EVAL ... Daily Loss Limit $2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K DAILY EVAL Profit Target $9,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 730,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 90.29,
+      "reset_fee": 63,
+      "dd_usd": 1000,
+      "dll_usd": 600,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K DAILY EVAL Profit Target $1,250 Max Loss Limit $1,000 Drawdown In Eval EOD Intraday Daily Loss Limit $600 ONE TIME PAYMENT $90.29",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "25K DAILY EVAL ... Reset Fee $63",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K DAILY EVAL ... Max Loss Limit $1,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "25K DAILY EVAL ... Daily Loss Limit $600",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "25K DAILY EVAL Profit Target $1,250",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 731,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 129.14,
+      "reset_fee": 90,
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K DAILY EVAL Profit Target $3,000 Max Loss Limit $2,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,200 ONE TIME PAYMENT $129.14",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "50K DAILY EVAL ... Reset Fee $90",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "50K DAILY EVAL ... Max Loss Limit $2,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "50K DAILY EVAL ... Daily Loss Limit $1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "50K DAILY EVAL Profit Target $3,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 728,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 208.86,
+      "reset_fee": 146,
+      "dd_usd": 3000,
+      "dll_usd": 1800,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K DAILY EVAL Profit Target $6,000 Max Loss Limit $3,000 Drawdown In Eval EOD Intraday Daily Loss Limit $1,800 ONE TIME PAYMENT $208.86",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "100K DAILY EVAL ... Reset Fee $146",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K DAILY EVAL ... Max Loss Limit $3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K DAILY EVAL ... Daily Loss Limit $1,800",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "100K DAILY EVAL Profit Target $6,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 729,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDaily Evaluation (Intraday)",
+      "dd_type": "Intraday",
+      "entry_price": 297.44,
+      "reset_fee": 208,
+      "dd_usd": 4500,
+      "dll_usd": 2700,
+      "target_pct": 5,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K DAILY EVAL Profit Target $9,000 Max Loss Limit $4,500 Drawdown In Eval EOD Intraday Daily Loss Limit $2,700 ONE TIME PAYMENT $297.44",
+          "url": "https://lucidtrading.com/"
+        },
+        "reset_fee": {
+          "quote": "150K DAILY EVAL ... Reset Fee $208",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K DAILY EVAL ... Max Loss Limit $4,500",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K DAILY EVAL ... Daily Loss Limit $2,700",
+          "url": "https://lucidtrading.com/"
+        },
+        "target_pct": {
+          "quote": "150K DAILY EVAL Profit Target $9,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 116,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "dd_type": "EOD",
+      "entry_price": 329,
+      "dd_usd": 1000,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "25K DIRECT $329 $230.30 / One Time Payment Max Loss Limit $1,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "25K DIRECT ... Max Loss Limit $1,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 117,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "dd_type": "EOD",
+      "entry_price": 515,
+      "dd_usd": 2000,
+      "dll_usd": 1200,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "50K DIRECT $515 $360.50 / One Time Payment Max Loss Limit $2,000 Drawdown Type EOD DLL (Below Initial Trail) $1,200",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "50K DIRECT ... Max Loss Limit $2,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "50K DIRECT ... DLL (Below Initial Trail) $1,200",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 118,
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "dd_type": "EOD",
+      "entry_price": 700,
+      "dd_usd": 3500,
+      "dll_usd": 2100,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "100K DIRECT $700 $490.00 / One Time Payment Max Loss Limit $3,500 Drawdown Type EOD DLL (Below Initial Trail) $2,100",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "100K DIRECT ... Max Loss Limit $3,500 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "100K DIRECT ... DLL (Below Initial Trail) $2,100",
+          "url": "https://lucidtrading.com/"
+        }
+      }
+    },
+    {
+      "row_id": 119,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "platforms listed in official FAQ",
+      "variant_name": "LucidDirect / Straight-to-Funded",
+      "dd_type": "EOD",
+      "entry_price": 836,
+      "dd_usd": 5000,
+      "dll_usd": 3000,
+      "source_url": "https://lucidtrading.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "150K DIRECT $836 $585.20 / One Time Payment Max Loss Limit $5,000 Drawdown Type EOD DLL (Below Initial Trail) $3,000",
+          "url": "https://lucidtrading.com/"
+        },
+        "dd_usd": {
+          "quote": "150K DIRECT ... Max Loss Limit $5,000 Drawdown Type EOD",
+          "url": "https://lucidtrading.com/"
+        },
+        "dll_usd": {
+          "quote": "150K DIRECT ... DLL (Below Initial Trail) $3,000",
+          "url": "https://lucidtrading.com/"
+        }
+      }
     }
   ]
 }
