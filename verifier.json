@@ -1,456 +1,609 @@
 {
   "role": "verifier",
-  "run_id": "20261222T233510-elite-trader-funding",
-  "finished_at": "2026-12-23T01:32:00Z",
+  "run_id": "20261223T003520-tradeday",
+  "finished_at": "2026-12-23T01:47:00Z",
   "status": "partial",
-  "notes": "Total known programs: 12. Programs written: 14, including two newly discovered currently sold Fast Track 10K variants (EOD and Static). Verified entry_price: 14. Official rendered source used: https://elitetraderfunding.app/; homepage plan selector and every exposed plan/size selector were opened: Static 10K/25K/50K; 1-Step 50K/100K/150K; End of Day 50K/100K; Diamond Hands 100K; Direct to Funded 10K/50K/100K; Fast Track 10K EOD and 10K Static. The page visibly shows the currently active promotion 'ELITEMAS! Take 90% off Live Trailing, Static, End of Day and Diamond Hands evaluations with code JINGLE90.' Because the discount requires a coupon code, it was not written to discount_pct; list prices were used where both sale and list prices were shown. Static, EOD, Live Trailing, and Direct-to-Funded drawdown labels were read from the exact selected cards. Allowed dd_type values do not include Trailing, so 1-Step trailing was normalized to Dynamic. Direct-to-Funded 10K and 50K cards explicitly showed EOD; 100K explicitly showed Static. Fast Track has no known row_id and was added as two new programs. Fast Track has a 3-day minimum; other evaluation cards visibly showed 5 days. Platform logos/text on the official page show Tradovate, NinjaTrader, TradingView, Rithmic and Tickblaze; known platform strings were copied exactly from tasks.json, while new Fast Track uses the rendered core platform set. No activation_fee or monthly_fee was invented; Direct-to-Funded reset fees were entered only where the card visibly labeled 'Reset fee'. Firecrawl and web search were not used because the official pages loaded directly in Browser Use. Remaining limitations: no distinct price matrix was exposed for each individual platform; the JINGLE90 coupon expiry was not visible. NO_PRICE_ROWS: none.",
+  "notes": "Total known programs: 12. Programs written: 12. Verified entry_price: 12. Catalog verified from the rendered TradeDay homepage pricing selector and official Rules and Fees page. Opened Quick-Pay/DAILY PAYOUTS, Fast-Pass/PASS IN 3 DAYS, Intraday, End of Day, Tradovate/NinjaTrader and Rithmic selectors; Rithmic exposed no separate public price. Opened 25k, 50k, 100k and 150k sizes, official rules/fees, footer legal links, blog index and current promotion article. Header/card text shows 60% off + no activation fee and USE CODE SALE60; the official promotion article says the sale ends December 31, 2026. Because SALE60 is a required coupon, discount_pct is omitted. No monthly subscription and no reset fee are explicitly stated; activation fee is explicitly none. Official rules state there is no daily loss limit: maximum drawdown is the only loss limit. split_pct omitted because rules show multiple tiers/states (Quick Pay 50/50 up to $4,000 then 80/20, 90/10 in Funded Live; Fast Pass 80/20 Funded Sim and 90/10 Funded Live), not one unambiguous row-level percentage. Source conflict: current pricing cards/rules state Quick Pay evaluation consistency 30%, while the December 1 promotion article says QuickPay has no consistency rule; no consistency value was added to the schema. Copilot is a separate $24/month resource subscription, not a prop evaluation program; TradeDay Perps is marked Coming Soon in the official blog and was not listed. Cloud browser test succeeded on first call (Chrome id 1) and official pages rendered. Tools used: ChatGPT cloud browser for all catalog, selector, pricing, rules, promotion and announcement checks; GitHub connector for assignment and delivery. Firecrawl not used because cloud browser succeeded. No third-party sources used. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://elitetraderfunding.app/",
+  "site_url": "https://www.tradeday.com/",
   "programs": [
     {
-      "row_id": 904,
-      "category": "futures",
-      "size": 10000,
-      "type": "Direct",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Direct to Funded",
-      "entry_price": 357,
-      "dd_type": "EOD",
-      "dd_usd": 1500,
-      "target_pct": 16,
-      "reset_fee": 200,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "10K Mini Inferno. $357.00 one-time payment, no renewal; Profit target $1,600; Max loss $1,500 EOD; Reset fee $200.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "10K Mini Inferno. $357.00 one-time payment, no renewal; Profit target $1,600; Max loss $1,500 EOD; Reset fee $200.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "10K Mini Inferno. $357.00 one-time payment, no renewal; Profit target $1,600; Max loss $1,500 EOD; Reset fee $200.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "10K Mini Inferno. $357.00 one-time payment, no renewal; Profit target $1,600; Max loss $1,500 EOD; Reset fee $200.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "reset_fee": {
-          "quote": "10K Mini Inferno. $357.00 one-time payment, no renewal; Profit target $1,600; Max loss $1,500 EOD; Reset fee $200.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 898,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Static",
-      "entry_price": 147,
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 10,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "10K Static Eval. $147.00 $1470.00 90% off; Profit target $1,000; Max drawdown $500 Static.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "10K Static Eval. $147.00 $1470.00 90% off; Profit target $1,000; Max drawdown $500 Static.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "10K Static Eval. $147.00 $1470.00 90% off; Profit target $1,000; Max drawdown $500 Static.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "10K Static Eval. $147.00 $1470.00 90% off; Profit target $1,000; Max drawdown $500 Static.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 899,
+      "row_id": 891,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Static",
-      "entry_price": 277,
-      "dd_type": "Static",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
+      "dd_type": "EOD",
+      "entry_price": 173,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 1000,
-      "target_pct": 8,
-      "source_url": "https://elitetraderfunding.app/",
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "25K Static Eval. $277.00 $2770.00 90% off; Profit target $2,000; Max drawdown $1,000 Static.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "25K Static Eval. $277.00 $2770.00 90% off; Profit target $2,000; Max drawdown $1,000 Static.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n25k\n\n$173\n$69\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "25K Static Eval. $277.00 $2770.00 90% off; Profit target $2,000; Max drawdown $1,000 Static.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n25k\n\n$173\n$69\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "25K Static Eval. $277.00 $2770.00 90% off; Profit target $2,000; Max drawdown $1,000 Static.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 905,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Direct to Funded",
-      "entry_price": 747,
-      "dd_type": "EOD",
-      "dd_usd": 5000,
-      "target_pct": 10.2,
-      "reset_fee": 297,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K DTF. $747.00 one-time payment, no renewal; Profit target $5,100; Max loss $5,000 EOD; Reset fee $297.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n25k\n\n$173\n$69\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "50K DTF. $747.00 one-time payment, no renewal; Profit target $5,100; Max loss $5,000 EOD; Reset fee $297.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
         },
-        "dd_usd": {
-          "quote": "50K DTF. $747.00 one-time payment, no renewal; Profit target $5,100; Max loss $5,000 EOD; Reset fee $297.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "50K DTF. $747.00 one-time payment, no renewal; Profit target $5,100; Max loss $5,000 EOD; Reset fee $297.",
-          "url": "https://elitetraderfunding.app/"
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
         },
         "reset_fee": {
-          "quote": "50K DTF. $747.00 one-time payment, no renewal; Profit target $5,100; Max loss $5,000 EOD; Reset fee $297.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
         }
       }
     },
     {
-      "row_id": 895,
+      "row_id": 892,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "1-Step",
-      "entry_price": 207,
-      "dd_type": "Dynamic",
-      "dd_usd": 2000,
-      "target_pct": 6,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K Live Trailing Eval. $207.00 $2070.00 90% off; Profit target $3,000; Max loss $2,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "50K Live Trailing Eval. $207.00 $2070.00 90% off; Profit target $3,000; Max loss $2,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "50K Live Trailing Eval. $207.00 $2070.00 90% off; Profit target $3,000; Max loss $2,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "50K Live Trailing Eval. $207.00 $2070.00 90% off; Profit target $3,000; Max loss $2,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 901,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "End of Day",
-      "entry_price": 347,
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
       "dd_type": "EOD",
+      "entry_price": 248,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 2000,
       "target_pct": 6,
-      "source_url": "https://elitetraderfunding.app/",
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "50K EOD Eval. $347.00 $3470.00 90% off; Profit target $3,000; Max loss $2,000 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "50K EOD Eval. $347.00 $3470.00 90% off; Profit target $3,000; Max loss $2,000 EOD.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n50k\n\n$248\n$99\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "50K EOD Eval. $347.00 $3470.00 90% off; Profit target $3,000; Max loss $2,000 EOD.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n50k\n\n$248\n$99\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "50K EOD Eval. $347.00 $3470.00 90% off; Profit target $3,000; Max loss $2,000 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 900,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Static",
-      "entry_price": 497,
-      "dd_type": "Static",
-      "dd_usd": 2000,
-      "target_pct": 8,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "50K Static Eval. $497.00 $4970.00 90% off; Profit target $4,000; Max drawdown $2,000 Static.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n50k\n\n$248\n$99\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_type": {
-          "quote": "50K Static Eval. $497.00 $4970.00 90% off; Profit target $4,000; Max drawdown $2,000 Static.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
         },
-        "dd_usd": {
-          "quote": "50K Static Eval. $497.00 $4970.00 90% off; Profit target $4,000; Max drawdown $2,000 Static.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "50K Static Eval. $497.00 $4970.00 90% off; Profit target $4,000; Max drawdown $2,000 Static.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 906,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Direct to Funded",
-      "entry_price": 997,
-      "dd_type": "Static",
-      "dd_usd": 5000,
-      "target_pct": 5.1,
-      "reset_fee": 447,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K DTF. $997.00 one-time payment, no renewal; Profit target $5,100; Max drawdown $5,000 Static; Reset fee $447.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "100K DTF. $997.00 one-time payment, no renewal; Profit target $5,100; Max drawdown $5,000 Static; Reset fee $447.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "100K DTF. $997.00 one-time payment, no renewal; Profit target $5,100; Max drawdown $5,000 Static; Reset fee $447.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "100K DTF. $997.00 one-time payment, no renewal; Profit target $5,100; Max drawdown $5,000 Static; Reset fee $447.",
-          "url": "https://elitetraderfunding.app/"
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
         },
         "reset_fee": {
-          "quote": "100K DTF. $997.00 one-time payment, no renewal; Profit target $5,100; Max drawdown $5,000 Static; Reset fee $447.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
         }
       }
     },
     {
-      "row_id": 896,
+      "row_id": 893,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "1-Step",
-      "entry_price": 257,
-      "dd_type": "Dynamic",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
+      "dd_type": "EOD",
+      "entry_price": 498,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
       "dd_usd": 3000,
       "target_pct": 6,
-      "source_url": "https://elitetraderfunding.app/",
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "100K Live Trailing Eval. $257.00 $2570.00 90% off; Profit target $6,000; Max loss $3,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "100K Live Trailing Eval. $257.00 $2570.00 90% off; Profit target $6,000; Max loss $3,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n100k\n\n$498\n$199\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "100K Live Trailing Eval. $257.00 $2570.00 90% off; Profit target $6,000; Max loss $3,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n100k\n\n$498\n$199\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "100K Live Trailing Eval. $257.00 $2570.00 90% off; Profit target $6,000; Max loss $3,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n100k\n\n$498\n$199\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
         }
       }
     },
     {
-      "row_id": 903,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Diamond Hands",
-      "entry_price": 397,
-      "dd_type": "EOD",
-      "dd_usd": 3500,
-      "target_pct": 5,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K DH Eval. $397.00 $3970.00 90% off; Profit target $5,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "100K DH Eval. $397.00 $3970.00 90% off; Profit target $5,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "100K DH Eval. $397.00 $3970.00 90% off; Profit target $5,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "100K DH Eval. $397.00 $3970.00 90% off; Profit target $5,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 902,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "End of Day",
-      "entry_price": 487,
-      "dd_type": "EOD",
-      "dd_usd": 3500,
-      "target_pct": 6,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "100K EOD Eval. $487.00 $4870.00 90% off; Profit target $6,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "100K EOD Eval. $487.00 $4870.00 90% off; Profit target $6,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "100K EOD Eval. $487.00 $4870.00 90% off; Profit target $6,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "100K EOD Eval. $487.00 $4870.00 90% off; Profit target $6,000; Max loss $3,500 EOD.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "row_id": 897,
+      "row_id": 894,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "1-Step",
-      "entry_price": 347,
-      "dd_type": "Dynamic",
-      "dd_usd": 5000,
-      "target_pct": 6,
-      "source_url": "https://elitetraderfunding.app/",
-      "evidence": {
-        "entry_price": {
-          "quote": "150K Live Trailing Eval. $347.00 $3470.00 90% off; Profit target $9,000; Max loss $5,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "150K Live Trailing Eval. $347.00 $3470.00 90% off; Profit target $9,000; Max loss $5,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_usd": {
-          "quote": "150K Live Trailing Eval. $347.00 $3470.00 90% off; Profit target $9,000; Max loss $5,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "target_pct": {
-          "quote": "150K Live Trailing Eval. $347.00 $3470.00 90% off; Profit target $9,000; Max loss $5,000 Live Trailing.",
-          "url": "https://elitetraderfunding.app/"
-        }
-      }
-    },
-    {
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Fast Track — EOD",
-      "entry_price": 57,
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Fast-Pass EOD",
       "dd_type": "EOD",
-      "dd_usd": 500,
-      "target_pct": 20,
-      "source_url": "https://elitetraderfunding.app/",
+      "entry_price": 725,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "10K EOD Eval. $57.00 One-time payment, no renewal; Profit target $2,000; Max loss $500 EOD; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "10K EOD Eval. $57.00 One-time payment, no renewal; Profit target $2,000; Max loss $500 EOD; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n150k\n\n$725\n$290\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "10K EOD Eval. $57.00 One-time payment, no renewal; Profit target $2,000; Max loss $500 EOD; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n150k\n\n$725\n$290\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "10K EOD Eval. $57.00 One-time payment, no renewal; Profit target $2,000; Max loss $500 EOD; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n150k\n\n$725\n$290\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
         }
       }
     },
     {
+      "row_id": 887,
       "category": "futures",
-      "size": 10000,
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / TradingView",
-      "variant_name": "Fast Track — Static",
-      "entry_price": 77,
-      "dd_type": "Static",
-      "dd_usd": 500,
-      "target_pct": 20,
-      "source_url": "https://elitetraderfunding.app/",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 124,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
       "evidence": {
         "entry_price": {
-          "quote": "10K Static Eval. $77.00 One-time payment, no renewal; Profit target $2,000; Max drawdown $500 Static; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
-        },
-        "dd_type": {
-          "quote": "10K Static Eval. $77.00 One-time payment, no renewal; Profit target $2,000; Max drawdown $500 Static; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n25k\n\n$124\n$49\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "dd_usd": {
-          "quote": "10K Static Eval. $77.00 One-time payment, no renewal; Profit target $2,000; Max drawdown $500 Static; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n25k\n\n$124\n$49\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
         },
         "target_pct": {
-          "quote": "10K Static Eval. $77.00 One-time payment, no renewal; Profit target $2,000; Max drawdown $500 Static; Min trading days to pass 3.",
-          "url": "https://elitetraderfunding.app/"
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n25k\n\n$124\n$49\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 888,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 174,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n50k\n\n$174\n$69\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n50k\n\n$174\n$69\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n50k\n\n$174\n$69\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 889,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 298,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n100k\n\n$298\n$119\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n100k\n\n$298\n$119\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n100k\n\n$298\n$119\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 890,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader / Rithmic",
+      "variant_name": "Quick-Pay EOD",
+      "dd_type": "EOD",
+      "entry_price": 440,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n150k\n\n$440\n$176\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n150k\n\n$440\n$176\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "End of Day\n\n(Intraday Funded Drawdown)\n\n150k\n\n$440\n$176\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated End of Day)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 883,
+      "category": "futures",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 99,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday\n\n25k\n\n$99\n$39\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "Intraday\n\n25k\n\n$99\n$39\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "Intraday\n\n25k\n\n$99\n$39\n\none-time fee\n\nProfit Target $1,500\n\nTrailing Max Drawdown $1,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 884,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 124,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday\n\n50k\n\n$124\n$49\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "Intraday\n\n50k\n\n$124\n$49\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "Intraday\n\n50k\n\n$124\n$49\n\none-time fee\n\nProfit Target $3,000\n\nTrailing Max Drawdown $2,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 885,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 248,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday\n\n100k\n\n$248\n$99\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "Intraday\n\n100k\n\n$248\n$99\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "Intraday\n\n100k\n\n$248\n$99\n\none-time fee\n\nProfit Target $6,000\n\nTrailing Max Drawdown $3,000 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        }
+      }
+    },
+    {
+      "row_id": 886,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate / NinjaTrader",
+      "variant_name": "Quick-Pay Intraday",
+      "dd_type": "Intraday",
+      "entry_price": 398,
+      "activation_fee": 0,
+      "reset_fee": 0,
+      "monthly_fee": 0,
+      "dd_usd": 4500,
+      "target_pct": 6,
+      "source_url": "https://www.tradeday.com/",
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday\n\n150k\n\n$398\n$159\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_usd": {
+          "quote": "Intraday\n\n150k\n\n$398\n$159\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "target_pct": {
+          "quote": "Intraday\n\n150k\n\n$398\n$159\n\none-time fee\n\nProfit Target $9,000\n\nTrailing Max Drawdown $4,500 (calculated Intraday)",
+          "url": "https://www.tradeday.com/"
+        },
+        "dd_type": {
+          "quote": "Drawdown type: trailing, and it stops rising once it reaches your starting balance. In the evaluation, Quick Pay accounts are intraday or end of day depending on the account you buy, and Fast Pass is end of day.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "activation_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "reset_fee": {
+          "quote": "There is no reset fee: to retry a failed evaluation, you buy a new one.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "monthly_fee": {
+          "quote": "There is no monthly subscription, and no activation fee when you pass.",
+          "url": "https://www.tradeday.com/rules-and-fees"
+        },
+        "platform": {
+          "quote": "TradeDay accounts connect through Tradovate (CQG data) or Rithmic, and you choose which at checkout. On Tradovate you can use Tradovate and NinjaTrader 8 free, or TradingView and Jigsaw with your own license. On Rithmic you can use R|Trader Pro and ATAS free",
+          "url": "https://www.tradeday.com/rules-and-fees"
         }
       }
     }
