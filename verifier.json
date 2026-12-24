@@ -1,1029 +1,378 @@
 {
   "role": "verifier",
-  "run_id": "20261224T061324-fundingtraders",
-  "finished_at": "2026-12-24T06:34:04.752Z",
+  "run_id": "20261224T071335-uprofit",
+  "finished_at": "2026-12-24T07:32:00.860Z",
   "status": "partial",
-  "notes": "Total known programs: 34. Programs written: 34. Programs with verified entry_price: 34. Started_at: 2026-12-24T06:13:24Z. Cloud Browser/Browser Use standalone getState succeeded. Official FundingTraders homepage and live checkout/configurator were used. Homepage was fully scrolled; all current program families and all known account sizes were opened under MT5: Instant, 1-Step, 2-Step Pro10, 2-Step Day and 2-Step Swing. Current list/original prices are recorded; automatic XMAS/coupon sale prices are not put in discount_pct. Active promotions shown in the checkout: XMAS (75% OFF + Addon Bundle!, code XMAS, about 3d 17hr remaining at capture), WINTER (BEST VALUE, about 11d 17hr), and homepage TRYFT first-challenge promotion; promotion eligibility/expiry may change. The TradeLocker selector was also opened and showed different list prices from MT5 for the same sizes; because known platform is the combined string \"MT5 / TradeLocker\", rows use the MT5 state and this unresolved platform-specific price matrix is the reason for partial status. QTerminal was visible as an additional platform option but was not merged into known rows. dd_type is omitted for all rows: the official rendered cards show \"Max Loss\" and \"Daily Loss\" but do not state Static, Dynamic, EOD or Intraday, so no type was inferred. split_pct is omitted where the site exposed reward-share ranges/add-on choices rather than one unambiguous base split. No activation, reset, or monthly fee was entered because no separately labeled fee was displayed for these configurations. No discontinued programs identified. Tools used: Cloud Browser/Browser Use for all official-site research; GitHub connector for tasks/schema read and delivery. Firecrawl and web search were not used because the cloud browser succeeded. NO_PRICE_ROWS: none.",
-  "site_url": "https://fundingtraders.com/",
+  "notes": "Total known programs: 8. Programs written: 8. Programs with verified entry_price: 8. Started_at: 2026-12-24T07:13:35Z. Cloud Browser/Browser Use standalone getState succeeded and Chrome was used. Official UProfit homepage, Day Program 2.0 page, and Platforms page were rendered and fully read. Catalog covered: Day Soft and Day Flex, sizes $10K, $50K, $100K and $150K. All cards showed TradingView and Tradovate; the separate official Platforms page labels the second platform Tradoverse, while tasks.json requires the exact platform string \"TradingView / Tradovate\", which was preserved. Prices are the visible list amounts labeled \"/ MONTH\"; they were not copied into monthly_fee to avoid duplicating the same displayed price in two fields. The page explicitly says \"No activation fee\", so activation_fee is 0. The Day Program page states \"EOD Drawdown\" and \"Keep 90% of your profits\", so dd_type=EOD and split_pct=90. Source conflict recorded: pricing cards show 50% consistency, while the Day Program payout-policy text says the best trading day must not exceed 40% of total profit; no consistency field was invented. Active promotion: homepage banner says \"EXTRA 15% OFF with NEWYEAR15\"; coupon discount was not put in discount_pct. No discontinued programs identified. Tools used: Cloud Browser/Browser Use for all official-site research; GitHub connector for task/schema read and delivery. Firecrawl and web search were not used because the cloud browser succeeded. NO_PRICE_ROWS: none.",
+  "site_url": "https://uprofit.com/",
   "programs": [
     {
-      "row_id": 841,
-      "category": "forex",
+      "row_id": 875,
+      "category": "futures",
       "size": 10000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 179,
-      "dd_usd": 600,
-      "dll_usd": 300,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "dd_type": "EOD",
+      "entry_price": 49,
+      "activation_fee": 0,
+      "dd_usd": 400,
+      "dll_usd": 220,
+      "target_pct": 8,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $10,000 179 90",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "Day Soft $10,000 $ 49 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant $10,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $10,000 $ 49 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "Instant $10,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $10,000 $ 49 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "Day Soft $10,000 $ 49 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
       }
     },
     {
-      "row_id": 842,
-      "category": "forex",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 319,
-      "dd_usd": 1500,
-      "dll_usd": 750,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $25,000 319 160",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant $25,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant $25,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 843,
-      "category": "forex",
+      "row_id": 876,
+      "category": "futures",
       "size": 50000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 479,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "dd_type": "EOD",
+      "entry_price": 130,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "dll_usd": 1100,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "evidence": {
+        "entry_price": {
+          "quote": "Day Soft $50,000 $ 130 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_usd": {
+          "quote": "Day Soft $50,000 $ 130 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dll_usd": {
+          "quote": "Day Soft $50,000 $ 130 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "Day Soft $50,000 $ 130 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
+        }
+      }
+    },
+    {
+      "row_id": 877,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "dd_type": "EOD",
+      "entry_price": 193,
+      "activation_fee": 0,
       "dd_usd": 3000,
-      "dll_usd": 1500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "dll_usd": 2200,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $50,000 479 240",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "Day Soft $100,000 $ 193 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant $50,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $100,000 $ 193 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "Instant $50,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $100,000 $ 193 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "Day Soft $100,000 $ 193 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
       }
     },
     {
-      "row_id": 844,
-      "category": "forex",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 749,
-      "dd_usd": 6000,
+      "row_id": 878,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Soft",
+      "dd_type": "EOD",
+      "entry_price": 327,
+      "activation_fee": 0,
+      "dd_usd": 4500,
       "dll_usd": 3000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $100,000 749 375",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "Day Soft $150,000 $ 327 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "Instant $100,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $150,000 $ 327 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "Instant $100,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 845,
-      "category": "forex",
-      "size": 200000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 1349,
-      "dd_usd": 12000,
-      "dll_usd": 6000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $200,000 1349 675",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant $200,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant $200,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 846,
-      "category": "forex",
-      "size": 400000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 2349,
-      "dd_usd": 24000,
-      "dll_usd": 12000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $400,000 2349 1175",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant $400,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant $400,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 847,
-      "category": "forex",
-      "size": 500000,
-      "type": "Direct",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "Instant",
-      "entry_price": 3997,
-      "dd_usd": 30000,
-      "dll_usd": 15000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type Instant Platform MT5 Account Size $500,000 3997 1999",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "Instant $500,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "Instant $500,000 Profit Target None Daily Loss 3% Max Loss 6%",
-          "url": "https://fundingtraders.com/"
-        }
-      }
-    },
-    {
-      "row_id": 868,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 59,
-      "dd_usd": 500,
-      "dll_usd": 150,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $5,000 59 30",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step $5,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step $5,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $150,000 $ 327 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "target_pct": {
-          "quote": "1-Step $5,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Soft $150,000 $ 327 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
-      },
-      "target_pct": 10
+      }
     },
     {
-      "row_id": 869,
-      "category": "forex",
+      "row_id": 879,
+      "category": "futures",
       "size": 10000,
       "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 109,
-      "dd_usd": 1000,
-      "dll_usd": 300,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "dd_type": "EOD",
+      "entry_price": 65,
+      "activation_fee": 0,
+      "dd_usd": 400,
+      "dll_usd": 220,
+      "target_pct": 8,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $10,000 109 55",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "Day Flex $10,000 $ 65 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "1-Step $10,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $10,000 $ 65 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "1-Step $10,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $10,000 $ 65 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "target_pct": {
-          "quote": "1-Step $10,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $10,000 $ 65 / MONTH $800 PROFIT TARGET $220 DAILY LOSS LIMIT $400 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
-      },
-      "target_pct": 10
+      }
     },
     {
-      "row_id": 870,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 229,
-      "dd_usd": 2500,
-      "dll_usd": 750,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $25,000 229 115",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step $25,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step $25,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step $25,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 871,
-      "category": "forex",
+      "row_id": 880,
+      "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 329,
-      "dd_usd": 5000,
-      "dll_usd": 1500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "dd_type": "EOD",
+      "entry_price": 147,
+      "activation_fee": 0,
+      "dd_usd": 2000,
+      "dll_usd": 1100,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $50,000 329 165",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "Day Flex $50,000 $ 147 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "1-Step $50,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $50,000 $ 147 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "1-Step $50,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $50,000 $ 147 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "target_pct": {
-          "quote": "1-Step $50,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $50,000 $ 147 / MONTH $3,000 PROFIT TARGET $1,100 DAILY LOSS LIMIT $2,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
-      },
-      "target_pct": 10
+      }
     },
     {
-      "row_id": 872,
-      "category": "forex",
+      "row_id": 881,
+      "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 589,
-      "dd_usd": 10000,
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "dd_type": "EOD",
+      "entry_price": 227,
+      "activation_fee": 0,
+      "dd_usd": 3000,
+      "dll_usd": 2200,
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
+      "evidence": {
+        "entry_price": {
+          "quote": "Day Flex $100,000 $ 227 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_usd": {
+          "quote": "Day Flex $100,000 $ 227 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dll_usd": {
+          "quote": "Day Flex $100,000 $ 227 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "target_pct": {
+          "quote": "Day Flex $100,000 $ 227 / MONTH $6,000 PROFIT TARGET $2,200 DAILY LOSS LIMIT $3,000 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
+        }
+      }
+    },
+    {
+      "row_id": 882,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "TradingView / Tradovate",
+      "variant_name": "Day Flex",
+      "dd_type": "EOD",
+      "entry_price": 377,
+      "activation_fee": 0,
+      "dd_usd": 4500,
       "dll_usd": 3000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
+      "target_pct": 6,
+      "split_pct": 90,
+      "source_url": "https://uprofit.com/day-programs",
       "evidence": {
         "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $100,000 589 295",
-          "url": "https://app.fundingtraders.com/express_checkout"
+          "quote": "Day Flex $150,000 $ 377 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "activation_fee": {
+          "quote": "No activation fee",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "dd_type": {
+          "quote": "Demonstrate your trading skills by following our simplified objectives, reach the Profit Target, and take advantage of your EOD Drawdown.",
+          "url": "https://uprofit.com/day-programs"
         },
         "dd_usd": {
-          "quote": "1-Step $100,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $150,000 $ 377 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "dll_usd": {
-          "quote": "1-Step $100,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $150,000 $ 377 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
         },
         "target_pct": {
-          "quote": "1-Step $100,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
+          "quote": "Day Flex $150,000 $ 377 / MONTH $9,000 PROFIT TARGET $3,000 DAILY LOSS LIMIT $4,500 DRAWDOWN",
+          "url": "https://uprofit.com/day-programs"
+        },
+        "split_pct": {
+          "quote": "Keep 90% of your profits.",
+          "url": "https://uprofit.com/day-programs"
         }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 873,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 999,
-      "dd_usd": 20000,
-      "dll_usd": 6000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $200,000 999 500",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step $200,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step $200,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step $200,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 874,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "1-Step",
-      "entry_price": 2997,
-      "dd_usd": 50000,
-      "dll_usd": 15000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 1-Step Platform MT5 Account Size $500,000 2997 1499",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "1-Step $500,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "1-Step $500,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "1-Step $500,000 Profit Target 10% Daily Loss 3% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 854,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 79,
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $5,000 79 40",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 855,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 129,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $10,000 129 65",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 856,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 259,
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $25,000 259 130",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 857,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 379,
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $50,000 379 190",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 858,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 669,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $100,000 669 335",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 859,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 1099,
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $200,000 1099 550",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 860,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Day",
-      "entry_price": 3297,
-      "dd_usd": 50000,
-      "dll_usd": 25000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $500,000 3297 1649",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Day $500,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Day $500,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Day $500,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 848,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 90,
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $5,000 90 45",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10 $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10 $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Pro10 $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 849,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 150,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $10,000 150 75",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10 $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10 $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Pro10 $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 850,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 290,
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $25,000 290 145",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10 $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10 $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Pro10 $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 851,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 430,
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $50,000 430 215",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10 $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10 $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Pro10 $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 852,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 750,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $100,000 750 375",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10 $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10 $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Pro10 $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 853,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Pro10",
-      "entry_price": 1250,
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $200,000 1250 625",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Pro10 $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Pro10 $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Pro10 $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 861,
-      "category": "forex",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 108,
-      "dd_usd": 500,
-      "dll_usd": 250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $5,000 108 54",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $5,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 862,
-      "category": "forex",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 180,
-      "dd_usd": 1000,
-      "dll_usd": 500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $10,000 180 90",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $10,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 863,
-      "category": "forex",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 348,
-      "dd_usd": 2500,
-      "dll_usd": 1250,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $25,000 348 174",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $25,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 864,
-      "category": "forex",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 516,
-      "dd_usd": 5000,
-      "dll_usd": 2500,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $50,000 516 258",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $50,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 865,
-      "category": "forex",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 900,
-      "dd_usd": 10000,
-      "dll_usd": 5000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $100,000 900 450",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $100,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 866,
-      "category": "forex",
-      "size": 200000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 1500,
-      "dd_usd": 20000,
-      "dll_usd": 10000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $200,000 1500 750",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $200,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
-    },
-    {
-      "row_id": 867,
-      "category": "forex",
-      "size": 500000,
-      "type": "Evaluation",
-      "platform": "MT5 / TradeLocker",
-      "variant_name": "2-Step Swing",
-      "entry_price": 4497,
-      "dd_usd": 50000,
-      "dll_usd": 25000,
-      "source_url": "https://app.fundingtraders.com/express_checkout",
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Type 2-Step Platform MT5 Account Size $500,000 4497 2249",
-          "url": "https://app.fundingtraders.com/express_checkout"
-        },
-        "dd_usd": {
-          "quote": "2-Step Swing $500,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "dll_usd": {
-          "quote": "2-Step Swing $500,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        },
-        "target_pct": {
-          "quote": "2-Step Swing $500,000 Profit Target Phase 1 10% Phase 2 5% Daily Loss 5% Max Loss 10%",
-          "url": "https://fundingtraders.com/"
-        }
-      },
-      "target_pct": 10
+      }
     }
   ]
 }
