@@ -1,452 +1,1391 @@
 {
   "role": "verifier",
-  "run_id": "20261224T120814-alpha-futures",
-  "finished_at": "2026-12-24T12:30:17.177Z",
+  "run_id": "20261224T131330-apex-trader-funding",
+  "finished_at": "2026-12-24T14:35:00.000Z",
   "status": "partial",
-  "notes": "Total known programs: 23. Programs written: 23; programs with verified entry_price: 23. Started_at: 2026-12-24T12:08:14Z. Cloud Browser/Browser Use standalone getState succeeded; used the official Alpha Futures homepage checkout, the OPS 003 product/checkout, and the rendered plan selector. Firecrawl and web search were not used because the cloud browser succeeded. Read and switched the live checkout through Zero, Standard, Direct, Advanced, OPS 002 and OPS 003; selected AlphaTrader and inspected the available account sizes, plus the Zero no-Daily-Loss-Guard and Standard no-consistency add-ons. Exact platform strings retained from tasks.json. Official homepage states all plans use an EOD trailing Maximum Loss Limit based on the highest end-of-day balance and stopping at starting balance, Zero evaluations have no consistency rule, Standard uses 50%, Advanced uses 40%, Advanced has no Daily Loss Guard, and performance fees are 90%. OPS 003 product/checkout explicitly shows static drawdown, no daily loss guard, no consistency rule, one-time fee, 90% split, and list prices $70/$110/$190 with 50% coupon code STATIC; entry_price uses list price and discount_pct is omitted because the coupon is code-based. OPS 002 checkout showed list price $329 and applied code DAILY sale $230.30; entry_price uses list price. Current coupon text observed: ALPHA40, ALPHA50, DAILY, STATIC, and XMASBOGO40; coupon discounts were not put in discount_pct. No discontinued rows. Partial because the live public checkout did not expose size-specific profit targets/max-loss/daily-loss dollar fields for Zero, Standard, Advanced or Direct, and the exact checkout add-on/platform matrices beyond the selected AlphaTrader state were not independently evidenced; those fields are omitted rather than inferred. OPS 001 was visibly sold out and was not listed. NO_PRICE_ROWS: none.",
+  "notes": "Total known programs: 69. Programs written: 69; programs with verified entry_price: 69. Started_at: 2026-12-24T13:13:30Z. Cloud Browser/Browser Use standalone getState succeeded. The first official Apex homepage load showed Cloudflare “Performing security verification”; after one 55-second wait and reload, the official homepage, live product configurator, instant-funding URL and legacy-products page rendered successfully. Firecrawl and web search were not used because the cloud browser recovered. Audited the rendered current catalog through vendor selectors Tradovate, Rithmic and Wealthcharts, type selectors Intraday Trail and EOD Trail, fee selectors Standard and No Activation Fee, sizes 25K/50K/100K/150K, and the official Instant Funding 50K URL. The current configurator displayed list price and a 90% coupon price; entry_price uses the undiscounted list price and discount_pct is omitted because the discount requires a coupon. Current EOD and Intraday rows have visible profit target, max drawdown, drawdown type and (for EOD) daily loss limit. The current No Activation Fee variants visibly state the fee variant; activation_fee is 0 for those rows. The Instant 50K page visibly states no evaluation, $1,500 max drawdown, Intraday Trail, $1,000 hard daily loss limit and 100% split. The official legacy-products page states these are legacy products available for a limited time, and visibly lists all six sizes across Tradovate, WealthCharts and Rithmic; legacy rows include the visible one-time PA fee of $89 and monthly list prices. Legacy drawdown is labelled Trailing Threshold rather than EOD/Intraday, so dd_type is omitted. Coupon prices are not put in discount_pct. No discontinued rows. Remaining limitation: the current site exposes one Instant Funding size (50K) and the legacy page does not expose a permitted dd_type label beyond Trailing Threshold; no unsupported inference was made. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://alpha-futures.com",
+  "site_url": "https://apextraderfunding.com/",
   "programs": [
     {
-      "row_id": 790,
-      "category": "futures",
-      "size": 5000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "OPS 003 Static",
-      "entry_price": 70,
-      "source_url": "https://alpha-futures.com/ops-003",
-      "dd_type": "Static",
-      "reset_fee": 0,
-      "dd_usd": 200,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "5K: $35 Normally $70; Profit Target $400; Max Loss (static) $200; Drawdown Static, no trailing; Evaluation reset None; Fee One-time, no subscription",
-          "url": "https://alpha-futures.com/ops-003"
-        }
-      }
-    },
-    {
-      "row_id": 788,
-      "category": "futures",
-      "size": 10000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "OPS 003 Static",
-      "entry_price": 110,
-      "source_url": "https://alpha-futures.com/ops-003",
-      "dd_type": "Static",
-      "reset_fee": 0,
-      "dd_usd": 400,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "10K: $55 Normally $110; Profit Target $800; Max Loss (static) $400; Drawdown Static, no trailing; Evaluation reset None; Fee One-time, no subscription",
-          "url": "https://alpha-futures.com/ops-003"
-        }
-      }
-    },
-    {
-      "row_id": 789,
-      "category": "futures",
-      "size": 15000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "OPS 003 Static",
-      "entry_price": 190,
-      "source_url": "https://alpha-futures.com/ops-003",
-      "dd_type": "Static",
-      "reset_fee": 0,
-      "dd_usd": 600,
-      "target_pct": 8,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "15K: $95 Normally $190; Profit Target $1,200; Max Loss (static) $600; Drawdown Static, no trailing; Evaluation reset None; Fee One-time, no subscription",
-          "url": "https://alpha-futures.com/ops-003"
-        }
-      }
-    },
-    {
-      "row_id": 91,
-      "category": "futures",
-      "size": 25000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "entry_price": 349,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Direct Size $25,000 Platform AlphaTrader Price $349.00 Total due One-time payment $349.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 92,
-      "category": "futures",
-      "size": 50000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "entry_price": 519,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Direct Size $50,000 Platform AlphaTrader Price $519.00 Total due One-time payment $519.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 93,
-      "category": "futures",
-      "size": 100000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "entry_price": 689,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Direct Size $100,000 Platform AlphaTrader Price $689.00 Total due One-time payment $689.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 94,
-      "category": "futures",
-      "size": 150000,
-      "type": "Direct",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Direct Qualified",
-      "entry_price": 859,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Direct Size $150,000 Platform AlphaTrader Price $859.00 Total due One-time payment $859.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 82,
-      "category": "futures",
+      "category": "Futures Prop",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation",
-      "entry_price": 89,
-      "source_url": "https://alpha-futures.com/",
+      "platform": "Rithmic",
+      "variant_name": "EOD 25K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
       "dd_type": "EOD",
-      "monthly_fee": 89,
-      "split_pct": 90,
+      "entry_price": 890,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "activation_fee": 0,
       "evidence": {
         "entry_price": {
-          "quote": "Account Zero Size $25,000 Platform AlphaTrader Price $89.00 Total due Billed monthly until you pass $89.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "EOD 25K No Fee Rithmic: 25K Rithmic One-time fee $890.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type End Of Day; Daily Loss Limit $500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 419
     },
     {
-      "row_id": 83,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation",
-      "entry_price": 169,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 169,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Zero Size $50,000 Platform AlphaTrader Price $169.00 Total due Billed monthly until you pass $169.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 84,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation",
-      "entry_price": 279,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 279,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Zero Size $100,000 Platform AlphaTrader Price $279.00 Total due Billed monthly until you pass $279.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 699,
-      "category": "futures",
+      "category": "Futures Prop",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
-      "entry_price": 119,
-      "source_url": "https://alpha-futures.com/",
+      "platform": "Tradovate",
+      "variant_name": "EOD 25K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
       "dd_type": "EOD",
-      "monthly_fee": 119,
-      "split_pct": 90,
+      "entry_price": 890,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "activation_fee": 0,
       "evidence": {
         "entry_price": {
-          "quote": "Account Zero Size $25,000 Platform AlphaTrader Price $89.00 Add-on No Daily Loss Guard (+$30) Total due Billed monthly until you pass $119.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "EOD 25K No Fee Tradovate: 25K Tradovate One-time fee $890.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type End Of Day; Daily Loss Limit $500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 42
     },
     {
-      "row_id": 701,
-      "category": "futures",
-      "size": 50000,
+      "category": "Futures Prop",
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 25K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 890,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 25K No Fee WealthCharts: 25K WealthCharts One-time fee $890.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type End Of Day; Daily Loss Limit $500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 420
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 25K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 490,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 25K Standard Rithmic: 25K Rithmic One-time fee $490.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type End Of Day; Daily Loss Limit $500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 414
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 25K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 490,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 25K Standard Tradovate: 25K Tradovate One-time fee $490.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type End Of Day; Daily Loss Limit $500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 38
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 25K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 490,
+      "dd_usd": 1000,
+      "dll_usd": 500,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 25K Standard WealthCharts: 25K WealthCharts One-time fee $490.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type End Of Day; Daily Loss Limit $500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 415
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 25K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 690,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 25K No Fee Rithmic: 25K Rithmic One-time fee $690.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 459
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 25K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 690,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 25K No Fee Tradovate: 25K Tradovate One-time fee $690.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 34
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 25K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 690,
+      "dd_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 25K No Fee WealthCharts: 25K WealthCharts One-time fee $690.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 460
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 25K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
       "entry_price": 219,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 219,
-      "split_pct": 90,
+      "dd_usd": 1000,
+      "target_pct": 6,
       "evidence": {
         "entry_price": {
-          "quote": "Account Zero Size $50,000 Platform AlphaTrader Price $169.00 Add-on No Daily Loss Guard (+$50) Total due Billed monthly until you pass $219.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "Intraday 25K Standard Rithmic: 25K Rithmic One-time fee $219.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 454
     },
     {
-      "row_id": 697,
-      "category": "futures",
-      "size": 100000,
+      "category": "Futures Prop",
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
-      "entry_price": 349,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 349,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Zero Size $100,000 Platform AlphaTrader Price $279.00 Add-on No Daily Loss Guard (+$70) Total due Billed monthly until you pass $349.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 85,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation",
-      "entry_price": 149,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 149,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Standard Size $50,000 Platform AlphaTrader Price $149.00 Total due Billed monthly until you pass $149.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 86,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation",
-      "entry_price": 249,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 249,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Standard Size $100,000 Platform AlphaTrader Price $249.00 Total due Billed monthly until you pass $249.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 87,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation",
-      "entry_price": 349,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 349,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Standard Size $150,000 Platform AlphaTrader Price $349.00 Total due Billed monthly until you pass $349.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 700,
-      "category": "futures",
-      "size": 50000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 25K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
       "entry_price": 219,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 219,
-      "split_pct": 90,
+      "dd_usd": 1000,
+      "target_pct": 6,
       "evidence": {
         "entry_price": {
-          "quote": "Account Standard Size $50,000 Platform AlphaTrader Price $149.00 Add-on No consistency rule (+$70) Total due Billed monthly until you pass $219.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "Intraday 25K Standard Tradovate: 25K Tradovate One-time fee $219.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 30
     },
     {
-      "row_id": 696,
-      "category": "futures",
-      "size": 100000,
+      "category": "Futures Prop",
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation (No Consistency Rule)",
-      "entry_price": 339,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 339,
-      "split_pct": 90,
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 25K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 219,
+      "dd_usd": 1000,
+      "target_pct": 6,
       "evidence": {
         "entry_price": {
-          "quote": "Account Standard Size $100,000 Platform AlphaTrader Price $249.00 Add-on No consistency rule (+$90) Total due Billed monthly until you pass $339.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "Intraday 25K Standard WealthCharts: 25K WealthCharts One-time fee $219.00; account rules: Profit Target $1,500; Max Drawdown $1,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 455
     },
     {
-      "row_id": 698,
-      "category": "futures",
-      "size": 150000,
+      "category": "Futures Prop",
+      "size": 25000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Standard Evaluation (No Consistency Rule)",
-      "entry_price": 459,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 459,
-      "split_pct": 90,
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 25K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 197,
+      "monthly_fee": 197,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 1500,
       "evidence": {
         "entry_price": {
-          "quote": "Account Standard Size $150,000 Platform AlphaTrader Price $349.00 Add-on No consistency rule (+$110) Total due Billed monthly until you pass $459.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "Legacy Eval Rithmic 25K: STARTING CAPITAL $25,000; Profit Goal $1,500; Trailing Threshold $1,500; One-Time PA Fee $89.00; 197/Month 19.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
         }
-      }
+      },
+      "row_id": 58
     },
     {
-      "row_id": 88,
-      "category": "futures",
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 25K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 227,
+      "monthly_fee": 227,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 1500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Tradovate 25K: STARTING CAPITAL $25,000; Profit Goal $1,500; Trailing Threshold $1,500; One-Time PA Fee $89.00; 227/Month 22.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 46
+    },
+    {
+      "category": "Futures Prop",
+      "size": 25000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 25K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 197,
+      "monthly_fee": 197,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 1500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval WealthCharts 25K: STARTING CAPITAL $25,000; Profit Goal $1,500; Trailing Threshold $1,500; One-Time PA Fee $89.00; 197/Month 19.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 52
+    },
+    {
+      "category": "Futures Prop",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Advanced Evaluation",
-      "entry_price": 209,
-      "source_url": "https://alpha-futures.com/",
+      "platform": "Rithmic",
+      "variant_name": "EOD 50K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
       "dd_type": "EOD",
-      "monthly_fee": 209,
-      "split_pct": 90,
+      "entry_price": 1090,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
       "evidence": {
         "entry_price": {
-          "quote": "Account Advanced Size $50,000 Platform AlphaTrader Price $209.00 Total due Billed monthly until you pass $209.00",
-          "url": "https://alpha-futures.com/"
+          "quote": "EOD 50K No Fee Rithmic: 50K Rithmic One-time fee $1090.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type End Of Day; Daily Loss Limit $1,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 429
     },
     {
-      "row_id": 89,
-      "category": "futures",
-      "size": 100000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Advanced Evaluation",
-      "entry_price": 349,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 349,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Advanced Size $100,000 Platform AlphaTrader Price $349.00 Total due Billed monthly until you pass $349.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 90,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Advanced Evaluation",
-      "entry_price": 489,
-      "source_url": "https://alpha-futures.com/",
-      "dd_type": "EOD",
-      "monthly_fee": 489,
-      "split_pct": 90,
-      "evidence": {
-        "entry_price": {
-          "quote": "Account Advanced Size $150,000 Platform AlphaTrader Price $489.00 Total due Billed monthly until you pass $489.00",
-          "url": "https://alpha-futures.com/"
-        }
-      }
-    },
-    {
-      "row_id": 737,
-      "category": "futures",
+      "category": "Futures Prop",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Alpha Trader / supported futures platforms",
-      "variant_name": "Alpha Daily",
-      "entry_price": 329,
-      "source_url": "https://alpha-futures.com/",
+      "platform": "Tradovate",
+      "variant_name": "EOD 50K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
       "dd_type": "EOD",
-      "reset_fee": 0,
-      "dd_usd": 1750,
-      "target_pct": 8,
-      "split_pct": 90,
+      "entry_price": 1090,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
       "evidence": {
         "entry_price": {
-          "quote": "OPS 002 $50,000 $230.30 Normally $329.00 One-time; Profit Target 8% ($4,000); Max Loss 3.5% end of day ($1,750); Daily Loss Guard None; Consistency 40%; 90% split",
-          "url": "https://alpha-futures.com/"
+          "quote": "EOD 50K No Fee Tradovate: 50K Tradovate One-time fee $1090.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type End Of Day; Daily Loss Limit $1,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
         }
-      }
+      },
+      "row_id": 43
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 50K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1090,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 50K No Fee WealthCharts: 50K WealthCharts One-time fee $1090.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type End Of Day; Daily Loss Limit $1,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 430
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 50K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 599,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 50K Standard Rithmic: 50K Rithmic One-time fee $599.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type End Of Day; Daily Loss Limit $1,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 424
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 50K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 599,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 50K Standard Tradovate: 50K Tradovate One-time fee $599.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type End Of Day; Daily Loss Limit $1,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 39
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 50K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 599,
+      "dd_usd": 2000,
+      "dll_usd": 1000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 50K Standard WealthCharts: 50K WealthCharts One-time fee $599.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type End Of Day; Daily Loss Limit $1,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 425
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 50K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 890,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50K No Fee Rithmic: 50K Rithmic One-time fee $890.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 469
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 50K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 890,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50K No Fee Tradovate: 50K Tradovate One-time fee $890.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 35
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 50K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 890,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50K No Fee WealthCharts: 50K WealthCharts One-time fee $890.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 470
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 50K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 269,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50K Standard Rithmic: 50K Rithmic One-time fee $269.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 464
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 50K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 269,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50K Standard Tradovate: 50K Tradovate One-time fee $269.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 31
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 50K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 269,
+      "dd_usd": 2000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 50K Standard WealthCharts: 50K WealthCharts One-time fee $269.00; account rules: Profit Target $3,000; Max Drawdown $2,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 465
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 247,
+      "monthly_fee": 247,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 2500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Rithmic 50K: STARTING CAPITAL $50,000; Profit Goal $3,000; Trailing Threshold $2,500; One-Time PA Fee $89.00; 247/Month 24.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 59
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 277,
+      "monthly_fee": 277,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 2500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Tradovate 50K: STARTING CAPITAL $50,000; Profit Goal $3,000; Trailing Threshold $2,500; One-Time PA Fee $89.00; 277/Month 27.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 47
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 247,
+      "monthly_fee": 247,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 2500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval WealthCharts 50K: STARTING CAPITAL $50,000; Profit Goal $3,000; Trailing Threshold $2,500; One-Time PA Fee $89.00; 247/Month 24.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 53
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Instant Funding",
+      "platform": "Rithmic",
+      "variant_name": "Instant Rithmic 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 1790,
+      "dd_type": "Intraday",
+      "dd_usd": 1500,
+      "dll_usd": 1000,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "Instant Rithmic 50K: $50K Instant Sim Funded - Intraday; Starting Sim Capital $50,000; Max Drawdown $1,500; Drawdown Type Intraday Trail; Daily Loss Limit (Hard Breach) $1,000; Profit Split N/A - 100%; ONE TIME FEE. NO REBILL $1,790.00",
+          "url": "https://apextraderfunding.com/?picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+        }
+      },
+      "row_id": 513
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Instant Funding",
+      "platform": "Tradovate",
+      "variant_name": "Instant Tradovate 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 1790,
+      "dd_type": "Intraday",
+      "dd_usd": 1500,
+      "dll_usd": 1000,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "Instant Tradovate 50K: $50K Instant Sim Funded - Intraday; Starting Sim Capital $50,000; Max Drawdown $1,500; Drawdown Type Intraday Trail; Daily Loss Limit (Hard Breach) $1,000; Profit Split N/A - 100%; ONE TIME FEE. NO REBILL $1,790.00",
+          "url": "https://apextraderfunding.com/?picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+        }
+      },
+      "row_id": 512
+    },
+    {
+      "category": "Futures Prop",
+      "size": 50000,
+      "type": "Instant Funding",
+      "platform": "WealthCharts",
+      "variant_name": "Instant WealthCharts 50K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 1790,
+      "dd_type": "Intraday",
+      "dd_usd": 1500,
+      "dll_usd": 1000,
+      "split_pct": 100,
+      "evidence": {
+        "entry_price": {
+          "quote": "Instant WealthCharts 50K: $50K Instant Sim Funded - Intraday; Starting Sim Capital $50,000; Max Drawdown $1,500; Drawdown Type Intraday Trail; Daily Loss Limit (Hard Breach) $1,000; Profit Split N/A - 100%; ONE TIME FEE. NO REBILL $1,790.00",
+          "url": "https://apextraderfunding.com/?picker_type=intraday-trail&picker_balance=50k&picker_fee=instant"
+        }
+      },
+      "row_id": 514
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 100K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1590,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 100K No Fee Rithmic: 100K Rithmic One-time fee $1590.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type End Of Day; Daily Loss Limit $1,500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 439
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 100K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1590,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 100K No Fee Tradovate: 100K Tradovate One-time fee $1590.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type End Of Day; Daily Loss Limit $1,500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 44
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 100K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1590,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 100K No Fee WealthCharts: 100K WealthCharts One-time fee $1590.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type End Of Day; Daily Loss Limit $1,500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 440
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 100K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1190,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 100K Standard Rithmic: 100K Rithmic One-time fee $1190.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type End Of Day; Daily Loss Limit $1,500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 434
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 100K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1190,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 100K Standard Tradovate: 100K Tradovate One-time fee $1190.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type End Of Day; Daily Loss Limit $1,500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 40
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 100K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 1190,
+      "dd_usd": 3000,
+      "dll_usd": 1500,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 100K Standard WealthCharts: 100K WealthCharts One-time fee $1190.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type End Of Day; Daily Loss Limit $1,500; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 435
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 100K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1290,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100K No Fee Rithmic: 100K Rithmic One-time fee $1290.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 479
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 100K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1290,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100K No Fee Tradovate: 100K Tradovate One-time fee $1290.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 36
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 100K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1290,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100K No Fee WealthCharts: 100K WealthCharts One-time fee $1290.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 480
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 100K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 990,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100K Standard Rithmic: 100K Rithmic One-time fee $990.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 474
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 100K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 990,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100K Standard Tradovate: 100K Tradovate One-time fee $990.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 32
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 100K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 990,
+      "dd_usd": 3000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 100K Standard WealthCharts: 100K WealthCharts One-time fee $990.00; account rules: Profit Target $6,000; Max Drawdown $3,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 475
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 100K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 547,
+      "monthly_fee": 547,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Rithmic 100K: STARTING CAPITAL $100,000; Profit Goal $6,000; Trailing Threshold $3,000; One-Time PA Fee $89.00; 547/Month 54.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 60
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 100K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 547,
+      "monthly_fee": 547,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Tradovate 100K: STARTING CAPITAL $100,000; Profit Goal $6,000; Trailing Threshold $3,000; One-Time PA Fee $89.00; 547/Month 54.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 48
+    },
+    {
+      "category": "Futures Prop",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 100K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 547,
+      "monthly_fee": 547,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 3000,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval WealthCharts 100K: STARTING CAPITAL $100,000; Profit Goal $6,000; Trailing Threshold $3,000; One-Time PA Fee $89.00; 547/Month 54.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 54
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 150K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 2590,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 150K No Fee Rithmic: 150K Rithmic One-time fee $2590.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type End Of Day; Daily Loss Limit $2,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 449
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 150K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 2590,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 150K No Fee Tradovate: 150K Tradovate One-time fee $2590.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type End Of Day; Daily Loss Limit $2,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 45
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 150K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 2590,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 150K No Fee WealthCharts: 150K WealthCharts One-time fee $2590.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type End Of Day; Daily Loss Limit $2,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 450
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "EOD 150K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 2190,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 150K Standard Rithmic: 150K Rithmic One-time fee $2190.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type End Of Day; Daily Loss Limit $2,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 444
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "EOD 150K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 2190,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 150K Standard Tradovate: 150K Tradovate One-time fee $2190.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type End Of Day; Daily Loss Limit $2,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 41
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "EOD 150K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "EOD",
+      "entry_price": 2190,
+      "dd_usd": 4000,
+      "dll_usd": 2000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "EOD 150K Standard WealthCharts: 150K WealthCharts One-time fee $2190.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type End Of Day; Daily Loss Limit $2,000; No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 445
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 150K No Fee Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1890,
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150K No Fee Rithmic: 150K Rithmic One-time fee $1890.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 489
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 150K No Fee Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1890,
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150K No Fee Tradovate: 150K Tradovate One-time fee $1890.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 37
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 150K No Fee WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1890,
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "activation_fee": 0,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150K No Fee WealthCharts: 150K WealthCharts One-time fee $1890.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type Intraday Trail; Reset Fee N/A No Activation Fee",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 490
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Intraday 150K Standard Rithmic",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1490,
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150K Standard Rithmic: 150K Rithmic One-time fee $1490.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 484
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Intraday 150K Standard Tradovate",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1490,
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150K Standard Tradovate: 150K Tradovate One-time fee $1490.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 33
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Intraday 150K Standard WealthCharts",
+      "source_url": "https://apextraderfunding.com/",
+      "dd_type": "Intraday",
+      "entry_price": 1490,
+      "dd_usd": 4000,
+      "target_pct": 6,
+      "evidence": {
+        "entry_price": {
+          "quote": "Intraday 150K Standard WealthCharts: 150K WealthCharts One-time fee $1490.00; account rules: Profit Target $9,000; Max Drawdown $4,000; Drawdown Type Intraday Trail; Reset Fee N/A",
+          "url": "https://apextraderfunding.com/"
+        }
+      },
+      "row_id": 485
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 150K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 779,
+      "monthly_fee": 779,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 5000,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Rithmic 150K: STARTING CAPITAL $150,000; Profit Goal $9,000; Trailing Threshold $5,000; One-Time PA Fee $89.00; 779/Month 77.9/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 61
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 150K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 829,
+      "monthly_fee": 829,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 5000,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Tradovate 150K: STARTING CAPITAL $150,000; Profit Goal $9,000; Trailing Threshold $5,000; One-Time PA Fee $89.00; 829/Month 82.9/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 49
+    },
+    {
+      "category": "Futures Prop",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 150K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 779,
+      "monthly_fee": 779,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 5000,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval WealthCharts 150K: STARTING CAPITAL $150,000; Profit Goal $9,000; Trailing Threshold $5,000; One-Time PA Fee $89.00; 779/Month 77.9/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 55
+    },
+    {
+      "category": "Futures Prop",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 250K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 697,
+      "monthly_fee": 697,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 6500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Rithmic 250K: STARTING CAPITAL $250,000; Profit Goal $15,000; Trailing Threshold $6,500; One-Time PA Fee $89.00; 697/Month 69.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 62
+    },
+    {
+      "category": "Futures Prop",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 250K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 747,
+      "monthly_fee": 747,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 6500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Tradovate 250K: STARTING CAPITAL $250,000; Profit Goal $15,000; Trailing Threshold $6,500; One-Time PA Fee $89.00; 747/Month 74.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 50
+    },
+    {
+      "category": "Futures Prop",
+      "size": 250000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 250K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 697,
+      "monthly_fee": 697,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 6500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval WealthCharts 250K: STARTING CAPITAL $250,000; Profit Goal $15,000; Trailing Threshold $6,500; One-Time PA Fee $89.00; 697/Month 69.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 56
+    },
+    {
+      "category": "Futures Prop",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Rithmic",
+      "variant_name": "Legacy Eval Rithmic 300K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 797,
+      "monthly_fee": 797,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 7500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Rithmic 300K: STARTING CAPITAL $300,000; Profit Goal $18,000; Trailing Threshold $7,500; One-Time PA Fee $89.00; 797/Month 79.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 63
+    },
+    {
+      "category": "Futures Prop",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "Tradovate",
+      "variant_name": "Legacy Eval Tradovate 300K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 847,
+      "monthly_fee": 847,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 7500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval Tradovate 300K: STARTING CAPITAL $300,000; Profit Goal $18,000; Trailing Threshold $7,500; One-Time PA Fee $89.00; 847/Month 84.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 51
+    },
+    {
+      "category": "Futures Prop",
+      "size": 300000,
+      "type": "Evaluation",
+      "platform": "WealthCharts",
+      "variant_name": "Legacy Eval WealthCharts 300K",
+      "source_url": "https://apextraderfunding.com/",
+      "entry_price": 797,
+      "monthly_fee": 797,
+      "activation_fee": 89,
+      "target_pct": 6,
+      "dd_usd": 7500,
+      "evidence": {
+        "entry_price": {
+          "quote": "Legacy Eval WealthCharts 300K: STARTING CAPITAL $300,000; Profit Goal $18,000; Trailing Threshold $7,500; One-Time PA Fee $89.00; 797/Month 79.7/Month (with Coupon Code)",
+          "url": "https://apextraderfunding.com/legacy-products/"
+        }
+      },
+      "row_id": 57
     }
   ]
 }
