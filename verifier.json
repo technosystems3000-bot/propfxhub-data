@@ -1,297 +1,450 @@
 {
   "role": "verifier",
-  "run_id": "20261224T111755-tradeday",
-  "finished_at": "2026-12-24T11:32:29.965Z",
-  "status": "ok",
-  "notes": "Total known programs: 12. Programs written: 12; programs with verified entry_price: 12. Started_at: 2026-12-24T11:17:55Z. Cloud Browser/Browser Use standalone getState succeeded and the official TradeDay homepage and official Rules and Fees page rendered successfully. Used Browser Use only; Firecrawl and web search were not used because the cloud browser succeeded. Read the homepage from top to bottom and switched the pricing configurator through Quick Pay and Fast Pass, Intraday and End of Day, and Tradovate/NinjaTrader plus Rithmic platform controls. The exact known platform strings were retained from tasks.json. The Rules and Fees page is marked Last updated: 23 December 2026 and confirms no monthly subscription, no activation fee, and no reset fee; reset_fee and activation_fee are therefore explicitly 0. The live homepage displays a 60% sale with code SALE60 and shows list price plus sale price; entry_price uses the displayed list price, and discount_pct is omitted because the discount requires a coupon code. Rules page also confirms no daily loss limit, 5 Quick Pay days, 3 Fast Pass days, trailing drawdown stopping at starting balance, and up to 90/10 in Funded Live. Price conflict documented: the rules table shows current sale prices, while the live configurator shows the crossed-out/list prices and coupon prices; the configurator is used for entry_price per the source priority. No discontinued rows, no unresolved known rows. NO_PRICE_ROWS: none.",
+  "run_id": "20261224T120814-alpha-futures",
+  "finished_at": "2026-12-24T12:30:17.177Z",
+  "status": "partial",
+  "notes": "Total known programs: 23. Programs written: 23; programs with verified entry_price: 23. Started_at: 2026-12-24T12:08:14Z. Cloud Browser/Browser Use standalone getState succeeded; used the official Alpha Futures homepage checkout, the OPS 003 product/checkout, and the rendered plan selector. Firecrawl and web search were not used because the cloud browser succeeded. Read and switched the live checkout through Zero, Standard, Direct, Advanced, OPS 002 and OPS 003; selected AlphaTrader and inspected the available account sizes, plus the Zero no-Daily-Loss-Guard and Standard no-consistency add-ons. Exact platform strings retained from tasks.json. Official homepage states all plans use an EOD trailing Maximum Loss Limit based on the highest end-of-day balance and stopping at starting balance, Zero evaluations have no consistency rule, Standard uses 50%, Advanced uses 40%, Advanced has no Daily Loss Guard, and performance fees are 90%. OPS 003 product/checkout explicitly shows static drawdown, no daily loss guard, no consistency rule, one-time fee, 90% split, and list prices $70/$110/$190 with 50% coupon code STATIC; entry_price uses list price and discount_pct is omitted because the coupon is code-based. OPS 002 checkout showed list price $329 and applied code DAILY sale $230.30; entry_price uses list price. Current coupon text observed: ALPHA40, ALPHA50, DAILY, STATIC, and XMASBOGO40; coupon discounts were not put in discount_pct. No discontinued rows. Partial because the live public checkout did not expose size-specific profit targets/max-loss/daily-loss dollar fields for Zero, Standard, Advanced or Direct, and the exact checkout add-on/platform matrices beyond the selected AlphaTrader state were not independently evidenced; those fields are omitted rather than inferred. OPS 001 was visibly sold out and was not listed. NO_PRICE_ROWS: none.",
   "discontinued": [],
-  "site_url": "https://www.tradeday.com/",
+  "site_url": "https://alpha-futures.com",
   "programs": [
     {
-      "row_id": 891,
+      "row_id": 790,
+      "category": "futures",
+      "size": 5000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "OPS 003 Static",
+      "entry_price": 70,
+      "source_url": "https://alpha-futures.com/ops-003",
+      "dd_type": "Static",
+      "reset_fee": 0,
+      "dd_usd": 200,
+      "target_pct": 8,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "5K: $35 Normally $70; Profit Target $400; Max Loss (static) $200; Drawdown Static, no trailing; Evaluation reset None; Fee One-time, no subscription",
+          "url": "https://alpha-futures.com/ops-003"
+        }
+      }
+    },
+    {
+      "row_id": 788,
+      "category": "futures",
+      "size": 10000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "OPS 003 Static",
+      "entry_price": 110,
+      "source_url": "https://alpha-futures.com/ops-003",
+      "dd_type": "Static",
+      "reset_fee": 0,
+      "dd_usd": 400,
+      "target_pct": 8,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "10K: $55 Normally $110; Profit Target $800; Max Loss (static) $400; Drawdown Static, no trailing; Evaluation reset None; Fee One-time, no subscription",
+          "url": "https://alpha-futures.com/ops-003"
+        }
+      }
+    },
+    {
+      "row_id": 789,
+      "category": "futures",
+      "size": 15000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "OPS 003 Static",
+      "entry_price": 190,
+      "source_url": "https://alpha-futures.com/ops-003",
+      "dd_type": "Static",
+      "reset_fee": 0,
+      "dd_usd": 600,
+      "target_pct": 8,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "15K: $95 Normally $190; Profit Target $1,200; Max Loss (static) $600; Drawdown Static, no trailing; Evaluation reset None; Fee One-time, no subscription",
+          "url": "https://alpha-futures.com/ops-003"
+        }
+      }
+    },
+    {
+      "row_id": 91,
+      "category": "futures",
+      "size": 25000,
+      "type": "Direct",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "entry_price": 349,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Direct Size $25,000 Platform AlphaTrader Price $349.00 Total due One-time payment $349.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 92,
+      "category": "futures",
+      "size": 50000,
+      "type": "Direct",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "entry_price": 519,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Direct Size $50,000 Platform AlphaTrader Price $519.00 Total due One-time payment $519.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 93,
+      "category": "futures",
+      "size": 100000,
+      "type": "Direct",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "entry_price": 689,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Direct Size $100,000 Platform AlphaTrader Price $689.00 Total due One-time payment $689.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 94,
+      "category": "futures",
+      "size": 150000,
+      "type": "Direct",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Direct Qualified",
+      "entry_price": 859,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Direct Size $150,000 Platform AlphaTrader Price $859.00 Total due One-time payment $859.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 82,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Fast-Pass EOD",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "entry_price": 89,
+      "source_url": "https://alpha-futures.com/",
       "dd_type": "EOD",
-      "entry_price": 173,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 1000,
+      "monthly_fee": 89,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "End of Day 25k $173 one-time fee; Profit Target $1,500; Trailing Max Drawdown $1,000 (calculated End of Day); Consistency 45%; Min Trading Days 3; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Zero Size $25,000 Platform AlphaTrader Price $89.00 Total due Billed monthly until you pass $89.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 892,
+      "row_id": 83,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Fast-Pass EOD",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "entry_price": 169,
+      "source_url": "https://alpha-futures.com/",
       "dd_type": "EOD",
-      "entry_price": 248,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 2000,
+      "monthly_fee": 169,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "End of Day 50k $248 one-time fee; Profit Target $3,000; Trailing Max Drawdown $2,000 (calculated End of Day); Consistency 45%; Min Trading Days 3; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Zero Size $50,000 Platform AlphaTrader Price $169.00 Total due Billed monthly until you pass $169.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 893,
+      "row_id": 84,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Fast-Pass EOD",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation",
+      "entry_price": 279,
+      "source_url": "https://alpha-futures.com/",
       "dd_type": "EOD",
-      "entry_price": 498,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 3000,
+      "monthly_fee": 279,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "End of Day 100k $498 one-time fee; Profit Target $6,000; Trailing Max Drawdown $3,000 (calculated End of Day); Consistency 45%; Min Trading Days 3; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Zero Size $100,000 Platform AlphaTrader Price $279.00 Total due Billed monthly until you pass $279.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 894,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Fast-Pass EOD",
-      "dd_type": "EOD",
-      "entry_price": 725,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 4500,
-      "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
-      "evidence": {
-        "quote": "End of Day 150k $725 one-time fee; Profit Target $9,000; Trailing Max Drawdown $4,500 (calculated End of Day); Consistency 45%; Min Trading Days 3; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
-        }
-      }
-    },
-    {
-      "row_id": 887,
+      "row_id": 699,
       "category": "futures",
       "size": 25000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Quick-Pay EOD",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "entry_price": 119,
+      "source_url": "https://alpha-futures.com/",
       "dd_type": "EOD",
-      "entry_price": 124,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 1000,
+      "monthly_fee": 119,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "End of Day (Intraday Funded Drawdown) 25k $124 one-time fee; Profit Target $1,500; Trailing Max Drawdown $1,000 (calculated End of Day); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Zero Size $25,000 Platform AlphaTrader Price $89.00 Add-on No Daily Loss Guard (+$30) Total due Billed monthly until you pass $119.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 888,
+      "row_id": 701,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Quick-Pay EOD",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "entry_price": 219,
+      "source_url": "https://alpha-futures.com/",
       "dd_type": "EOD",
-      "entry_price": 174,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 2000,
+      "monthly_fee": 219,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "End of Day (Intraday Funded Drawdown) 50k $174 one-time fee; Profit Target $3,000; Trailing Max Drawdown $2,000 (calculated End of Day); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Zero Size $50,000 Platform AlphaTrader Price $169.00 Add-on No Daily Loss Guard (+$50) Total due Billed monthly until you pass $219.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 889,
+      "row_id": 697,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Quick-Pay EOD",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Zero Evaluation (No Daily Loss Guard)",
+      "entry_price": 349,
+      "source_url": "https://alpha-futures.com/",
       "dd_type": "EOD",
-      "entry_price": 298,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 3000,
+      "monthly_fee": 349,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "End of Day (Intraday Funded Drawdown) 100k $298 one-time fee; Profit Target $6,000; Trailing Max Drawdown $3,000 (calculated End of Day); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Zero Size $100,000 Platform AlphaTrader Price $279.00 Add-on No Daily Loss Guard (+$70) Total due Billed monthly until you pass $349.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 890,
-      "category": "futures",
-      "size": 150000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader / Rithmic",
-      "variant_name": "Quick-Pay EOD",
-      "dd_type": "EOD",
-      "entry_price": 440,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 4500,
-      "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
-      "evidence": {
-        "quote": "End of Day (Intraday Funded Drawdown) 150k $440 one-time fee; Profit Target $9,000; Trailing Max Drawdown $4,500 (calculated End of Day); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
-        }
-      }
-    },
-    {
-      "row_id": 883,
-      "category": "futures",
-      "size": 25000,
-      "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader",
-      "variant_name": "Quick-Pay Intraday",
-      "dd_type": "Intraday",
-      "entry_price": 99,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 1000,
-      "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
-      "evidence": {
-        "quote": "Intraday 25k $99 one-time fee; Profit Target $1,500; Trailing Max Drawdown $1,000 (calculated Intraday); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
-        }
-      }
-    },
-    {
-      "row_id": 884,
+      "row_id": 85,
       "category": "futures",
       "size": 50000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader",
-      "variant_name": "Quick-Pay Intraday",
-      "dd_type": "Intraday",
-      "entry_price": 124,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 2000,
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "entry_price": 149,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 149,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "Intraday 50k $124 one-time fee; Profit Target $3,000; Trailing Max Drawdown $2,000 (calculated Intraday); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Standard Size $50,000 Platform AlphaTrader Price $149.00 Total due Billed monthly until you pass $149.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 885,
+      "row_id": 86,
       "category": "futures",
       "size": 100000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader",
-      "variant_name": "Quick-Pay Intraday",
-      "dd_type": "Intraday",
-      "entry_price": 248,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 3000,
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "entry_price": 249,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 249,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "Intraday 100k $248 one-time fee; Profit Target $6,000; Trailing Max Drawdown $3,000 (calculated Intraday); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Standard Size $100,000 Platform AlphaTrader Price $249.00 Total due Billed monthly until you pass $249.00",
+          "url": "https://alpha-futures.com/"
         }
       }
     },
     {
-      "row_id": 886,
+      "row_id": 87,
       "category": "futures",
       "size": 150000,
       "type": "Evaluation",
-      "platform": "Tradovate / NinjaTrader",
-      "variant_name": "Quick-Pay Intraday",
-      "dd_type": "Intraday",
-      "entry_price": 398,
-      "activation_fee": 0,
-      "reset_fee": 0,
-      "target_pct": 6,
-      "dd_usd": 4500,
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation",
+      "entry_price": 349,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 349,
       "split_pct": 90,
-      "source_url": "https://www.tradeday.com/",
       "evidence": {
-        "quote": "Intraday 150k $398 one-time fee; Profit Target $9,000; Trailing Max Drawdown $4,500 (calculated Intraday); Consistency 30%; Min Trading Days 5; No activation fee",
-        "url": "https://www.tradeday.com/",
-        "rules": {
-          "quote": "No monthly subscription and no activation fee. There is no reset fee: to retry a failed evaluation, you buy a new one. Profit split ... 90/10 in Funded Live.",
-          "url": "https://www.tradeday.com/rules-and-fees"
+        "entry_price": {
+          "quote": "Account Standard Size $150,000 Platform AlphaTrader Price $349.00 Total due Billed monthly until you pass $349.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 700,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "entry_price": 219,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 219,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Standard Size $50,000 Platform AlphaTrader Price $149.00 Add-on No consistency rule (+$70) Total due Billed monthly until you pass $219.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 696,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "entry_price": 339,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 339,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Standard Size $100,000 Platform AlphaTrader Price $249.00 Add-on No consistency rule (+$90) Total due Billed monthly until you pass $339.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 698,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Standard Evaluation (No Consistency Rule)",
+      "entry_price": 459,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 459,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Standard Size $150,000 Platform AlphaTrader Price $349.00 Add-on No consistency rule (+$110) Total due Billed monthly until you pass $459.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 88,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "entry_price": 209,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 209,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Advanced Size $50,000 Platform AlphaTrader Price $209.00 Total due Billed monthly until you pass $209.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 89,
+      "category": "futures",
+      "size": 100000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "entry_price": 349,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 349,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Advanced Size $100,000 Platform AlphaTrader Price $349.00 Total due Billed monthly until you pass $349.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 90,
+      "category": "futures",
+      "size": 150000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Advanced Evaluation",
+      "entry_price": 489,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "monthly_fee": 489,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "Account Advanced Size $150,000 Platform AlphaTrader Price $489.00 Total due Billed monthly until you pass $489.00",
+          "url": "https://alpha-futures.com/"
+        }
+      }
+    },
+    {
+      "row_id": 737,
+      "category": "futures",
+      "size": 50000,
+      "type": "Evaluation",
+      "platform": "Alpha Trader / supported futures platforms",
+      "variant_name": "Alpha Daily",
+      "entry_price": 329,
+      "source_url": "https://alpha-futures.com/",
+      "dd_type": "EOD",
+      "reset_fee": 0,
+      "dd_usd": 1750,
+      "target_pct": 8,
+      "split_pct": 90,
+      "evidence": {
+        "entry_price": {
+          "quote": "OPS 002 $50,000 $230.30 Normally $329.00 One-time; Profit Target 8% ($4,000); Max Loss 3.5% end of day ($1,750); Daily Loss Guard None; Consistency 40%; 90% split",
+          "url": "https://alpha-futures.com/"
         }
       }
     }
