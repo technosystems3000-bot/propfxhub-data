@@ -1,5 +1,18 @@
 # Журнал новостей PropFXHub
 
+## 2027-01-01 22:39 — Europe/Vienna
+
+- markets | Saudi Arabia approves 2027 borrowing plan with SAR 253 billion in financing needs | https://www.reuters.com/world/middle-east/saudi-arabia-approves-67-billion-borrowing-plan-2027-economy-comes-under-2027-01-01/ | опубликовано, подтверждено на сайте (637).
+
+### Отброшенные кандидаты
+
+- Binance Wallet suspends Relay bridge route | https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/ | дубликат 635.
+- China passes financial law | https://www.reuters.com/world/china-passes-financial-sector-law-tighten-oversight-protect-investors-2026-12-31/ | дубликат 636.
+- Dollar may wrong-foot bears again in 2027 | https://www.reuters.com/business/dollar-may-wrong-foot-bears-again-2027-investors-say-2026-12-31/ | прогнозы без нового подтверждённого события.
+- Wall St Week Ahead | https://www.reuters.com/business/wall-st-week-ahead-jobs-data-could-provide-early-2027-jolt-us-stocks-2026-12-31/ | ожидания будущих данных, без нового события.
+
+Итог — найдено 1 подходящая новость, опубликовано 1. Остальные кандидаты повторяют публикации или содержат прогнозы.
+
 ## 2027-01-01 13:47 — Europe/Vienna
 
 - markets | Binance Wallet suspends Relay bridge route after security incident | https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/ | опубликовано, подтверждено на сайте (635).
