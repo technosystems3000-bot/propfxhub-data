@@ -1,5 +1,19 @@
 # Журнал новостей PropFXHub
 
+## 2027-01-01 09:40 — Europe/Vienna
+
+- markets | China manufacturing PMI stays below 50 for third month | https://www.investing.com/news/economy-news/chinas-factory-sector-extends-contraction-in-december-pmi-shows-5108407 | опубликовано, подтверждено на сайте (634).
+
+### Отброшенные кандидаты
+
+- FinCEN extends MEXC order to February 8 | https://www.fincen.gov/news/news-releases/fincen-extends-effective-date-9714-order-prohibiting-certain-transmittals-funds-involving-mexc-global/ | дата 30 декабря, метаданные не подтверждают попадание в 48 часов.
+- US initial jobless claims rise to 188,000 | https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-edged-up-last-week-5108778 | дубликат 633.
+- Bitcoin moves above $51,000 | https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show | дубликат 608, преимущественно цена.
+- US sets 15% duty on refined copper | https://www.investing.com/news/stock-market-news/copper-miners-rise-as-trump-announces-tariffs-on-refined-copper-imports-5108582 | дубликат 607.
+- 21Shares plans to close nine US crypto ETFs | https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup | дубликат 609.
+
+Итог — найдено 1 подходящая новость, опубликовано 1. Остальные кандидаты не прошли проверку свежести или повторяли опубликованное.
+
 ## 2026-12-31 22:40 — Europe/Vienna
 
 - markets | US initial jobless claims rise to 188,000 in week ended December 26 | https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-edged-up-last-week-5108778 | опубликовано, подтверждено на сайте (633).
