@@ -1,5 +1,18 @@
 # Журнал новостей PropFXHub
 
+## 2027-01-01 13:47 — Europe/Vienna
+
+- markets | Binance Wallet suspends Relay bridge route after security incident | https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/ | опубликовано, подтверждено на сайте (635).
+- regulation | China passes financial law to strengthen oversight | https://www.reuters.com/world/china-passes-financial-sector-law-tighten-oversight-protect-investors-2026-12-31/ | опубликовано, подтверждено на сайте (636).
+
+### Отброшенные кандидаты
+
+- China manufacturing PMI stays below 50 | https://www.investing.com/news/economy-news/chinas-factory-sector-extends-contraction-in-december-pmi-shows-5108407 | дубликат 634.
+- US initial jobless claims rise to 188,000 | https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-edged-up-last-week-5108778 | дубликат 633.
+- India not ready to regulate cryptocurrencies | https://www.reuters.com/legal/government/india-not-ready-regulate-cryptocurrencies-lawmakers-panel-says-2026-12-29/ | публикация старше 48 часов.
+
+Итог — найдено 2 подходящие новости, опубликовано 2.
+
 ## 2027-01-01 09:40 — Europe/Vienna
 
 - markets | China manufacturing PMI stays below 50 for third month | https://www.investing.com/news/economy-news/chinas-factory-sector-extends-contraction-in-december-pmi-shows-5108407 | опубликовано, подтверждено на сайте (634).
