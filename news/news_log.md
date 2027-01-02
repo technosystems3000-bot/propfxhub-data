@@ -1,5 +1,17 @@
 # Журнал новостей PropFXHub
 
+## 2027-01-02 14:40 — Europe/Vienna
+
+- regulation | China says it will respond to US law restricting Chinese cars | https://www.investing.com/news/stock-market-news/china-vows-countermeasures-over-us-law-banning-chinese-cars-5109638 | опубликовано, подтверждено на сайте (640). Reuters, 1 января. Заявление о мерах в ответ на ограничение торговли автомобилями.
+
+### Отброшенные кандидаты
+
+- Renewed attacks on Iran put fresh upward pressure on oil prices | https://www.reuters.com/business/energy/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices-2027-01-02/ | дубликат 638.
+- Binance Wallet suspends crypto relay services after security incident | https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/ | дубликат 635.
+- Wall St Week Ahead: Jobs data could provide early 2027 jolt | https://www.reuters.com/business/wall-st-week-ahead-jobs-data-could-provide-early-2027-jolt-us-stocks-2026-12-31/ | прогнозы и ожидания без нового события.
+
+Итог — найдено 1 подходящая новость, опубликовано 1. Остальные рассмотренные кандидаты повторяют публикации или не содержат нового подтверждённого события.
+
 ## 2027-01-02 09:47 — Europe/Vienna
 
 - markets | Renewed strikes on Iran raise concerns over Gulf oil supplies | https://www.tbsnews.net/world/global-economy/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices-1649286 | опубликовано, подтверждено на сайте (638). Материал Reuters, опубликован 2 января.
