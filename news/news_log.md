@@ -1,5 +1,18 @@
 # Журнал новостей PropFXHub
 
+## 2027-01-02 09:47 — Europe/Vienna
+
+- markets | Renewed strikes on Iran raise concerns over Gulf oil supplies | https://www.tbsnews.net/world/global-economy/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices-1649286 | опубликовано, подтверждено на сайте (638). Материал Reuters, опубликован 2 января.
+- forex | Euro overtakes dollar in China’s 2027 yuan currency basket | https://www.straitstimes.com/business/china-to-raise-euro-weighting-above-us-dollar-in-2027-yuan-basket-adjustment | опубликовано, подтверждено на сайте (639). Материал Reuters от 31 декабря, менее 48 часов назад. Изменение весов валют существенно для наблюдения за юанем.
+
+### Отброшенные кандидаты
+
+- US restricts China's access to AI chips | https://www.reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/ | близко к публикации 561 о том же законе; источник напрямую недоступен, отдельное новое развитие не подтверждено.
+- US stocks stumble to end 2026 | https://www.reuters.com/business/wall-st-set-weakest-year-since-2022-ai-jitters-rate-hikes-dent-appetite-2026-12-31/ | обзор закрытия 31 декабря, акцент на движении индексов; отдельное существенное новое событие не подтверждено.
+- Wall St Week Ahead | https://www.reuters.com/business/wall-st-week-ahead-jobs-data-could-provide-early-2027-jolt-us-stocks-2026-12-31/ | ожидания будущих данных, без нового подтверждённого события.
+
+Итог — найдено 2 подходящие новости, опубликовано 2. Обе видны в публичном списке.
+
 ## 2027-01-01 22:39 — Europe/Vienna
 
 - markets | Saudi Arabia approves 2027 borrowing plan with SAR 253 billion in financing needs | https://www.reuters.com/world/middle-east/saudi-arabia-approves-67-billion-borrowing-plan-2027-economy-comes-under-2027-01-01/ | опубликовано, подтверждено на сайте (637).
